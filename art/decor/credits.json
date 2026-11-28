@@ -138,5 +138,15 @@
   "auteur": "Caspar David Friedrich",
   "fichier": "Caspar David Friedrich - Woman before the Rising Sun (Woman before the Setting Sun) - WGA08253.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Woman_before_the_Rising_Sun_(Woman_before_the_Setting_Sun)_-_WGA08253.jpg"
+ },
+ "toiles": {
+  "auteur": "Jacob van Ruisdael",
+  "fichier": "Jacob Isaackszoon van Ruisdael - The Jewish Cemetery (1654 or 1655).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jacob_Isaackszoon_van_Ruisdael_-_The_Jewish_Cemetery_(1654_or_1655).jpg"
+ },
+ "colline_sorcellerie": {
+  "auteur": "John Martin",
+  "fichier": "John Martin Le Pandemonium Louvre.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Martin_Le_Pandemonium_Louvre.JPG"
  }
 }
