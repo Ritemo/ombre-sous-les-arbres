@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11130f">
+<title>L'Ombre sous les Arbres</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Accueil -->
+  <section class="vue accueil" id="v-accueil">
+    <div class="gravure" id="acc-grav">
+      <div class="cartouche">
+        <p class="coll fell">Chroniques du Troisième Âge · Tome 1</p>
+        <h1 class="grand">L'Ombre sous les Arbres</h1>
+        <p class="sous">Rhovanion, an 2060 du Troisième Âge</p>
+      </div>
+    </div>
+    <div class="menu" id="acc-menu"></div>
+    <div class="fins-liste" id="acc-fins"></div>
+  </section>
+
+  <!-- Choix du héros -->
+  <section class="vue" id="v-heros">
+    <div class="entete">
+      <h2>Qui es-tu ?</h2>
+      <p>Chaque héros ouvre des chemins que les autres ne verront pas.</p>
+    </div>
+    <div class="heros-grille" id="heros-grille"></div>
+    <div id="heros-fiche"></div>
+    <div class="choix" id="heros-go"></div>
+  </section>
+
+  <!-- Lecture -->
+  <section class="vue" id="v-lecture">
+    <div class="bandeau" id="bandeau"></div>
+    <div class="gravure" id="grav"></div>
+    <div class="page" id="page"></div>
+    <div class="choix" id="choix"></div>
+  </section>
+
+  <!-- Combat -->
+  <section class="vue" id="v-combat">
+    <div class="bandeau" id="bandeau-c"></div>
+    <div class="arene" id="arene"></div>
+    <div class="barres" id="barres"></div>
+    <div class="tempe" id="tempe"></div>
+    <div class="duel" id="duel"></div>
+    <div class="journal" id="journal"></div>
+    <div class="postures" id="postures"></div>
+    <div class="cycle">Attaque bat Ruse · Ruse bat Défense · Défense bat Attaque</div>
+    <div class="choix" id="combat-extra"></div>
+  </section>
+
+  <!-- Fin de chapitre, mort -->
+  <section class="vue fin-ecran" id="v-fin"></section>
+</div>
+
+<div class="voile" id="voile"></div>
+<aside class="tiroir" id="tiroir" aria-hidden="true">
+  <div class="poignee"></div>
+  <div class="onglets" id="onglets"></div>
+  <div class="corps" id="corps"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+__JS__
+}
+</script>
+</body>
+</html>

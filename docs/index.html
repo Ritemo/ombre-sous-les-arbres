@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11130f">
+<title>L'Ombre sous les Arbres</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<style>
+@font-face{font-family:"EB Garamond";src:url(art/polices/eb-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(art/polices/eb-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(art/polices/eb-garamond-latin-600-normal.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"IM Fell English SC";src:url(art/polices/im-fell-english-sc-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+/* VOICE : grave, nocturne, un vieux livre-jeu qu'on lit à la chandelle.
+   IDEA : une page de livre illustrée d'une gravure, avec la feuille d'aventure en marge.
+   PICTURE : une scène gravée par paragraphe (ciel, lisière, palissade), silhouettes au combat.
+   COLOUR and TYPE : nuit de forêt, papier pâle, or terni pour l'accent, rouge sang rare ; IM Fell + EB Garamond.
+   LAYOUT : une colonne de lecture, gravure en tête, choix sous le pouce, bandeau d'état fixe. */
+:root{
+  --bg:#11130f;--bg2:#1a1d17;--paper:#e8e0cb;--paper2:#b9b19c;--dim:#7d7868;
+  --gold:#c6a45e;--gold2:#8a7340;--blood:#b0443a;--shadow:#8f86b0;--hope:#9fc0a8;
+  --line:rgba(232,224,203,.14);
+  --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --fs:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--paper)}
+body{font:var(--fs)/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.fell{font-family:"IM Fell English SC","EB Garamond",serif;letter-spacing:.01em}
+.app{max-width:620px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.vue{display:none;flex:1;flex-direction:column}
+.vue.on{display:flex}
+.vue:not(.on){display:none!important}
+
+/* Bandeau d'état */
+.bandeau{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:linear-gradient(var(--bg) 70%,rgba(17,19,15,0));}
+.jauge{display:flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jauge b{font-weight:600}
+.jauge .k{color:var(--dim);font-size:12px}
+.jauge.pulse{animation:pulse 700ms var(--ease-out)}
+@keyframes pulse{0%{transform:scale(1)}30%{transform:scale(1.12);border-color:var(--gold)}100%{transform:scale(1)}}
+.jauge.ombre b{color:var(--shadow)}
+.jauge.vig b{color:#e7b3a6}
+.jauge.esp b{color:var(--hope)}
+.bandeau .esp-flex{flex:1}
+.ico{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:none;border-radius:12px;transition:transform 160ms var(--ease-out)}
+.ico:active{transform:scale(.95)}
+.ico svg{width:22px;height:22px;stroke:var(--paper2);fill:none;stroke-width:1.6}
+
+/* Gravure */
+.gravure{position:relative;aspect-ratio:5/3;overflow:hidden;border-bottom:1px solid var(--line)}
+.gravure>svg,.gravure>.decor{position:absolute;inset:0;width:100%;height:100%;transition:opacity 420ms var(--ease-out)}
+.decor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.decor svg{position:absolute;inset:0;width:100%;height:100%}
+.arene>.decor{position:absolute;inset:0}
+.arene-fond img{filter:brightness(.55) saturate(.8)}
+.gravure .old{opacity:0}
+
+/* Page */
+.page{padding:18px 22px 10px;transition:opacity 260ms var(--ease-out),transform 260ms var(--ease-out),filter 260ms var(--ease-out)}
+.page.sort{opacity:0;transform:translateY(10px);filter:blur(2px)}
+.titre-noeud{font-family:"IM Fell English SC",serif;color:var(--gold);font-size:15px;margin:0 0 6px;letter-spacing:.04em}
+.texte p{margin:0 0 .85em;max-width:65ch;text-wrap:pretty}
+.texte p:first-child::first-letter{font-family:"IM Fell English SC",serif;font-size:2.6em;float:left;line-height:.9;padding:4px 8px 0 0;color:var(--gold)}
+.effets{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.puce{font-size:14px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--paper2);animation:entre 320ms var(--ease-out) both}
+.puce.ombre{color:var(--shadow);border-color:rgba(143,134,176,.4)}
+.puce.mal{color:#e7b3a6;border-color:rgba(176,68,58,.45)}
+.puce.bien{color:var(--hope);border-color:rgba(159,192,168,.4)}
+.puce.indice{color:var(--gold);border-color:rgba(198,164,94,.45)}
+@keyframes entre{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Choix */
+.choix{display:flex;flex-direction:column;gap:10px;padding:6px 18px 22px}
+.btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:54px;padding:12px 16px;border-radius:14px;border:1px solid rgba(198,164,94,.35);background:linear-gradient(180deg,rgba(198,164,94,.10),rgba(198,164,94,.04));font-size:17px;line-height:1.3;transition:transform 160ms var(--ease-out),background-color 160ms ease;animation:entre 300ms var(--ease-out) both}
+.btn:active{transform:scale(.97)}
+.btn .fl{margin-left:auto;color:var(--gold);flex-shrink:0}
+.btn.lock{opacity:.5;border-style:dashed;border-color:var(--line);background:none;cursor:not-allowed}
+.btn.lock:active{transform:none}
+.btn .rai{display:block;font-size:14px;color:var(--dim);font-style:italic;margin-top:2px}
+.btn.prim{justify-content:center;text-align:center;background:var(--gold);color:#1b1a14;border-color:var(--gold);font-weight:600}
+.btn.prim .fl{color:#1b1a14;margin-left:0}
+.btn.sec{justify-content:center;text-align:center;background:none}
+@media (hover:hover) and (pointer:fine){.btn:not(.lock):hover{background-color:rgba(198,164,94,.12)}}
+
+/* Dés */
+.des{display:flex;gap:10px;justify-content:center;align-items:center;margin:8px 0}
+.de{width:46px;height:46px;border-radius:10px;background:var(--paper);color:#1b1a14;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;box-shadow:0 3px 0 #8d856f,0 6px 14px rgba(0,0,0,.5)}
+.de i{width:8px;height:8px;border-radius:50%;background:#1b1a14;place-self:center;opacity:0}
+.de.roule{animation:roule 520ms var(--ease-out)}
+@keyframes roule{0%{transform:rotate(0) translateY(-14px)}40%{transform:rotate(200deg) translateY(4px)}70%{transform:rotate(330deg)}100%{transform:rotate(360deg)}}
+.cible{text-align:center;color:var(--paper2);font-size:15px}
+.verdict{text-align:center;font-family:"IM Fell English SC",serif;font-size:24px;margin:6px 0 0;animation:entre 300ms var(--ease-out) both}
+.verdict.ok{color:var(--hope)}.verdict.ko{color:#e7b3a6}
+
+/* Accueil */
+.accueil{flex:1;display:flex;flex-direction:column}
+.accueil .gravure{aspect-ratio:auto;flex:1;min-height:52dvh;border:0}
+.accueil .cartouche{position:absolute;left:0;right:0;bottom:0;padding:24px 22px 18px;background:linear-gradient(rgba(17,19,15,0),var(--bg) 70%)}
+.coll{color:var(--gold);font-size:14px;letter-spacing:.06em;margin:0}
+.grand{font-family:"IM Fell English SC",serif;font-size:clamp(38px,11vw,54px);line-height:1.02;margin:4px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.sous{color:var(--paper2);margin:0;font-style:italic}
+.menu{padding:10px 18px 24px;display:flex;flex-direction:column;gap:10px}
+.fins-liste{font-size:15px;color:var(--paper2);padding:0 22px 22px}
+.fins-liste b{color:var(--gold);font-weight:500}
+
+/* Héros */
+.entete{padding:calc(env(safe-area-inset-top) + 18px) 22px 6px}
+.entete h2{font-family:"IM Fell English SC",serif;font-size:30px;line-height:1.05;margin:0 0 4px;font-weight:400}
+.entete p{margin:0;color:var(--paper2)}
+.heros-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 18px}
+.carte-h{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:0 0 10px;text-align:center;transition:transform 160ms var(--ease-out),border-color 200ms ease;overflow:hidden}
+.carte-h:active{transform:scale(.97)}
+.carte-h.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.carte-h svg{display:block;width:100%;height:auto;aspect-ratio:1/1.05}
+.carte-h .nm{font-family:"IM Fell English SC",serif;font-size:19px}
+.carte-h .ty{font-size:14px;color:var(--dim)}
+.fiche{margin:0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);animation:entre 260ms var(--ease-out) both}
+.fiche .stats{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.fiche p{margin:.3em 0}
+.fiche .atout{color:var(--gold)}
+
+/* Combat */
+.arene{position:relative;aspect-ratio:5/3;overflow:hidden;border-bottom:1px solid var(--line)}
+.arene>svg.fond{position:absolute;inset:0;width:100%;height:100%}
+.comb{position:absolute;bottom:6%;width:40%;height:78%;transition:transform 220ms var(--ease-out)}
+.comb svg{width:100%;height:100%;overflow:visible}
+.comb.h{left:4%;z-index:2}.comb.e{right:2%;z-index:2}
+.comb.a{left:-12%;height:70%;opacity:.75;z-index:1}
+.comb.h{left:12%}
+.comb .corps{transform-origin:50% 100%;animation:souffle 3.2s ease-in-out infinite alternate}
+.comb.e .corps{animation-duration:2.6s}
+@keyframes souffle{to{transform:scaleY(1.014)}}
+.comb.tombe{transition:transform 900ms var(--ease-out),opacity 900ms var(--ease-out);transform:translateY(8%) rotate(6deg);opacity:.2}
+.arene.ralenti .comb{transition-duration:520ms}
+.entaille{position:absolute;pointer-events:none;overflow:visible;z-index:3}
+.entaille path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;animation:taille 320ms var(--ease-out) forwards,fondu2 700ms linear forwards}
+.entaille path.b{stroke:#e8b0a2;stroke-width:2;animation-delay:60ms}
+@keyframes taille{to{stroke-dashoffset:0}}
+@keyframes fondu2{0%,50%{opacity:1}100%{opacity:0}}
+.tampon{position:absolute;left:50%;top:38%;z-index:4;font-family:"IM Fell English SC",serif;font-size:26px;color:var(--gold);border:3px double var(--gold);padding:4px 14px;border-radius:6px;background:rgba(10,10,8,.55);transform:translate(-50%,-50%) rotate(-7deg);animation:tampon 1100ms var(--ease-out) forwards;pointer-events:none;white-space:nowrap}
+@keyframes tampon{0%{opacity:0;transform:translate(-50%,-50%) rotate(-7deg) scale(1.35)}15%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(1)}75%{opacity:1}100%{opacity:0}}
+.comb.frappe-h{transform:translateX(22%)}
+.comb.frappe-e{transform:translateX(-22%)}
+.comb.touche{animation:touche 380ms var(--ease-out)}
+@keyframes touche{0%{transform:translateX(0);filter:brightness(3)}25%{transform:translateX(-6px)}50%{transform:translateX(6px);filter:brightness(1.4)}100%{transform:none;filter:none}}
+.comb.e.touche{animation-name:touche}
+.eclair{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.eclair.on{animation:eclair 260ms var(--ease-out)}
+@keyframes eclair{0%{opacity:.55}100%{opacity:0}}
+.degat{position:absolute;font-family:"IM Fell English SC",serif;font-size:34px;color:#ffd9cf;text-shadow:0 2px 6px #000;pointer-events:none;animation:monte 900ms var(--ease-out) forwards}
+@keyframes monte{0%{opacity:0;transform:translateY(8px) scale(.9)}20%{opacity:1;transform:translateY(-6px) scale(1.05)}100%{opacity:0;transform:translateY(-44px)}}
+.barres{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 18px 4px}
+.barre .nm{font-size:15px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.barre .nm span:last-child{color:var(--paper2)}
+.barre .fond{height:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.barre .val{height:100%;border-radius:9px;background:linear-gradient(90deg,#8e3a31,#d2705f);transform-origin:left;transition:transform 400ms var(--ease-out)}
+.barre.e .val{background:linear-gradient(90deg,#4a4460,#8f86b0)}
+.tempe{padding:2px 18px;color:var(--paper2);font-size:15px;font-style:italic}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:6px 18px}
+.duel .cote{text-align:center}
+.duel .post{font-size:14px;color:var(--paper2);min-height:1.4em}
+.duel .force{font-family:"IM Fell English SC",serif;font-size:26px;font-variant-numeric:tabular-nums}
+.duel .vs{color:var(--dim);font-style:italic}
+.duel .des{margin:4px 0}
+.duel .de{width:34px;height:34px;padding:5px;border-radius:8px}
+.duel .de i{width:6px;height:6px}
+.journal{min-height:3.2em;padding:2px 22px 8px;color:var(--paper);text-align:center;font-size:16px}
+.postures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 18px}
+.postures .btn{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:10px 6px;min-height:72px}
+.postures .btn small{font-size:12.5px;color:var(--dim);line-height:1.2}
+.postures .btn svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.cycle{padding:8px 18px 0;text-align:center;font-size:13.5px;color:var(--dim)}
+
+/* Tiroir feuille et carte */
+.voile{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity 260ms var(--ease-out);z-index:20}
+.voile.on{opacity:1;pointer-events:auto}
+.tiroir{position:fixed;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;max-height:88dvh;background:var(--bg2);border-radius:22px 22px 0 0;border-top:1px solid var(--line);z-index:21;transform:translateY(102%);visibility:hidden;transition:transform 380ms var(--ease-drawer),visibility 0s linear 380ms;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.tiroir.on{transform:none;visibility:visible;transition:transform 380ms var(--ease-drawer),visibility 0s}
+.poignee{width:44px;height:5px;border-radius:5px;background:var(--line);margin:9px auto 4px}
+.onglets{display:flex;gap:4px;padding:6px 14px;border-bottom:1px solid var(--line)}
+.onglets button{flex:1;min-height:44px;background:none;border:0;border-bottom:2px solid transparent;color:var(--paper2);font-size:16px}
+.onglets button.on{color:var(--gold);border-color:var(--gold)}
+.corps{overflow:auto;padding:14px 20px 22px}
+.corps h3{font-family:"IM Fell English SC",serif;font-weight:400;font-size:22px;margin:0 0 6px}
+.lig{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lig .d{color:var(--dim);font-size:14px}
+.obj{padding:10px 0;border-bottom:1px solid var(--line)}
+.obj b{font-weight:600}
+.obj p{margin:2px 0 0;color:var(--paper2);font-size:15.5px}
+.vide{color:var(--dim);font-style:italic}
+.carnet{background:#e6dcc3;color:#2a2418;border-radius:6px;padding:14px 16px;box-shadow:inset 0 0 40px rgba(120,90,40,.25)}
+.carnet .ind{padding:8px 0;border-bottom:1px dashed rgba(42,36,24,.25);font-style:italic}
+.carnet .ind b{font-style:normal;font-family:"IM Fell English SC",serif;font-weight:400}
+.carnet .ind:last-child{border:0}
+.ombre-jauge{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:6px 0 2px}
+.ombre-jauge i{height:10px;border-radius:2px;background:rgba(255,255,255,.07)}
+.ombre-jauge i.on{background:var(--shadow)}
+.ombre-jauge i.pal{outline:1px solid rgba(143,134,176,.6)}
+.mini{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mini .btn{min-height:44px;width:auto;flex:1;justify-content:center;font-size:15px}
+.reglages{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 0}
+textarea{width:100%;min-height:90px;background:var(--bg);color:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;font:14px/1.4 ui-monospace,monospace}
+.carte-svg{width:100%;height:auto;display:block;border-radius:12px}
+
+/* Écrans de fin */
+.fin-ecran{flex:1;display:flex;flex-direction:column}
+.bilan{margin:0 18px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.bilan .lig:last-child{border:0}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--paper);color:#1b1a14;padding:10px 16px;border-radius:12px;font-size:15px;z-index:30;transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Aides (une seule fois) */
+.aide{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(0,0,0,.55);opacity:0;transition:opacity 240ms var(--ease-out)}
+.aide.on{opacity:1}
+.aide-carte{max-width:560px;width:100%;background:var(--bg2);border:1px solid rgba(198,164,94,.4);border-radius:18px;padding:18px 18px 16px;transform:translateY(12px);transition:transform 300ms var(--ease-out)}
+.aide.on .aide-carte{transform:none}
+.aide-carte h3{font-family:"IM Fell English SC",serif;font-weight:400;font-size:24px;margin:0 0 6px;color:var(--gold)}
+.aide-carte p{margin:0 0 14px}
+.credits{color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){
+  .comb .corps{animation:none}
+  .comb.tombe{transform:none}
+  .tampon{animation:fondu 1100ms linear forwards}
+  .page.sort{transform:none;filter:none}
+  .comb.frappe-h,.comb.frappe-e{transform:none}
+  .comb.touche,.de.roule,.jauge.pulse{animation:none}
+  .degat{animation:fondu 900ms linear forwards}
+  @keyframes fondu{0%{opacity:1}100%{opacity:0}}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Accueil -->
+  <section class="vue accueil" id="v-accueil">
+    <div class="gravure" id="acc-grav">
+      <div class="cartouche">
+        <p class="coll fell">Chroniques du Troisième Âge · Tome 1</p>
+        <h1 class="grand">L'Ombre sous les Arbres</h1>
+        <p class="sous">Rhovanion, an 2060 du Troisième Âge</p>
+      </div>
+    </div>
+    <div class="menu" id="acc-menu"></div>
+    <div class="fins-liste" id="acc-fins"></div>
+  </section>
+
+  <!-- Choix du héros -->
+  <section class="vue" id="v-heros">
+    <div class="entete">
+      <h2>Qui es-tu ?</h2>
+      <p>Chaque héros ouvre des chemins que les autres ne verront pas.</p>
+    </div>
+    <div class="heros-grille" id="heros-grille"></div>
+    <div id="heros-fiche"></div>
+    <div class="choix" id="heros-go"></div>
+  </section>
+
+  <!-- Lecture -->
+  <section class="vue" id="v-lecture">
+    <div class="bandeau" id="bandeau"></div>
+    <div class="gravure" id="grav"></div>
+    <div class="page" id="page"></div>
+    <div class="choix" id="choix"></div>
+  </section>
+
+  <!-- Combat -->
+  <section class="vue" id="v-combat">
+    <div class="bandeau" id="bandeau-c"></div>
+    <div class="arene" id="arene"></div>
+    <div class="barres" id="barres"></div>
+    <div class="tempe" id="tempe"></div>
+    <div class="duel" id="duel"></div>
+    <div class="journal" id="journal"></div>
+    <div class="postures" id="postures"></div>
+    <div class="cycle">Attaque bat Ruse · Ruse bat Défense · Défense bat Attaque</div>
+    <div class="choix" id="combat-extra"></div>
+  </section>
+
+  <!-- Fin de chapitre, mort -->
+  <section class="vue fin-ecran" id="v-fin"></section>
+</div>
+
+<div class="voile" id="voile"></div>
+<aside class="tiroir" id="tiroir" aria-hidden="true">
+  <div class="poignee"></div>
+  <div class="onglets" id="onglets"></div>
+  <div class="corps" id="corps"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ---------- Moteur : règles du jeu, sans affichage (utilisé aussi par les tests dans Node) ---------- */
+const CHAPITRES = {"ch1": {"id": "ch1", "numero": 1, "titre": "Le Village vide", "debut": "c1_001", "items": {"torche": {"nom": "Torche", "desc": "Une torche de résine, bonne pour une nuit."}, "cheval_bois": {"nom": "Cheval de bois", "desc": "Un jouet d'enfant, taillé avec soin. Les sabots sont usés à force d'avoir galopé sur la table."}, "fiole_tisane": {"nom": "Fiole de tisane", "desc": "Un peu de la tisane de Waldhar, versée dans une fiole. Elle sent le miel et quelque chose d'autre."}, "lettre_oswin": {"nom": "Lettre d'Oswin", "desc": "Une lettre du vieux chef de Haldsted, scellée de cire brune, pour les chefs des villages du fleuve."}, "cape_laine": {"nom": "Cape de laine", "desc": "Une cape épaisse prêtée par Hilde. Elle sent la fumée et le cheval."}}, "indices": {"pieds_nus": {"nom": "Les pieds nus", "desc": "Des traces de pieds nus partent des maisons vers la forêt. Pas de traces de lutte, pas de traces de bottes. Ils sont partis seuls."}, "bols": {"nom": "Les bols", "desc": "Chez les disparus, des bols vides au fond desquels sèche le même dépôt. Une odeur de miel et d'herbe amère."}, "chant": {"nom": "Le chant sans voix", "desc": "La nuit, aux abords du village, quelque chose ressemble à une mélodie. Personne ne chante pourtant."}}, "noeuds": {"c1_001": {"scene": "route_crepuscule", "texte": [{"si": {"heros": ["elfe"]}, "t": "Depuis trois semaines, les sentinelles du roi voient des silhouettes entrer sous les arbres à la nuit tombée, venues des terres des Hommes du Nord. Elles avancent sans torche, sans bruit, et ne ressortent jamais. Le roi t'a envoyé chez les Hommes, à l'orée occidentale, pour comprendre ce que les arbres ne savent pas dire."}, {"si": {"heros": ["nain"]}, "t": "Tu descendais d'Erebor vers le sud avec une charge d'outils à vendre aux Hommes du fleuve. À la dernière auberge, on t'a parlé de villages qui se vident la nuit. Le marchand a ri en le disant, mais ses mains tremblaient. Les affaires attendront : un nain n'aime pas les histoires qui font trembler les mains."}, {"si": {"heros": ["homme"]}, "t": "La nouvelle est arrivée à Bréholt par un garçon à bout de souffle : à Haldsted, la famille de ton cousin Berengar a disparu en une nuit. Le père, la mère, les deux petits. Tu as sellé ton cheval avant la fin du récit."}, {"si": {"heros": ["rodeur"]}, "t": "Les rumeurs t'ont suivi depuis l'Ouest, de feu de camp en feu de camp : dans le Rhovanion, des gens s'éveillent la nuit et marchent vers la forêt. Les tiens surveillent l'Ombre là où d'autres ne veulent pas la voir. Tu as remonté l'Anduin pour en avoir le cœur net."}, "Le soleil se couche derrière toi quand Haldsted apparaît enfin : une palissade de rondins, une vingtaine de toits de chaume serrés autour d'une halle, et derrière, à moins d'un mille, la masse noire de la Forêt.\n\nCe qui te frappe d'abord, c'est le silence. Pas un chien n'aboie. Pas une fumée ne monte des cheminées, sauf une, au centre."], "effets": [{"carte": "haldsted"}], "choix": [{"t": "Avancer jusqu'à la porte du village", "vers": "c1_002"}, {"t": "Observer d'abord le village depuis la colline", "vers": "c1_003"}]}, "c1_003": {"scene": "colline", "texte": ["Tu quittes la route et grimpes sur la colline qui domine la palissade. Le vent sent la terre mouillée et la feuille morte.", {"si": {"heros": ["elfe"]}, "t": "La pénombre ne te gêne pas. Tu distingues nettement une silhouette sur le chemin de ronde, un arc à la main, qui ne quitte pas des yeux la lisière de la forêt. Et entre le village et les arbres, dans l'herbe haute, un sillon pâle, comme si plusieurs personnes avaient marché en file."}, {"si": {"heros": ["rodeur"]}, "t": "Tes yeux sont habitués à lire les terres sauvages. Entre le village et la forêt, l'herbe haute est couchée en un sillon étroit : plusieurs personnes ont marché là, en file, récemment. Pas de chevaux. Pas de chariot."}, {"si": {"heros": ["nain", "homme"]}, "t": "La lumière baisse trop vite pour distinguer grand-chose. Tu devines une silhouette sur le chemin de ronde, immobile, tournée vers la forêt. Quelqu'un monte la garde."}, "Personne ne t'a vu. Il est temps de descendre avant que la nuit ne tombe tout à fait."], "choix": [{"t": "Descendre vers la porte", "vers": "c1_002", "effets": [{"drapeau": "vu_sillon"}], "montrer": {"heros": ["elfe", "rodeur"]}}, {"t": "Descendre vers la porte", "vers": "c1_002", "montrer": {"heros": ["nain", "homme"]}}]}, "c1_002": {"scene": "porte", "texte": ["La porte est fermée. Au moment où tu lèves la main pour frapper, une voix tombe du chemin de ronde.\n\n« Pas un pas de plus. »\n\nUne jeune femme te tient au bout de sa flèche. Des cheveux clairs nattés serré, un visage dur que la fatigue creuse sous les yeux. La corde de son arc ne tremble pas.\n\n« Qui es-tu, et qu'est-ce que tu viens chercher dans un village où les gens disparaissent ? »"], "choix": [{"t": "Répondre franchement : tu viens aider", "vers": "c1_004"}, {"t": "Mentir : le chef t'attend", "vers": "c1_005", "effets": [{"ombre": 1}]}, {"t": "Te nommer, toi et ta lignée : Leofric fils d'Eadwin, de Bréholt", "vers": "c1_006", "montrer": {"heros": ["homme"]}}, {"t": "Lui dire ce que tu as vu depuis la colline", "vers": "c1_007", "condition": {"drapeau": "vu_sillon"}, "raison": "Il faudrait avoir observé les abords du village"}]}, "c1_004": {"scene": "porte", "texte": ["Tu lui dis la vérité, simplement : ce que tu as entendu, pourquoi tu es venu, et que tu ne repartiras pas sans avoir compris.\n\nElle te fixe longtemps. Puis la flèche s'abaisse d'un doigt.\n\n« Tout le monde veut aider, maintenant que c'est trop tard. » Elle soupire. « Je m'appelle Hilde. Mon frère Ewald a disparu il y a sept nuits. La famille de Berengar, la nuit dernière. Entre, mais je te garde à l'œil. »\n\nLa porte grince. Personne ne vient t'accueillir."], "effets": [{"drapeau": "hilde_neutre"}], "choix": [{"t": "Entrer dans Haldsted", "vers": "c1_010"}]}, "c1_005": {"scene": "porte", "texte": ["« Le chef m'attend », dis-tu d'un ton assuré.\n\nUn silence. Puis un rire bref, sans joie.\n\n« Oswin n'attend plus personne. Il ne dort plus, il ne mange plus, il attend que la forêt lui rende ses gens. » Elle abaisse son arc, mais son regard reste froid. « Entre. Mais je saurai si tu mens encore. Je m'appelle Hilde, et c'est mon frère que la forêt a pris en premier. »\n\nLa porte s'ouvre sur une rue vide."], "effets": [{"drapeau": "hilde_mefiance"}], "choix": [{"t": "Entrer dans Haldsted", "vers": "c1_010"}]}, "c1_006": {"scene": "porte", "texte": ["Au nom d'Eadwin, la flèche s'abaisse aussitôt.\n\n« Le cousin de Berengar. » Sa voix se brise un peu. « Je suis Hilde, la fille de Hrodgar le chasseur. Tu ne me reconnais pas, j'étais haute comme ça la dernière fois que tu es venu. » Elle descend l'échelle en hâte et tire elle-même le loquet.\n\n« Je suis désolée pour ta famille. Mon frère Ewald est parti il y a sept nuits. De la même façon. »\n\nElle serre ton bras, brièvement, comme on le fait entre gens du fleuve."], "effets": [{"drapeau": "hilde_confiance"}, {"espoir": 1}], "choix": [{"t": "Entrer dans Haldsted avec Hilde", "vers": "c1_010"}]}, "c1_007": {"scene": "porte", "texte": ["« Entre le village et la forêt, l'herbe est couchée en un sillon. Plusieurs personnes, en file, sans chevaux. Récemment. »\n\nLa jeune femme pâlit. Elle regarde vers la lisière, puis vers toi.\n\n« Personne ici n'a eu le courage d'aller voir aussi près. » La flèche s'abaisse. « Je m'appelle Hilde. Mon frère Ewald a disparu il y a sept nuits, la famille de Berengar la nuit dernière. Si tu sais lire l'herbe, tu peux peut-être lire le reste. Entre. »"], "effets": [{"drapeau": "hilde_confiance"}], "choix": [{"t": "Entrer dans Haldsted avec Hilde", "vers": "c1_010"}]}, "c1_010": {"scene": "place", "texte": ["La place de Haldsted est déserte. Les volets sont clos, mais tu sens des regards derrière les fentes. Seule la halle, au centre, laisse filtrer une lumière.\n\nUn homme vient vers toi à grands pas, un panier d'herbes sous le bras. La cinquantaine, la barbe grise taillée court, un sourire franc qui détonne dans ce village mort.\n\n« Un voyageur ! Il y avait longtemps. » Il te serre la main entre les deux siennes. « Waldhar, guérisseur de ces villages, pour ce que ça vaut en ce moment. Tu as fait bonne route ? Tu as l'air fourbu. Passe chez moi quand tu veux, la porte verte près du puits. Il y aura du feu et de quoi manger. »\n\nIl salue Hilde d'un signe de tête et s'éloigne vers une maison où une femme l'attend sur le seuil."], "choix": [{"t": "Regarder autour de toi", "vers": "c1_011"}]}, "c1_011": {"scene": "place", "titre": "La place", "texte": ["La nuit gagne sur Haldsted. Il te reste un peu de temps avant de devoir choisir où dormir.", {"si": {"drapeau": "hilde_confiance"}, "t": "Hilde reste à tes côtés, son arc à l'épaule."}, {"si": {"drapeau": "hilde_neutre"}, "t": "Hilde t'observe de loin, adossée à la palissade."}, {"si": {"drapeau": "hilde_mefiance"}, "t": "Hilde t'observe de loin, les bras croisés."}], "choix": [{"t": "Visiter la maison de Berengar", "vers": "c1_020", "montrer": {"pasVisite": "c1_020"}}, {"t": "Aller à la halle, voir le chef Oswin", "vers": "c1_030", "montrer": {"pasVisite": "c1_030"}}, {"t": "Frapper à la porte verte de Waldhar", "vers": "c1_040", "montrer": {"pasVisite": "c1_040"}}, {"t": "Parler avec Hilde", "vers": "c1_050", "montrer": {"pasVisite": "c1_050"}}, {"t": "La nuit tombe : choisir où dormir", "vers": "c1_060", "condition": {"visitesMin": {"liste": ["c1_020", "c1_030", "c1_040", "c1_050"], "n": 2}}, "raison": "Il te faut d'abord en apprendre davantage (deux lieux au moins)"}]}, "c1_020": {"scene": "maison_vide", "titre": "La maison de Berengar", "texte": ["La maison de Berengar est la plus proche de la palissade sud. La porte n'est pas fermée. Elle n'a pas été forcée non plus : elle a simplement été laissée ouverte, et le vent de la nuit a soufflé les cendres du foyer jusque sur le seuil.", {"si": {"heros": ["homme"]}, "t": "Tu connais cette maison. Tu as mangé à cette table, il y a deux étés, quand les petits te grimpaient sur les genoux. Ta gorge se serre."}, "À l'intérieur, rien n'est renversé. Les lits sont défaits comme au matin, les couvertures rejetées. Sur la table, quatre bols. Des sabots sont rangés près de la porte, côte à côte, quatre paires.\n\nIls sont partis pieds nus."], "choix": [{"t": "Examiner les bols sur la table", "vers": "c1_021"}, {"t": "Examiner le sol devant la porte", "vers": "c1_022"}, {"t": "Fouiller la chambre des enfants", "vers": "c1_024", "montrer": {"pasVisite": "c1_024"}}, {"t": "Ressortir sur la place", "vers": "c1_011"}]}, "c1_021": {"scene": "maison_vide", "texte": ["Les bols sont vides, mais au fond de chacun sèche un dépôt brunâtre. Tu en approches un de ton visage : une odeur de miel, de camomille, et en dessous quelque chose d'amer que tu ne reconnais pas.", {"si": {"heros": ["rodeur"]}, "t": "Tu connais la plupart des herbes de l'Eriador et du Rhovanion. Celle-ci, non. Ou plutôt, elle te rappelle quelque chose, comme un mot sur le bout de la langue."}, {"si": {"heros": ["elfe"]}, "t": "L'odeur amère te met mal à l'aise, sans que tu saches dire pourquoi. Elle n'a rien à faire avec le miel et la camomille."}, "Les quatre bols, même les deux petits, portent le même dépôt. Toute la famille a bu la même chose, le même soir."], "effets": [{"indice": "bols"}], "choix": [{"t": "Examiner le sol devant la porte", "vers": "c1_022", "montrer": {"pasIndice": "pieds_nus"}}, {"t": "Fouiller la chambre des enfants", "vers": "c1_024", "montrer": {"pasVisite": "c1_024"}}, {"t": "Ressortir sur la place", "vers": "c1_011"}]}, "c1_022": {"scene": "maison_vide", "texte": ["Dehors, la terre est meuble entre la maison et la petite porte de la palissade sud. Mais la lumière baisse vite, et les traces se perdent dans l'ombre."], "choix": [{"t": "Suivre les traces à l'œil nu, malgré l'obscurité", "vers": "c1_023", "montrer": {"heros": ["elfe"]}}, {"t": "Lire la piste comme on te l'a appris", "vers": "c1_023", "montrer": {"heros": ["rodeur"]}}, {"t": "Allumer ta torche et chercher", "vers": "c1_023", "condition": {"objet": "torche"}, "raison": "Il te faudrait une torche", "montrer": {"heros": ["nain", "homme"]}}, {"t": "T'accroupir et chercher à tâtons (test d'Habileté)", "vers": "c1_022b", "montrer": {"heros": ["nain", "homme"]}}, {"t": "Renoncer et rentrer", "vers": "c1_020"}]}, "c1_022b": {"scene": "maison_vide", "texte": ["Tu t'agenouilles dans la terre froide et passes les doigts sur le sol, centimètre par centimètre."], "test": {"carac": "habilete", "mod": 0, "reussite": "c1_023", "echec": "c1_022c"}}, "c1_022c": {"scene": "maison_vide", "texte": ["Tu ne sens que de la terre retournée et des cailloux. Peut-être des traces, peut-être celles des villageois venus voir la maison ce matin. Impossible d'en tirer quoi que ce soit sans lumière."], "choix": [{"t": "Retourner dans la maison", "vers": "c1_020"}, {"t": "Ressortir sur la place", "vers": "c1_011"}]}, "c1_023": {"scene": "maison_vide", "texte": ["Les traces sont là, nettes dans la terre meuble. Quatre pistes : deux grandes, deux petites. Des pieds nus, tous. Elles vont droit vers la petite porte de la palissade, dont la barre a été levée de l'intérieur.\n\nPas de bottes autour. Pas d'empreinte qui traîne, pas de talon enfoncé de quelqu'un qu'on aurait poussé. Les pas sont réguliers, tranquilles, comme ceux de gens qui savent où ils vont.\n\nAu-delà de la porte, la piste file vers la forêt."], "effets": [{"indice": "pieds_nus"}], "choix": [{"t": "Examiner les bols sur la table", "vers": "c1_021", "montrer": {"pasIndice": "bols"}}, {"t": "Fouiller la chambre des enfants", "vers": "c1_024", "montrer": {"pasVisite": "c1_024"}}, {"t": "Ressortir sur la place", "vers": "c1_011"}]}, "c1_024": {"scene": "maison_vide", "texte": ["La chambre des enfants tient dans un coin de la pièce, derrière une tenture. Deux paillasses, un coffre, des dessins au charbon sur la planche du mur : un cheval, un soleil, et une forme noire, tout en bas, que le petit a recouverte de traits rageurs comme pour l'effacer.\n\nSur la paillasse, un cheval de bois, taillé avec soin. Les sabots sont usés à force d'avoir galopé.", {"si": {"heros": ["homme"]}, "t": "C'est toi qui l'as taillé, cet hiver-là, pour le plus jeune."}], "choix": [{"t": "Prendre le cheval de bois", "vers": "c1_020", "effets": [{"objet": "cheval_bois"}]}, {"t": "Le laisser à sa place", "vers": "c1_020"}]}, "c1_030": {"scene": "halle", "titre": "La halle", "texte": ["La halle est vaste et presque vide. Au fond, près d'un feu trop maigre pour une telle salle, un vieil homme est assis dans un fauteuil sculpté. Oswin, le chef de Haldsted, a les yeux rouges de ceux qui ne dorment plus.\n\n« Encore quelqu'un », dit-il sans se lever. « Assieds-toi. Je n'ai rien à t'offrir que la vérité, et elle n'est pas belle. »\n\nIl parle lentement. Le jeune Ewald, d'abord, parti une nuit sans un bruit. Puis la famille de Berengar. Et dans les villages voisins, le long du fleuve, d'autres encore. Toujours la nuit, toujours sans lutte.\n\n« J'ai envoyé un garçon à Rhosgobel, chez le magicien brun. Radagast nous a toujours aidés, pour les bêtes, pour les fièvres. Le garçon est revenu seul : la maison est vide, et les oiseaux tournent au-dessus sans se poser. »", {"si": {"drapeau": "hilde_confiance"}, "t": "Hilde, qui t'a suivi, pose une main sur l'épaule du vieil homme. « Celui-là sait ce qu'il fait, Oswin. »"}], "choix": [{"t": "Lui demander ce qu'il y a au sud de la forêt", "vers": "c1_031"}, {"t": "Lui promettre de retrouver les disparus", "vers": "c1_032"}]}, "c1_031": {"scene": "halle", "texte": ["Le vieil homme se tait un long moment.\n\n« Au sud, la forêt devient mauvaise. Mon grand-père disait déjà qu'il ne fallait pas descendre plus bas que la Vieille Route. Il y a une colline, là-bas, où rien ne pousse. Les gens l'appellent la Colline de la Sorcellerie, et ils ne l'appellent pas souvent. »\n\nIl regarde le feu.\n\n« Depuis quelques années, ceux qui chassent loin vers le sud disent qu'une fumée monte de là-bas. Et que les loups sont plus nombreux, et plus hardis. Je ne sais pas si les deux choses sont liées. Je ne veux pas le savoir. »"], "choix": [{"t": "Lui promettre de retrouver les disparus", "vers": "c1_032"}]}, "c1_032": {"scene": "halle", "texte": ["Oswin hoche la tête, sans grand espoir, mais il se lève pour la première fois.\n\nIl prend sur la table une torche de résine et te la tend, puis il écrit quelques lignes sur un parchemin, qu'il scelle de cire brune.\n\n« Pour les chefs des villages du fleuve. Ils te diront ce qu'ils savent, ils me connaissent. » Il fouille sa bourse et y prend quelques pièces. « Et ceci pour ta route. Ce n'est pas grand-chose. »\n\nAu moment où tu te détournes, il ajoute, très bas : « Ne bois rien que tu n'aies pas vu préparer. Je ne sais pas pourquoi je te dis ça. Une idée de vieux. »"], "effets": [{"objet": "torche"}, {"objet": "lettre_oswin"}, {"pieces": 3}], "choix": [{"t": "Ressortir sur la place", "vers": "c1_011"}]}, "c1_040": {"scene": "hutte", "titre": "Chez Waldhar", "texte": ["La maison de Waldhar est la plus chaude du village. Des bottes d'herbes sèchent au plafond, des pots s'alignent sur des étagères, et une marmite chante doucement sur le feu.\n\n« Entre, entre ! » Il te fait asseoir près du foyer, te met une écuelle de soupe dans les mains. Elle est bonne, épaisse, salée comme il faut.\n\nIl parle beaucoup, avec chaleur : des fièvres de l'hiver, des enfants qu'il a aidés à venir au monde, du village qui n'est plus le même. Quand tu évoques les disparus, son visage s'assombrit.\n\n« Berengar et les siens. Je suis passé chez eux il y a quatre jours, les petits faisaient de mauvais rêves. Je leur ai laissé de quoi dormir. » Il secoue la tête. « On fait ce qu'on peut. »\n\nIl remplit un bol à la marmite et te le tend. « Tiens. Miel, camomille, et deux ou trois herbes de ma façon. Contre les mauvais rêves. Par les temps qui courent, on en a tous besoin. »"], "effets": [{"vigueur": 2}], "choix": [{"t": "Boire la tisane", "vers": "c1_041"}, {"t": "Refuser poliment", "vers": "c1_042"}, {"t": "Faire semblant de boire et la verser dans une fiole", "vers": "c1_043", "condition": {"carac": {"habilete": 8}}, "raison": "Il faudrait des mains plus agiles (Habileté 8)"}, {"t": "Comparer l'odeur avec celle des bols de Berengar", "vers": "c1_044", "condition": {"indice": "bols"}, "raison": "Il faudrait avoir examiné la maison de Berengar"}]}, "c1_041": {"scene": "hutte", "texte": ["La tisane est douce et chaude. Une vague de bien-être te traverse, du ventre jusqu'aux épaules, et pour la première fois depuis des jours ta fatigue semble s'éloigner.\n\nPourtant, au fond de la gorge, il reste un goût amer. Et l'espace d'un instant, à la lisière de ta conscience, tu crois entendre quelque chose. Comme une note tenue, très loin.\n\nPuis Waldhar rit d'une plaisanterie, et c'est fini.\n\n« Là, tu vois ? Tu dormiras comme une pierre cette nuit. » Il te raccompagne à la porte. « Si tu cherches un lit, le mien est à toi. Je dormirai près du feu. »"], "effets": [{"drapeau": "a_bu"}, {"ombre": 1}, {"vigueur": 2}], "choix": [{"t": "Ressortir sur la place", "vers": "c1_011"}]}, "c1_042": {"scene": "hutte", "texte": ["« Merci, mais je n'en ai pas besoin. »\n\nWaldhar lève un sourcil, puis sourit. « Comme tu voudras. Les braves dorment sans aide, à ce qu'on dit. » Il pose le bol sur la table et n'insiste pas.\n\nPourtant, quand tu te lèves pour partir, son regard s'attarde sur toi un peu plus longtemps que nécessaire.\n\n« Si tu cherches un lit, le mien est à toi. Je dormirai près du feu. »"], "choix": [{"t": "Ressortir sur la place", "vers": "c1_011"}]}, "c1_043": {"scene": "hutte", "texte": ["Tu portes le bol à tes lèvres, fais mine de boire, et profites d'un instant où Waldhar se tourne vers ses étagères pour verser la tisane dans une fiole vide de ta besace.\n\n« Fameux », dis-tu en reposant le bol.\n\n« N'est-ce pas ? » Il rayonne. « Tu dormiras comme une pierre cette nuit. Si tu cherches un lit, le mien est à toi. »\n\nTu n'aimes pas tromper un homme qui t'a nourri. Mais Oswin a dit de ne rien boire."], "effets": [{"objet": "fiole_tisane"}], "choix": [{"t": "Ressortir sur la place", "vers": "c1_011"}]}, "c1_044": {"scene": "hutte", "texte": ["Tu approches le bol de ton visage, l'air de rien. Miel. Camomille. Et en dessous, cette note amère.\n\nLa même que dans les bols de Berengar.\n\nCela ne prouve rien, tu le sais : Waldhar a soigné la famille, il l'a dit lui-même. Il leur a laissé de quoi dormir. Mais ton cœur bat un peu plus vite.\n\nWaldhar t'observe. « Elle ne te plaît pas ? »"], "choix": [{"t": "Boire quand même, pour ne pas éveiller ses soupçons", "vers": "c1_041"}, {"t": "Refuser poliment", "vers": "c1_042", "effets": [{"drapeau": "soupcon_tisane"}]}, {"t": "Faire semblant de boire et la verser dans une fiole", "vers": "c1_043", "condition": {"carac": {"habilete": 8}}, "raison": "Il faudrait des mains plus agiles (Habileté 8)", "effets": [{"drapeau": "soupcon_tisane"}]}]}, "c1_050": {"scene": "palissade", "titre": "Hilde", "texte": [{"si": {"drapeau": "hilde_mefiance"}, "t": "Hilde ne bouge pas quand tu t'approches. « Tu as encore quelque chose à me raconter ? »"}, {"si": {"pasDrapeau": "hilde_mefiance"}, "t": "Hilde t'attend près de la palissade, le regard tourné vers la forêt."}, "Tu lui demandes de te parler d'Ewald.\n\nElle se tait un moment. « Il a seize ans. Il rit trop fort, il mange comme trois, il veut être chasseur comme notre père. » Elle se reprend. « Il voulait. Il veut. Je ne sais plus comment parler de lui. »\n\n« La veille, il s'était plaint de mal dormir. Il faisait un rêve, toujours le même : quelqu'un chantait dans la forêt, et il ne comprenait pas les paroles. Je me suis moquée de lui. »\n\nSes mains se crispent sur son arc."], "effets": [{"indice": "chant"}], "choix": [{"t": "Lui promettre de ramener son frère", "vers": "c1_051"}, {"t": "Lui avouer que tu as menti à la porte", "vers": "c1_052", "montrer": {"drapeau": "hilde_mefiance"}}, {"t": "Ne rien promettre, mais lui dire que tu feras tout ce que tu peux", "vers": "c1_053"}]}, "c1_051": {"scene": "palissade", "texte": ["« Je te le ramènerai. »\n\nElle te regarde, et pendant un instant tu vois toute la peur qu'elle retient derrière son visage dur.\n\n« Ne promets pas ce que tu ne peux pas tenir. » Mais sa voix tremble, et elle ne te dit pas de te taire."], "effets": [{"drapeau": "promesse_ewald"}], "choix": [{"t": "Revenir sur la place", "vers": "c1_011"}]}, "c1_052": {"scene": "palissade", "texte": ["« À la porte, je t'ai menti. Personne ne m'attendait. J'avais peur que tu ne me laisses pas entrer. »\n\nHilde te dévisage, surprise. Puis, lentement, ses épaules se détendent.\n\n« Au moins, maintenant, tu dis vrai. » Elle te tend la main. « Recommençons. Je suis Hilde. »"], "effets": [{"retirerDrapeau": "hilde_mefiance"}, {"drapeau": "hilde_neutre"}, {"ombre": -1}], "choix": [{"t": "Revenir sur la place", "vers": "c1_011"}]}, "c1_053": {"scene": "palissade", "texte": ["« Je ne te promets rien. Mais je ne repartirai pas sans savoir. »\n\nHilde hoche la tête, lentement. « C'est plus honnête que tout ce qu'on m'a dit cette semaine. »", {"si": {"pasDrapeau": "hilde_mefiance"}, "t": "Elle hésite, puis défait la cape de laine qu'elle porte sur les épaules et te la tend. « Les nuits sont froides, ici. Tu me la rendras. »"}], "effets": [{"si": {"pasDrapeau": "hilde_mefiance"}, "objet": "cape_laine"}, {"espoir": 1}], "choix": [{"t": "Revenir sur la place", "vers": "c1_011"}]}, "c1_060": {"scene": "place_nuit", "titre": "La nuit", "texte": ["La nuit est tombée sur Haldsted. Une lune maigre se lève au-dessus de la forêt. Le froid monte de la terre.\n\nTu dois choisir où passer la nuit."], "choix": [{"t": "Accepter le lit de Waldhar", "vers": "c1_070", "condition": {"visite": "c1_040"}, "raison": "Il faudrait être passé chez Waldhar"}, {"t": "Dormir dans la halle, près d'Oswin", "vers": "c1_080"}, {"t": "Veiller sur la palissade avec Hilde", "vers": "c1_090", "condition": {"pasDrapeau": "hilde_mefiance"}, "raison": "Hilde se méfie encore de toi"}]}, "c1_070": {"scene": "hutte_nuit", "texte": ["Waldhar t'installe dans son lit avec une joie sincère, souffle la chandelle et s'enroule dans une couverture près du feu.", {"si": {"drapeau": "a_bu"}, "t": "Le sommeil te prend d'un coup, lourd et doux comme une eau tiède."}, {"si": {"pasDrapeau": "a_bu"}, "t": "Le lit est confortable, mais le sommeil tarde à venir. Tu écoutes les braises craquer et la respiration régulière du guérisseur."}], "choix": [{"t": "Fermer les yeux", "vers": "c1_071", "montrer": {"drapeau": "a_bu"}}, {"t": "Fermer les yeux", "vers": "c1_075", "montrer": {"pasDrapeau": "a_bu"}}]}, "c1_071": {"scene": "lisiere", "texte": ["Quelqu'un chante.\n\nCe n'est pas une voix. C'est une mélodie sans voix, qui vient de très loin et de tout près à la fois, et elle est si belle que tu voudrais pleurer. Tu marches vers elle. L'herbe est fraîche sous tes pieds.\n\nSous tes pieds nus.\n\nTu t'arrêtes net. Tu es dehors, au-delà de la palissade, en chemise, à vingt pas de la lisière. Les premiers arbres se dressent devant toi, noirs contre la nuit. La mélodie s'est tue.\n\nEt quelque chose, entre les troncs, a des yeux qui brillent."], "effets": [{"ombre": 1}], "choix": [{"t": "Faire face", "vers": "c1_072"}, {"t": "Courir vers la palissade (test d'Habileté)", "vers": "c1_073"}]}, "c1_072": {"scene": "lisiere", "texte": ["Un loup gris sort du couvert, énorme, maigre, la babine retroussée. Tu n'as pas tes armes. Tu ramasses une branche morte et tu cries pour te donner du courage."], "combat": {"ennemi": {"nom": "Loup gris affamé", "vigueur": 10, "habilete": 7, "temperament": "agressif", "silhouette": "loup", "bete": true}, "malus": 1, "malusRaison": "Sans arme, en chemise", "victoire": "c1_074", "fuite": null}}, "c1_073": {"scene": "lisiere", "texte": ["Tu tournes le dos aux arbres et tu cours, de toutes tes forces, vers la masse sombre de la palissade."], "test": {"carac": "habilete", "mod": 0, "reussite": "c1_073b", "echec": "c1_072"}}, "c1_073b": {"scene": "place_nuit", "texte": ["Tu entends le loup derrière toi, son souffle, ses griffes sur la terre. Tu franchis la petite porte de la palissade sud, la claques derrière toi et laisses retomber la barre. Un choc sourd ébranle les rondins. Puis plus rien.\n\nTu restes là, adossé au bois, à reprendre ton souffle. La petite porte. Celle par laquelle Berengar et les siens sont partis.\n\nTu ne te souviens pas d'avoir levé la barre en sortant."], "choix": [{"t": "Rentrer chez Waldhar sans bruit", "vers": "c1_076"}]}, "c1_074": {"scene": "lisiere", "texte": ["Le loup recule enfin, une patte en sang, et disparaît entre les troncs avec un grondement. Tu restes seul à la lisière, la branche brisée à la main, le cœur battant à tout rompre.\n\nTu rentres au village par la petite porte de la palissade sud. Elle est ouverte. La barre a été levée.\n\nTu ne te souviens pas de l'avoir fait."], "choix": [{"t": "Rentrer chez Waldhar sans bruit", "vers": "c1_076"}]}, "c1_075": {"scene": "hutte_nuit", "texte": ["Bien après minuit, alors que tu somnoles enfin, un léger bruit te tire du sommeil. La porte. Quelqu'un sort.\n\nTu entrouvres les yeux. La couverture près du feu est vide.\n\nTu attends, immobile, longtemps. Puis la porte se rouvre sans bruit, et Waldhar se recouche près des braises en soupirant. Ses pieds, dans la lueur du foyer, sont noirs de terre.\n\nUn guérisseur appelé au chevet d'un malade, sans doute. Sans doute."], "effets": [{"drapeau": "waldhar_sorti"}], "choix": [{"t": "Attendre le matin", "vers": "c1_100"}]}, "c1_076": {"scene": "hutte_nuit", "texte": ["Dans la maison, Waldhar dort près du feu, enroulé dans sa couverture. Il ne bouge pas quand tu te glisses dans le lit, les pieds glacés et couverts de terre.\n\nTu ne dors plus de la nuit."], "choix": [{"t": "Attendre le matin", "vers": "c1_100"}]}, "c1_080": {"scene": "halle", "texte": ["Oswin te fait installer une paillasse près du feu. Le vieil homme ne dort pas ; tu l'entends remuer, soupirer, parler tout bas à des gens qui ne sont pas là.\n\nLa nuit est longue, mais rien ne se passe. Au matin, tu es reposé.", {"si": {"drapeau": "a_bu"}, "t": "Tu as rêvé d'une mélodie très belle, que tu n'arrives plus à te rappeler. À ton réveil, tu es debout près de la porte de la halle, la main sur le loquet. Oswin te regarde, livide."}], "effets": [{"soinComplet": true}, {"si": {"drapeau": "a_bu"}, "ombre": 1}], "choix": [{"t": "Sortir dans le matin", "vers": "c1_100"}]}, "c1_090": {"scene": "palissade_nuit", "texte": ["Hilde te fait une place sur le chemin de ronde. Vous vous asseyez dos aux rondins, face à la forêt, enveloppés dans vos manteaux.\n\nPendant des heures, rien. Elle te parle un peu de son père, mort à la chasse, d'Ewald qui voulait voir les Montagnes de Fer. Tu lui parles de ta route. La lune monte.\n\nPuis, au cœur de la nuit, tu l'entends."], "choix": [{"t": "Écouter", "vers": "c1_091"}]}, "c1_091": {"scene": "palissade_nuit", "texte": ["C'est à peine un son. Une mélodie sans voix, qui flotte au-dessus de la plaine entre le village et la forêt. Elle n'a pas de direction ; elle est partout.\n\nHilde t'agrippe le bras. « Tu l'entends ? »\n\nEn bas, dans une maison près de la palissade, une porte s'ouvre. Une silhouette en chemise sort dans la rue, pieds nus, et marche vers la petite porte sud d'un pas tranquille.", {"si": {"drapeau": "a_bu"}, "t": "Et toi, tu sens tes jambes se lever. Tu veux la suivre. La mélodie est si belle. Hilde te rattrape par l'épaule, te secoue. « Reste ici ! »"}], "effets": [{"indice": "chant"}, {"si": {"drapeau": "a_bu"}, "ombre": 1}], "choix": [{"t": "Sauter du chemin de ronde et rattraper la silhouette", "vers": "c1_092"}]}, "c1_092": {"scene": "place_nuit", "texte": ["Tu te laisses tomber dans la rue et rattrapes la silhouette avant la porte. C'est un vieil homme, le tanneur, d'après Hilde. Ses yeux sont ouverts mais ne voient rien. Il se débat sans un mot quand tu le retiens, avec une force qui n'est pas la sienne, puis s'effondre d'un coup dans tes bras.\n\nLa mélodie s'est tue.\n\nAu même moment, un hurlement monte de la bergerie, de l'autre côté de la palissade. Les moutons bêlent de terreur. Quelque chose s'est glissé par la petite porte entrouverte."], "effets": [{"drapeau": "tanneur_sauve"}, {"espoir": 1}], "choix": [{"t": "Courir à la bergerie, torche en main", "vers": "c1_093", "condition": {"objet": "torche"}, "raison": "Il te faudrait une torche", "effets": [{"drapeau": "torche_allumee"}]}, {"t": "Courir à la bergerie dans le noir", "vers": "c1_093"}]}, "c1_093": {"scene": "bergerie", "texte": ["Dans la bergerie, un loup gris, énorme et maigre, tient un agneau sous ses pattes. Il lève la tête vers toi et gronde.", {"si": {"drapeau": "torche_allumee"}, "t": "La flamme de ta torche se reflète dans ses yeux. Il recule d'un pas : il n'aime pas le feu."}, {"si": {"pasDrapeau": "hilde_mefiance"}, "t": "Derrière toi, Hilde arme son arc."}], "combat": {"ennemi": {"nom": "Loup gris affamé", "vigueur": 10, "habilete": 7, "temperament": "agressif", "silhouette": "loup", "bete": true}, "victoire": "c1_094", "fuite": "c1_095", "allie": {"si": {"pasDrapeau": "hilde_mefiance"}, "nom": "Hilde", "degats": 2, "texte": "Une flèche de Hilde siffle et se plante dans l'épaule du loup."}}}, "c1_094": {"scene": "bergerie", "texte": ["Le loup s'enfuit enfin par où il est venu, en sang, et disparaît vers la forêt. Les moutons se taisent peu à peu.\n\nHilde s'approche, essoufflée. Elle regarde la petite porte, puis toi.\n\n« Le loup ne l'a pas ouverte tout seul, cette porte. Quelqu'un a levé la barre. » Elle serre les dents. « Le tanneur était encore dans la rue. Ce n'est pas lui. »"], "effets": [{"drapeau": "loup_chasse"}], "choix": [{"t": "Ramener le tanneur chez lui et attendre l'aube", "vers": "c1_100"}]}, "c1_095": {"scene": "bergerie", "texte": ["Tu recules hors de la bergerie et refermes la claie derrière toi. Le loup ne te suit pas. Tu l'entends emporter l'agneau dans la nuit, vers la forêt.\n\nCe n'est qu'un agneau. Mais le cri de la bête te poursuit longtemps."], "effets": [{"espoir": -1}], "choix": [{"t": "Ramener le tanneur chez lui et attendre l'aube", "vers": "c1_100"}]}, "c1_100": {"scene": "aube", "titre": "L'aube", "texte": ["L'aube se lève, grise et froide, sur Haldsted.", {"si": {"drapeau": "tanneur_sauve"}, "t": "Cette nuit, pour la première fois depuis sept jours, personne n'a disparu. Le tanneur ne se souvient de rien. La nouvelle fait le tour du village et, peu à peu, des volets s'ouvrent."}, {"si": {"pasDrapeau": "tanneur_sauve"}, "t": "Un cri déchire le matin : le vieux tanneur a disparu. Sa porte est ouverte, ses sabots rangés près du seuil. Le village se referme sur lui-même comme une main sur une blessure."}, "Oswin te fait appeler à la halle. Le vieil homme a l'air d'avoir pris dix ans en une nuit.\n\n« Ce n'est pas qu'ici. Les villages du fleuve, plus bas, ont perdu des gens aussi. Je crois que la réponse est là-bas, ou plus loin encore. » Il te regarde droit dans les yeux. « Iras-tu ? »"], "choix": [{"t": "Accepter", "vers": "c1_101"}]}, "c1_101": {"scene": "aube", "texte": ["Tu acceptes. Oswin te serre la main, longuement.", {"si": {"pasObjet": "lettre_oswin"}, "t": "Il écrit à la hâte une lettre pour les chefs des villages du fleuve, la scelle de cire brune et te la confie."}, {"si": {"drapeau": "hilde_confiance"}, "t": "Quand tu sors de la halle, Hilde t'attend devant la porte, son arc à l'épaule et un sac sur le dos.\n\n« Ne discute pas. C'est mon frère. Et tu ne connais pas le fleuve comme moi. »\n\nTu ne discutes pas."}, {"si": {"drapeau": "hilde_neutre"}, "t": "Quand tu sors de la halle, Hilde t'attend devant la porte, son arc à l'épaule et un sac sur le dos.\n\n« J'ai réfléchi toute la nuit. Je viens. Ne te fais pas d'idées : c'est pour Ewald. »"}, {"si": {"drapeau": "hilde_mefiance"}, "t": "Hilde te regarde partir depuis la palissade. Elle ne fait pas un geste. Tu sens son regard dans ton dos jusqu'au premier tournant du chemin."}, "Le chemin du fleuve file vers le sud, entre la plaine et la lisière.\n\nDerrière toi, sur le seuil de sa porte verte, Waldhar te salue de la main avec un grand sourire."], "effets": [{"si": {"pasObjet": "lettre_oswin"}, "objet": "lettre_oswin"}, {"si": {"pasDrapeau": "hilde_mefiance"}, "drapeau": "compagnon_hilde"}], "fin": "chapitre"}}}};
+const DECORS = {};          // décors disponibles (gravures du domaine public), sinon dessins SVG
+const VERSION_SAUVEGARDE = 1;
+
+const HEROS = {
+  elfe:   { nom:"Elrevan", type:"Elfe de la Forêt Noire", vig:18, hab:8, esp:7, atout:"Voit dans le noir. Les elfes lui ouvrent leurs portes.", phrase:"Sentinelle du roi, envoyé à l'orée occidentale de la forêt." },
+  nain:   { nom:"Thekk", type:"Nain d'Erebor, fils de Durlin", vig:22, hab:7, esp:7, atout:"Lit les runes et connaît la pierre. Résiste mieux à l'Ombre.", phrase:"Marchand d'outils en route vers le sud, qui n'aime pas les mains qui tremblent." },
+  homme:  { nom:"Leofric", type:"Homme du Nord, de Bréholt", vig:20, hab:7, esp:9, atout:"Connu des villageois : les témoins lui parlent volontiers.", phrase:"Cousin de Berengar, dont la famille a disparu la nuit dernière." },
+  rodeur: { nom:"Dagoril", type:"Rôdeur dúnadan", vig:20, hab:8, esp:8, atout:"Pistage. Athelas : soigne 6 Vigueur, une fois par chapitre.", phrase:"Venu de l'Ouest sur la trace de rumeurs que personne ne veut croire." }
+};
+
+let S = null;   // la partie en cours
+const ch = () => CHAPITRES[S.chapitre];
+const d6 = () => 1 + Math.floor(Math.random()*6);
+const paliers = () => S.heros==='nain' ? [5,8,10] : [4,7,10];
+function espMax(){ return HEROS[S.heros].esp - (S.ombre >= paliers()[1] ? 2 : 0); }
+
+function partieNeuve(h){
+  const H=HEROS[h];
+  return { v:VERSION_SAUVEGARDE, heros:h, chapitre:'ch1', vig:H.vig, vigMax:H.vig, hab:H.hab, esp:H.esp, ombre:0, pieces:5, provisions:3,
+    inventaire:[], indices:[], drapeaux:[], visites:[], carte:[], athelas:false, noeud:null, texte:[], puces:[], combat:null, test:null, mode:'lecture', instantane:null };
+}
+
+/* ---------- Conditions et effets ---------- */
+function verif(c){
+  if(!c) return true;
+  if(c.heros && !c.heros.includes(S.heros)) return false;
+  if(c.drapeau && !S.drapeaux.includes(c.drapeau)) return false;
+  if(c.pasDrapeau && S.drapeaux.includes(c.pasDrapeau)) return false;
+  if(c.objet && !S.inventaire.includes(c.objet)) return false;
+  if(c.pasObjet && S.inventaire.includes(c.pasObjet)) return false;
+  if(c.indice && !S.indices.includes(c.indice)) return false;
+  if(c.pasIndice && S.indices.includes(c.pasIndice)) return false;
+  if(c.visite && !S.visites.includes(c.visite)) return false;
+  if(c.pasVisite && S.visites.includes(c.pasVisite)) return false;
+  if(c.visitesMin && c.visitesMin.liste.filter(v=>S.visites.includes(v)).length < c.visitesMin.n) return false;
+  if(c.carac){ for(const [k,v] of Object.entries(c.carac)) if(S[k.slice(0,3)] < v) return false; }
+  if(c.ombreMax!=null && S.ombre > c.ombreMax) return false;
+  if(c.piecesMin!=null && S.pieces < c.piecesMin) return false;
+  return true;
+}
+function appliquer(liste, puces){
+  for(const e of liste||[]){
+    if(e.si && !verif(e.si)) continue;
+    if(e.vigueur){ const av=S.vig; S.vig=Math.max(0,Math.min(S.vigMax,S.vig+e.vigueur)); if(S.vig!==av) puces.push([ (S.vig>av?'+':'')+(S.vig-av)+' Vigueur', S.vig>av?'bien':'mal']); }
+    if(e.espoir){ const av=S.esp; S.esp=Math.max(0,Math.min(espMax(),S.esp+e.espoir)); if(S.esp!==av) puces.push([(S.esp>av?'+':'')+(S.esp-av)+' Espoir', S.esp>av?'bien':'mal']); }
+    if(e.habilete){ S.hab+=e.habilete; puces.push([(e.habilete>0?'+':'')+e.habilete+' Habileté', e.habilete>0?'bien':'mal']); }
+    if(e.ombre){ const av=S.ombre; S.ombre=Math.max(0,Math.min(10,S.ombre+e.ombre)); if(S.ombre!==av){ puces.push([(S.ombre>av?"L'Ombre grandit":"L'Ombre recule")+' ('+S.ombre+'/10)','ombre']); S.esp=Math.min(S.esp,espMax()); } }
+    if(e.pieces){ S.pieces=Math.max(0,S.pieces+e.pieces); puces.push([(e.pieces>0?'+':'')+e.pieces+' pièces', '']); }
+    if(e.provisions){ S.provisions+=e.provisions; puces.push(['+'+e.provisions+' provision','bien']); }
+    if(e.objet && !S.inventaire.includes(e.objet)){
+      if(S.inventaire.length>=8) puces.push(['Inventaire plein','mal']);
+      else { S.inventaire.push(e.objet); puces.push(['Objet : '+ch().items[e.objet].nom,'']); }
+    }
+    if(e.retirerObjet){ S.inventaire=S.inventaire.filter(o=>o!==e.retirerObjet); }
+    if(e.indice && !S.indices.includes(e.indice)){ S.indices.push(e.indice); puces.push(['Indice noté : '+ch().indices[e.indice].nom,'indice']); }
+    if(e.drapeau && !S.drapeaux.includes(e.drapeau)) S.drapeaux.push(e.drapeau);
+    if(e.retirerDrapeau) S.drapeaux=S.drapeaux.filter(d=>d!==e.retirerDrapeau);
+    if(e.carte && !S.carte.includes(e.carte)){ S.carte.push(e.carte); puces.push(['Carte : nouveau lieu','']); }
+    if(e.soinComplet && S.vig<S.vigMax){ const g=S.vigMax-S.vig; S.vig=S.vigMax; puces.push(['+'+g+' Vigueur','bien']); }
+  }
+}
+function texteDe(n){
+  return n.texte.filter(t=>typeof t==='string'||verif(t.si)).map(t=>typeof t==='string'?t:t.t).join('\n\n').split(/\n\n+/);
+}
+// Entrer dans un nœud : effets du choix, texte figé, effets du nœud. Renvoie l'état d'arrivée.
+function entrer(id, effetsChoix, debutChapitre){
+  const n=ch().noeuds[id], puces=[];
+  appliquer(effetsChoix, puces);
+  const texte=texteDe(n);
+  appliquer(n.effets, puces);
+  if(!S.visites.includes(id)) S.visites.push(id);
+  S.noeud=id; S.texte=texte; S.puces=puces; S.test=null;
+  if(debutChapitre){ S.instantane=null; S.instantane=JSON.parse(JSON.stringify(S)); }
+  if(S.ombre>=10){ S.mode='mort'; S.mort='ombre'; }
+  else if(S.vig<=0){ S.mode='mort'; S.mort='vigueur'; }
+  else S.mode='lecture';
+  return puces;
+}
+function choixVisibles(n){ return (n.choix||[]).filter(c=>verif(c.montrer)); }
+
+/* ---------- Combat ---------- */
+const BAT={attaque:'ruse', ruse:'defense', defense:'attaque'};          // A bat B
+const CONTRE={ruse:'attaque', defense:'ruse', attaque:'defense'};       // posture qui bat celle-ci
+const BASE={attaque:3, ruse:2, defense:1};
+const BONUS_POSTURE=3, RIPOSTE=3;
+const NOMP={attaque:'Attaque', ruse:'Ruse', defense:'Défense'};
+const TEMPE={
+  agressif:{attaque:.6,ruse:.25,defense:.15,txt:'Agressif : il attaque souvent.'},
+  ruse:{attaque:.25,ruse:.5,defense:.25,txt:'Rusé : il feinte souvent.'},
+  prudent:{attaque:.2,ruse:.25,defense:.55,txt:'Prudent : il se défend souvent.'}
+};
+// L'ennemi suit son tempérament, mais lit le joueur qui répète deux fois le même geste
+function choixEnnemi(E, hist, alea=Math.random){
+  const lit = E.lit!=null ? E.lit : (E.bete ? .4 : .6);
+  if(hist.length>=2 && hist[hist.length-1]===hist[hist.length-2] && alea()<lit) return CONTRE[hist[hist.length-1]];
+  const w=TEMPE[E.temperament]; let r=alea();
+  for(const p of ['attaque','ruse','defense']){ if((r-=w[p])<0) return p; }
+  return 'defense';
+}
+// Un échange : postures p (héros) et q (ennemi), dés [h1,h2,e1,e2], modificateur de Force du héros
+function resoudre(hab, ehab, p, q, des, mod){
+  const fH=hab+des[0]+des[1]+(BAT[p]===q?BONUS_POSTURE:0)+mod;
+  const fE=ehab+des[2]+des[3]+(BAT[q]===p?BONUS_POSTURE:0);
+  const r={fH, fE, versEnnemi:0, versHeros:0, riposte:false, decisif:false};
+  if(fH>fE){
+    const rip = p==='defense' && q==='attaque';
+    let d = rip ? RIPOSTE : BASE[p]; if(q==='defense' && p!=='defense') d=Math.max(1,d-1);
+    Object.assign(r,{versEnnemi:d, riposte:rip, decisif:BAT[p]===q});
+  } else if(fE>fH){
+    const rip = q==='defense' && p==='attaque';
+    let d = rip ? RIPOSTE : BASE[q]; if(p==='defense' && q!=='defense') d=Math.max(1,d-1);
+    Object.assign(r,{versHeros:d, riposte:rip});
+  }
+  return r;
+}
+
+if(typeof module!=='undefined') module.exports={ HEROS, CHAPITRES, BAT, CONTRE, BASE, TEMPE, choixEnnemi, resoudre, partieNeuve, verif, appliquer, entrer, choixVisibles, texteDe,
+  get S(){return S;}, set S(v){S=v;} };
+
+/* ---------- Dessins : gravures ---------- */
+function rng(seed){ let s=seed; return ()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+let uid=0;
+function defs(id, ciel){
+  return `<defs>
+    <linearGradient id="ciel${id}" x1="0" y1="0" x2="0" y2="1">${ciel.map((c,i)=>`<stop offset="${i/(ciel.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>
+    <pattern id="hach${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-width="1.1" opacity=".5"/></pattern>
+    <pattern id="hach2${id}" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#000" stroke-width=".7" opacity=".35"/></pattern>
+    <pattern id="ciel-h${id}" width="400" height="7" patternUnits="userSpaceOnUse"><line x1="0" y1="3" x2="400" y2="3" stroke="#000" stroke-width=".4" opacity=".09"/></pattern>
+    <filter id="grain${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .05  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <radialGradient id="lueur${id}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3c77a" stop-opacity=".9"/><stop offset=".4" stop-color="#d8913f" stop-opacity=".35"/><stop offset="1" stop-color="#d8913f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vign${id}" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+  </defs>`;
+}
+function ligneArbres(r, y, amp, coul, id, pointu){
+  let d=`M0 ${y}`; let x=0;
+  while(x<=410){ const w=6+r()*12, h=amp*(.5+r()*.7);
+    if(pointu) d+=` L${x+w*.5} ${y-h} L${x+w} ${y-h*.15}`;
+    else d+=` Q${x+w*.15} ${y-h} ${x+w*.5} ${y-h*.95} Q${x+w*.9} ${y-h} ${x+w} ${y-h*.3}`;
+    x+=w; }
+  d+=` L410 240 L0 240 Z`;
+  return `<path d="${d}" fill="${coul}"/><path d="${d}" fill="url(#hach${id})" opacity=".55"/>`;
+}
+function maison(x,y,w,h,coul,fenetre,id){
+  const t=h*.75;
+  return `<path d="M${x} ${y} v${-h} l${w/2} ${-t} l${w/2} ${t} v${h} z" fill="${coul}"/><path d="M${x-3} ${y-h+1} l${w/2+3} ${-t-3} l${w/2+3} ${t+3}" fill="none" stroke="#000" stroke-width="2.4" opacity=".6"/>
+    <path d="M${x} ${y} v${-h} l${w/2} ${-t} l${w/2} ${t} v${h} z" fill="url(#hach2${id})"/>
+    ${fenetre?`<rect x="${x+w*.38}" y="${y-h*.62}" width="${w*.22}" height="${h*.28}" fill="#f0bf6a"/><circle cx="${x+w*.49}" cy="${y-h*.48}" r="${w*.6}" fill="url(#lueur${id})" opacity=".5"/>`:''}`;
+}
+function palissade(x0,x1,y,h,coul,id){
+  let d=''; for(let x=x0;x<x1;x+=6){ const hh=h*(.9+((x*7)%5)/25); d+=`M${x} ${y} v${-hh} l3 -5 l3 5 v${hh} z `; }
+  return `<path d="${d}" fill="${coul}"/><path d="${d}" fill="url(#hach${id})" opacity=".7"/><line x1="${x0}" y1="${y-h*.35}" x2="${x1}" y2="${y-h*.35}" stroke="#000" stroke-width="1.5" opacity=".5"/>`;
+}
+function lune(x,y,r,coul){ return `<circle cx="${x}" cy="${y}" r="${r*2.6}" fill="${coul}" opacity=".08"/><circle cx="${x}" cy="${y}" r="${r}" fill="${coul}"/><circle cx="${x+r*.35}" cy="${y-r*.2}" r="${r*.9}" fill="#0b1018" opacity=".0"/>`; }
+function fumee(x,y,coul){ return `<path d="M${x} ${y} c-6 -10 8 -16 0 -28 c-7 -10 9 -16 2 -30" stroke="${coul}" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/>`; }
+function tronc(x,y,w,h,coul,id){ return `<path d="M${x} ${y} C${x+w*.1} ${y-h*.4} ${x-w*.1} ${y-h*.8} ${x+w*.2} ${y-h} L${x+w*.8} ${y-h} C${x+w*1.05} ${y-h*.7} ${x+w*.85} ${y-h*.3} ${x+w*1.1} ${y} Z" fill="${coul}"/><path d="M${x} ${y} C${x+w*.1} ${y-h*.4} ${x-w*.1} ${y-h*.8} ${x+w*.2} ${y-h} L${x+w*.8} ${y-h} C${x+w*1.05} ${y-h*.7} ${x+w*.85} ${y-h*.3} ${x+w*1.1} ${y} Z" fill="url(#hach${id})"/>`; }
+function personnage(x,y,s,coul,arc){ // petite silhouette debout
+  return `<g transform="translate(${x} ${y}) scale(${s})" fill="${coul}"><circle cx="0" cy="-30" r="4.2"/><path d="M-5 -25 L5 -25 L7 -8 L4 0 L1 0 L0 -9 L-1 0 L-4 0 L-7 -8 Z"/>${arc?'<path d="M9 -38 Q17 -22 9 -6" stroke="'+coul+'" stroke-width="1.4" fill="none"/>':''}</g>`;
+}
+const CIELS={
+  crepuscule:['#2c2d3c','#5a4d57','#a9785a','#d4a46a'],
+  nuit:['#06080d','#0f1724','#1f2c40'],
+  aube:['#4a525e','#8a8c8a','#c9bea0','#dcc9a0'],
+  interieur:['#1b140e','#2a1e14','#1a130d']
+};
+function scene(cle, arene){
+  const id=++uid, r=rng(cle.length*97+cle.charCodeAt(0)*13);
+  const T={route_crepuscule:'crepuscule',colline:'crepuscule',porte:'crepuscule',place:'crepuscule',maison_vide:'crepuscule',halle:'interieur',hutte:'interieur',palissade:'crepuscule',place_nuit:'nuit',hutte_nuit:'interieur',lisiere:'nuit',palissade_nuit:'nuit',bergerie:'nuit',aube:'aube'}[cle]||'nuit';
+  const nuit=T==='nuit', loin= nuit?'#121a26':T==='aube'?'#59605f':'#3a3540', mi= nuit?'#0b1119':T==='aube'?'#3c4240':'#26242a', pres= nuit?'#05070a':T==='aube'?'#1e221f':'#141316';
+  let s=`<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${defs(id,CIELS[T])}<rect width="400" height="240" fill="url(#ciel${id})"/><rect width="400" height="240" fill="url(#ciel-h${id})"/>`;
+  if(T==='interieur'){
+    const feu = cle==='hutte_nuit' ? .45 : 1;
+    s+=`<rect x="0" y="0" width="400" height="240" fill="#20170f"/>`;
+    for(let x=-20;x<420;x+=58) s+=`<rect x="${x}" y="0" width="12" height="240" fill="#120d08"/>`;
+    s+=`<rect x="0" y="28" width="400" height="10" fill="#0e0a06"/><rect width="400" height="240" fill="url(#hach2${id})" opacity=".6"/>`;
+    s+=`<circle cx="${cle==='halle'?300:90}" cy="170" r="150" fill="url(#lueur${id})" opacity="${.8*feu}"/>`;
+    if(cle==='halle'){ s+=`<path d="M270 200 l14 -26 l10 16 l8 -22 l12 32 z" fill="#f2b867" opacity=".9"/><rect x="250" y="198" width="90" height="10" fill="#0c0805"/>
+      <path d="M150 210 v-70 q20 -18 40 0 v70 z" fill="#0c0805"/><g fill="#0c0805"><circle cx="170" cy="150" r="9"/><path d="M155 165 q15 -10 30 0 l4 45 h-38 z"/></g>`; }
+    else { s+=`<path d="M70 200 l12 -22 l9 14 l7 -18 l10 28 z" fill="#f2b867" opacity="${feu}"/><path d="M55 206 h70 v8 h-70z" fill="#0c0805"/>
+      <path d="M150 40 v14 M175 40 v18 M200 40 v12 M230 40 v16" stroke="#3b2b17" stroke-width="5" stroke-linecap="round"/>
+      <rect x="230" y="160" width="140" height="8" fill="#0c0805"/><rect x="240" y="168" width="6" height="40" fill="#0c0805"/><rect x="354" y="168" width="6" height="40" fill="#0c0805"/>
+      <path d="M260 160 q8 -12 16 0z M290 160 q8 -12 16 0z M320 160 q8 -12 16 0z" fill="#2c2016"/>
+      <rect x="250" y="70" width="120" height="5" fill="#0c0805"/><path d="M258 70 v-12 h10 v12 M280 70 v-16 h8 v16 M300 70 v-10 h12 v10 M330 70 v-14 h9 v14" fill="#2c2016"/>`;
+      if(cle==='hutte_nuit') s+=`<path d="M60 222 q40 -16 80 0 z" fill="#0c0805"/>`; }
+  } else {
+    if(nuit) s+=lune(310,50,13,'#e9e2c8'); else if(T==='crepuscule') s+=`<circle cx="70" cy="150" r="26" fill="#f1c27a" opacity=".55"/>`; else s+=`<circle cx="330" cy="150" r="30" fill="#f1e3bd" opacity=".5"/>`;
+    if(nuit) for(let i=0;i<26;i++) s+=`<circle cx="${r()*400}" cy="${r()*100}" r="${.4+r()*.7}" fill="#e9e2c8" opacity="${.3+r()*.5}"/>`;
+    s+=ligneArbres(r, 128, 26, loin, id, true);
+    if(cle==='lisiere'||arene&&nuit&&cle!=='bergerie'){
+      s+=ligneArbres(r, 175, 60, mi, id, true);
+      for(let i=0;i<5;i++) s+=tronc(20+i*85+r()*20, 245, 18+r()*10, 240, pres, id);
+      if(cle==='lisiere'&&!arene) s+=`<g fill="#d9e48a"><circle cx="214" cy="160" r="1.8"/><circle cx="224" cy="160" r="1.8"/></g>`;
+      s+=`<rect x="0" y="205" width="400" height="40" fill="${pres}"/>`;
+    } else if(cle==='colline'){
+      s+=`<path d="M0 240 L0 170 Q120 120 250 150 T400 140 L400 240Z" fill="${mi}"/><path d="M0 240 L0 170 Q120 120 250 150 T400 140 L400 240Z" fill="url(#hach${id})" opacity=".6"/>`;
+      s+=palissade(200,330,190,18,pres,id); s+=maison(230,182,22,12,pres,0,id)+maison(270,180,30,15,pres,1,id)+maison(305,183,20,11,pres,0,id);
+      s+=`<path d="M0 240 L0 205 Q100 190 200 215 L200 240Z" fill="${pres}"/>`;
+    } else if(cle==='route_crepuscule'){
+      s+=ligneArbres(r, 150, 22, mi, id, false);
+      s+=palissade(120,300,190,24,pres,id)+maison(150,178,26,16,pres,0,id)+maison(190,175,40,22,pres,1,id)+maison(240,178,26,15,pres,0,id)+fumee(210,135,'#cdbfa8');
+      s+=`<path d="M0 240 L0 200 Q200 185 400 205 L400 240Z" fill="${pres}"/><path d="M160 240 Q200 205 210 196 L218 196 Q220 210 260 240Z" fill="#3a3437" opacity=".7"/>`;
+    } else if(cle==='porte'||cle==='palissade'||cle==='palissade_nuit'){
+      s+=palissade(0,400,215,86,pres,id);
+      s+=`<rect x="150" y="128" width="100" height="88" fill="#000" opacity=".3"/><path d="M160 215 v-80 h80 v80" fill="${mi}"/><path d="M160 215 v-80 h80 v80" fill="url(#hach2${id})"/><line x1="200" y1="135" x2="200" y2="215" stroke="#000" stroke-width="2"/>`;
+      s+=`<rect x="0" y="128" width="400" height="5" fill="#000" opacity=".5"/>`+personnage(cle==='porte'?290:250,128,1.3,pres,true);
+      if(cle==='palissade_nuit') s+=personnage(220,128,1.3,pres,false);
+      s+=`<rect x="0" y="215" width="400" height="30" fill="${pres}"/>`;
+    } else if(cle==='bergerie'){
+      s+=ligneArbres(r, 165, 30, mi, id, true);
+      s+=`<path d="M40 170 h320 v6 h-320z M40 190 h320 v6 h-320z" fill="${pres}"/>`; for(let x=40;x<=360;x+=40) s+=`<rect x="${x}" y="160" width="6" height="60" fill="${pres}"/>`;
+      for(let i=0;i<5;i++){ const x=70+i*62+r()*10; s+=`<ellipse cx="${x}" cy="214" rx="14" ry="9" fill="#2b2f36"/><circle cx="${x+13}" cy="208" r="4.5" fill="#15181d"/>`; }
+      s+=`<rect x="0" y="222" width="400" height="20" fill="${pres}"/>`;
+    } else if(cle==='aube'){
+      s+=ligneArbres(r, 158, 24, mi, id, false);
+      s+=palissade(60,340,200,30,pres,id)+maison(110,190,30,18,pres,0,id)+maison(160,186,48,26,pres,0,id)+maison(230,190,30,17,pres,0,id)+fumee(185,138,'#efe6cf')+fumee(245,152,'#efe6cf');
+      s+=`<path d="M0 240 L0 208 Q200 196 400 212 L400 240Z" fill="${pres}"/>`;
+    } else { // place, place_nuit, maison_vide
+      s+=ligneArbres(r, 150, 18, mi, id, false);
+      const fen = cle==='place';
+      s+=maison(10,215,70,46,pres,0,id)+maison(95,215,60,38,pres,0,id)+maison(170,215,96,62,pres,fen,id)+maison(280,215,58,40,pres,cle==='maison_vide'?0:fen,id)+maison(345,215,62,44,pres,0,id);
+      if(cle==='maison_vide') s+=`<rect x="300" y="190" width="16" height="25" fill="#000"/><path d="M316 190 l8 4 v25 l-8 -4z" fill="${mi}"/>`;
+      s+=`<rect x="0" y="214" width="400" height="30" fill="${pres}"/>`+(cle==='place'?personnage(130,236,1.3,'#000',false):'');
+      s+=`<circle cx="235" cy="226" r="8" fill="none" stroke="#000" stroke-width="3" opacity=".7"/>`;
+    }
+  }
+  s+=`<rect width="400" height="240" filter="url(#grain${id})" opacity=".55"/><rect width="400" height="240" fill="url(#vign${id})"/></svg>`;
+  return s;
+}
+// Fond d'une scène : la gravure du domaine public si le robot Décors l'a téléchargée, sinon le dessin
+function fond(cle, arene){
+  const d=DECORS[cle] || (cle==='accueil' ? null : null);
+  if(!d) return scene(cle==='accueil'?'route_crepuscule':cle, arene);
+  return `<div class="decor ${arene?'arene-fond':''}" data-cle="${cle}"><img src="art/decor/${cle}.jpg" alt="" decoding="async"><svg viewBox="0 0 400 240" preserveAspectRatio="none"><defs><radialGradient id="vg-${cle}" cx=".5" cy=".45" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient></defs><rect width="400" height="240" fill="url(#vg-${cle})"/></svg></div>`;
+}
+function credits(){
+  const vus={}; Object.values(DECORS).forEach(d=>{ vus[d.auteur]=1; });
+  const a=Object.keys(vus); return a.length ? ' : '+a.join(', ') : '';
+}
+function changerGravure(box, cle){
+  if(box.dataset.cle===cle) return;
+  box.dataset.cle=cle;
+  const anciens=[...box.children];
+  box.insertAdjacentHTML('beforeend', fond(cle));
+  const nv=box.lastElementChild; nv.style.opacity=0;
+  requestAnimationFrame(()=>{ nv.style.opacity=1; anciens.forEach(a=>{ a.style.opacity=0; setTimeout(()=>a.remove(),450); }); });
+}
+
+/* ---------- Silhouettes ---------- */
+// Personnages en ombres chinoises, avec un liseré de lumière lunaire. Un viewBox haut pour les gens, large pour les bêtes.
+const SIL={
+  elfe:{vb:'0 0 120 200', d:`
+    <path d="M50 28 l-8 -6 l7 10z"/>
+    <path d="M51 22 q8 -12 17 -1 q3 16 -2 30 q8 22 2 44 l-6 -2 q2 -24 -6 -40 q-6 -14 -5 -31z"/>
+    <ellipse cx="58" cy="30" rx="8" ry="9.5"/>
+    <path d="M52 39 q6 3 12 0 l6 6 q4 20 1 38 l-4 18 l-20 0 l-2 -18 q-3 -22 1 -38z"/>
+    <path d="M51 43 q-16 34 -20 100 q12 9 24 4 l2 -66z"/>
+    <path d="M65 40 l8 -2 l7 40 l-7 2z"/><path d="M70 36 l2 -10 l3 9z M74 37 l3 -9 l2 9z"/>
+    <path d="M49 100 l-5 92 h10 l7 -68 l5 68 h10 l-5 -92z"/>
+    <path d="M66 47 q14 10 20 26 l-5 3 q-8 -14 -18 -22z"/>
+    <path d="M87 20 q24 56 0 132" fill="none" stroke="#06070a" stroke-width="3.6"/>
+    <line x1="87" y1="20" x2="87" y2="152" stroke="rgba(232,224,203,.5)" stroke-width=".7"/>`},
+  nain:{vb:'0 0 120 200', d:`
+    <path d="M44 86 q14 -22 30 0 l1 5 h-32z"/><rect x="57" y="88" width="3" height="12"/>
+    <circle cx="59" cy="96" r="11"/>
+    <path d="M46 98 q13 5 26 0 q4 26 -13 46 q-16 -20 -13 -46z"/>
+    <path d="M32 110 q27 -14 54 0 l7 54 q-17 9 -34 9 q-17 0 -34 -9z"/>
+    <path d="M38 168 l-3 26 h16 l6 -22 l6 22 h16 l-3 -26z"/>
+    <path d="M86 116 q12 14 8 36 l-7 0 q1 -18 -7 -28z"/>
+    <path d="M80 160 L100 64" stroke="#06070a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M93 60 q24 -8 26 16 q-14 2 -24 -4z M98 66 q-12 -6 -14 6 q8 0 14 -2z"/>`},
+  homme:{vb:'0 0 120 200', d:`
+    <path d="M46 30 q12 -18 26 0 v4 h-26z"/>
+    <circle cx="59" cy="38" r="10.5"/>
+    <path d="M44 50 q15 -7 30 0 l9 52 l-7 4 l-3 40 l7 46 h-12 l-9 -44 l-7 44 h-12 l5 -46 l-4 -40 l-6 -4z"/>
+    <path d="M45 52 q-12 40 -6 86 l10 2 l2 -70z"/>
+    <path d="M88 4 l-5 16 h10z"/><path d="M88 18 L79 194" stroke="#06070a" stroke-width="4"/>
+    <path d="M74 56 q10 8 12 22 l-6 2 q-2 -12 -9 -18z"/>
+    <ellipse cx="34" cy="100" rx="20" ry="24"/><circle cx="34" cy="100" r="4.5" fill="rgba(232,224,203,.35)" stroke="none"/>
+    <path d="M18 92 q16 -6 32 0" fill="none" stroke="rgba(232,224,203,.25)" stroke-width="1"/>`},
+  rodeur:{vb:'0 0 120 200', d:`
+    <path d="M42 30 q16 -22 32 0 l3 22 q-19 9 -36 0z"/>
+    <path d="M36 52 q22 -10 42 0 l16 96 q-12 12 -26 8 l-3 -22 l7 58 h-13 l-11 -52 l-6 52 h-13 l4 -58 l-5 22 q-14 4 -22 -8z"/>
+    <path d="M78 74 l30 -38" stroke="#06070a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M73 82 l12 -10" stroke="#06070a" stroke-width="8" stroke-linecap="round"/>
+    <line x1="80" y1="70" x2="108" y2="36" stroke="rgba(232,224,203,.6)" stroke-width=".8"/>`},
+  hilde:{vb:'0 0 120 200', d:`
+    <circle cx="58" cy="40" r="9.5"/>
+    <path d="M50 36 q-8 12 -6 34 q3 6 6 0 q-2 -16 3 -26z"/>
+    <path d="M52 50 q7 -4 13 0 l6 44 l-4 6 l-1 40 l5 52 h-10 l-6 -48 l-5 48 h-10 l3 -52 l-2 -40 l-4 -6z"/>
+    <path d="M64 56 l34 -8 l1 5 l-34 9z"/><path d="M54 56 l-22 -6 l-1 5 l22 6z"/>
+    <path d="M30 14 q-14 38 0 76" fill="none" stroke="#06070a" stroke-width="3.2"/>
+    <line x1="30" y1="14" x2="64" y2="56" stroke="rgba(232,224,203,.5)" stroke-width=".7"/><line x1="30" y1="90" x2="64" y2="56" stroke="rgba(232,224,203,.5)" stroke-width=".7"/>
+    <line x1="22" y1="56" x2="100" y2="50" stroke="#06070a" stroke-width="1.6"/>`},
+  loup:{vb:'0 0 200 150', bete:true, d:`
+    <path d="M16 78 l7 -15 l6 11 l9 -1 l7 -14 l4 15 q9 4 15 14 q32 -8 64 -5 q24 3 36 15 q9 8 22 3 q-3 12 -17 12 l-3 8 q5 20 9 42 h-11 l-11 -36 q-17 5 -32 3 l-6 33 h-11 l2 -35 q-21 -4 -35 -15 q-7 19 -13 47 h-11 l7 -52 q-7 -8 -11 -19 q-11 4 -21 1 q-9 -2 -13 -9 q7 -3 13 -1 q-7 -4 -13 -11z"/>
+    <path d="M22 88 l3 4 l3 -4 l3 4 l3 -4" fill="none" stroke="#e8e0cb" stroke-width="1.2" opacity=".85"/>
+    <circle cx="37" cy="78" r="2.3" fill="#d9e48a" stroke="none"/>`}
+};
+function silhouette(k){
+  const S_=SIL[k]; if(!S_) return '';
+  const ink='#06070a', rim='rgba(232,224,203,.55)';
+  const sol = S_.bete ? `<ellipse cx="100" cy="146" rx="80" ry="5" fill="#000" opacity=".5"/>` : `<ellipse cx="60" cy="196" rx="44" ry="5" fill="#000" opacity=".5"/>`;
+  return `<svg viewBox="${S_.vb}" preserveAspectRatio="xMidYMax meet">${sol}<g class="corps" fill="${ink}" stroke="${rim}" stroke-width=".9" stroke-linejoin="round">${S_.d}</g></svg>`;
+}
+function portrait(k){
+  const id=++uid;
+  return `<svg viewBox="0 0 120 126"><defs><radialGradient id="pg${id}" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#5c5040"/><stop offset="1" stop-color="#161612"/></radialGradient></defs><rect width="120" height="126" fill="url(#pg${id})"/><circle cx="60" cy="58" r="40" fill="#b9a27a" opacity=".22"/><g transform="translate(14 8) scale(.78)">${silhouette(k).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>`;
+}
+
+/* ---------- Carte ---------- */
+function carte(){
+  const lieux=[
+    {k:'haldsted',n:'Haldsted',x:118,y:92},{k:'villages',n:'Villages du fleuve',x:96,y:170},{k:'rhosgobel',n:'Rhosgobel',x:150,y:205},
+    {k:'tertre',n:'Tertre de Vidugavia',x:190,y:60},{k:'dolguldur',n:'Dol Guldur',x:200,y:262}];
+  let s=`<svg class="carte-svg" viewBox="0 0 320 300"><defs><pattern id="cp" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="4" stroke="#5a4a30" stroke-width=".8" opacity=".45"/></pattern></defs>
+    <rect width="320" height="300" fill="#e3d8bd"/>
+    <path d="M150 10 Q120 40 160 80 Q210 120 180 170 Q160 220 220 290 L320 290 L320 10 Z" fill="url(#cp)"/>
+    <path d="M150 10 Q120 40 160 80 Q210 120 180 170 Q160 220 220 290" fill="none" stroke="#3b2f1c" stroke-width="1.2"/>`;
+  for(let i=0;i<60;i++){ const x=170+((i*53)%140), y=20+((i*37)%260); s+=`<path d="M${x} ${y} l4 -9 l4 9z" fill="#3b2f1c" opacity=".55"/>`; }
+  s+=`<path d="M70 0 Q90 60 70 120 Q50 180 80 240 Q95 270 85 300" fill="none" stroke="#56718a" stroke-width="3"/><text x="30" y="140" font-family="IM Fell English SC,serif" font-size="12" fill="#56718a" transform="rotate(-80 30 140)">Anduin</text>
+    <text x="230" y="150" font-family="IM Fell English SC,serif" font-size="15" fill="#3b2f1c" text-anchor="middle">Forêt Noire</text>`;
+  for(const l of lieux){ const vu=S.carte.includes(l.k);
+    s+= vu ? `<circle cx="${l.x}" cy="${l.y}" r="5" fill="#8a2f25"/><text x="${l.x+9}" y="${l.y+4}" font-family="EB Garamond,serif" font-size="13" fill="#2a2418">${esc(l.n)}</text>`
+           : `<text x="${l.x}" y="${l.y+4}" font-family="IM Fell English SC,serif" font-size="13" fill="#3b2f1c" opacity=".35" text-anchor="middle">?</text>`; }
+  return s+`<rect width="320" height="300" fill="none" stroke="#3b2f1c" stroke-width="3"/></svg><p style="color:var(--paper2);font-size:15px">Les lieux se dévoilent au fil de tes passages.</p>`;
+}
+
+
+/* ---------- Écrans : tout ce qui s'affiche ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+function haptique(ms){ if(reduit.matches) return; try{ navigator.vibrate && navigator.vibrate(Math.min(ms,20)); }catch(e){} }
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2200); }
+
+/* ---------- Sauvegarde (sur le téléphone, plus un code de secours) ---------- */
+const CLE='ombre-arbres-v1';
+let profil={ fins:[], taille:18, tuto:{} };
+let tiroirOnglet='feuille';
+function lireStock(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function ecrireStock(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function sauver(){ if(S) ecrireStock(CLE, S); ecrireStock(CLE+'-profil', profil); }
+profil=Object.assign(profil, lireStock(CLE+'-profil')||{}); profil.tuto=profil.tuto||{};
+document.documentElement.style.setProperty('--fs', profil.taille+'px');
+// Demande au téléphone de ne jamais effacer la sauvegarde pour faire de la place
+function proteger(){ try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){} }
+// Une sauvegarde d'une ancienne version de l'histoire : on la ramène au début de son chapitre si son paragraphe n'existe plus
+function charger(){
+  const x=lireStock(CLE); if(!x || !x.heros) return null;
+  if(!CHAPITRES[x.chapitre]) return null;
+  if(!CHAPITRES[x.chapitre].noeuds[x.noeud]){
+    if(x.instantane && CHAPITRES[x.chapitre].noeuds[x.instantane.noeud]){ const i=x.instantane; i.instantane=JSON.parse(JSON.stringify(i)); i.mode='lecture'; return i; }
+    return null;
+  }
+  return x;
+}
+const coder = o => 'OMB1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const decoder = t => { t=t.trim(); if(!t.startsWith('OMB1:')) throw 0; return JSON.parse(decodeURIComponent(escape(atob(t.slice(5))))); };
+
+/* ---------- Navigation ---------- */
+function nouvellePartie(h){ S=partieNeuve(h); proteger(); allerA(ch().debut, [], true); }
+function allerA(id, effetsChoix, debutChapitre){
+  const puces=entrer(id, effetsChoix, debutChapitre);
+  sauver();
+  if(S.mode==='mort') return afficher();
+  transition(afficher);
+  if(puces.some(p=>/Vigueur/.test(p[0]))) pulse('j-vig');
+  if(puces.some(p=>/Espoir/.test(p[0]))) pulse('j-esp');
+  if(puces.some(p=>p[1]==='ombre')) pulse('j-ombre');
+}
+function pulse(id){ setTimeout(()=>{ const el=$(id); if(!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); },300); }
+function transition(fn){
+  const p=$('page');
+  if(!$('v-lecture').classList.contains('on') || reduit.matches){ fn(); return; }
+  p.classList.add('sort');
+  setTimeout(()=>{ fn(); window.scrollTo({top:0}); requestAnimationFrame(()=>p.classList.remove('sort')); },200);
+}
+function vue(id){ document.querySelectorAll('.vue').forEach(v=>v.classList.toggle('on', v.id===id)); }
+
+/* ---------- Bandeau ---------- */
+function bandeau(cible){
+  $(cible).innerHTML = `
+    <span class="jauge vig" id="j-vig"><span class="k">Vig.</span><b>${S.vig}</b><span class="k">/${S.vigMax}</span></span>
+    <span class="jauge esp" id="j-esp"><span class="k">Esp.</span><b>${S.esp}</b></span>
+    <span class="jauge ombre" id="j-ombre"><span class="k">Ombre</span><b>${S.ombre}</b></span>
+    <span class="esp-flex"></span>
+    <button class="ico" data-t="carte" aria-label="Carte"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></button>
+    <button class="ico" data-t="feuille" aria-label="Feuille d'aventure"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z M9 9h6 M9 13h6 M9 17h4"/></svg></button>`;
+  $(cible).querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>ouvrirTiroir(b.dataset.t));
+}
+
+/* ---------- Affichage principal ---------- */
+function afficher(){
+  if(!S){ return accueil(); }
+  if(S.mode==='mort') return ecranMort();
+  if(S.mode==='combat') return afficherCombat();
+  if(S.mode==='finChapitre') return ecranFinChapitre();
+  vue('v-lecture');
+  const n=ch().noeuds[S.noeud];
+  bandeau('bandeau');
+  changerGravure($('grav'), n.scene);
+  const puces=S.puces.map((p,i)=>`<span class="puce ${p[1]}" style="animation-delay:${200+i*50}ms">${esc(p[0])}</span>`).join('');
+  $('page').innerHTML = (n.titre?`<p class="titre-noeud">${esc(n.titre)}</p>`:'') +
+    `<div class="texte">${S.texte.map(p=>`<p>${esc(p)}</p>`).join('')}</div>` + (puces?`<div class="effets">${puces}</div>`:'');
+  const zone=$('choix');
+  if(n.test) return afficherTest(n, zone);
+  if(n.combat){ zone.innerHTML=`<button class="btn prim" id="go-c">Combattre</button>`; $('go-c').onclick=()=>commencerCombat(n.combat); return; }
+  if(n.fin==='chapitre'){ zone.innerHTML=`<button class="btn prim" id="go-f">Fin du chapitre</button>`; $('go-f').onclick=()=>{ S.mode='finChapitre'; enregistrerFin(); sauver(); afficher(); }; return; }
+  const visibles=choixVisibles(n);
+  zone.innerHTML = visibles.map((c,i)=>{
+    const ok=verif(c.condition);
+    return `<button class="btn ${ok?'':'lock'}" data-i="${i}" style="animation-delay:${120+i*40}ms" ${ok?'':'aria-disabled="true"'}>
+      <span>${esc(c.t)}${ok?'':`<span class="rai">${esc(c.raison||'Pas encore possible')}</span>`}</span>
+      <span class="fl">${ok?'›':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</span></button>`;
+  }).join('');
+  zone.querySelectorAll('.btn').forEach(b=>{
+    const c=visibles[+b.dataset.i];
+    b.onclick=()=>{ if(!verif(c.condition)){ haptique(8); return; } allerA(c.vers, c.effets||[]); };
+  });
+}
+
+/* ---------- Tests ---------- */
+function deHTML(v){
+  const pos={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]}[v];
+  return Array.from({length:9},(_,i)=>`<i style="opacity:${pos.includes(i+1)?1:0}"></i>`).join('');
+}
+function afficherTest(n, zone){
+  const t=n.test, nom={habilete:'Habileté',espoir:'Espoir'}[t.carac], val=S[t.carac.slice(0,3)]+(t.mod||0);
+  if(S.test){ // test déjà lancé
+    const r=S.test;
+    zone.innerHTML=`<div class="des"><div class="de">${deHTML(r.a)}</div><div class="de">${deHTML(r.b)}</div></div>
+      <p class="verdict ${r.ok?'ok':'ko'}">${r.ok?'Réussite':'Échec'}</p>
+      <button class="btn prim" id="suite">Continuer</button>`;
+    $('suite').onclick=()=>allerA(r.ok?t.reussite:t.echec, []);
+    return;
+  }
+  aide('test', 'Les tests', 'Lance deux dés : si leur somme est inférieure ou égale à ta caractéristique, tu réussis. Avec 7, tu réussis un peu plus d\'une fois sur deux ; avec 9, plus de huit fois sur dix.');
+  zone.innerHTML=`<p class="cible">Test d'${nom} : il faut ${val} ou moins avec deux dés.</p>
+    <div class="des"><div class="de" id="dA">${deHTML(3)}</div><div class="de" id="dB">${deHTML(4)}</div></div>
+    <button class="btn prim" id="lancer">Lancer les dés</button>`;
+  $('lancer').onclick=()=>{
+    $('lancer').disabled=true;
+    const a=d6(), b=d6();
+    roulerDes(['dA','dB'],[a,b],()=>{ S.test={a,b,ok:a+b<=val}; sauver(); afficherTest(n, zone); });
+  };
+}
+function roulerDes(ids, vals, fin){
+  let k=0; const it=setInterval(()=>{ ids.forEach(id=>{ const el=$(id); if(el) el.innerHTML=deHTML(d6()); }); if(++k>6){ clearInterval(it); ids.forEach((id,i)=>{ const el=$(id); if(el) el.innerHTML=deHTML(vals[i]); }); setTimeout(fin, 260); } }, 65);
+  ids.forEach(id=>{ const el=$(id); if(el){ el.classList.remove('roule'); void el.offsetWidth; el.classList.add('roule'); } });
+}
+
+/* ---------- Combat ---------- */
+function commencerCombat(c){
+  const allie = c.allie && verif(c.allie.si) ? c.allie : null;
+  S.combat={ def:c, ev:c.ennemi.vigueur, evMax:c.ennemi.vigueur, tour:0, allie:!!allie, allieFait:false,
+    torche: !!(c.ennemi.bete && S.inventaire.includes('torche') && !c.malus), hist:[], journal: allie? allie.texte : 'Le combat commence.' };
+  if(allie){ S.combat.ev=Math.max(1,S.combat.ev-allie.degats); S.combat.journal=allie.texte+' (−'+allie.degats+')'; }
+  S.mode='combat'; sauver(); afficher();
+}
+function afficherCombat(){
+  vue('v-combat');
+  bandeau('bandeau-c');
+  const C=S.combat, E=C.def.ennemi, n=ch().noeuds[S.noeud];
+  $('arene').innerHTML = fond(n.scene, true) + (C.allie?`<div class="comb a">${silhouette('hilde')}</div>`:'') + `<div class="comb h" id="ch">${silhouette(S.heros)}</div><div class="comb e" id="ce">${silhouette(E.silhouette)}</div><div class="eclair" id="ecl"></div>`;
+  aide('combat', 'Le combat', 'À chaque échange, choisis une posture. Attaque bat Ruse, Ruse bat Défense, Défense bat Attaque : la posture gagnante donne +3 de Force. Une Défense qui bloque une Attaque riposte.<br><br>Lis le tempérament de l\'ennemi pour deviner son geste, mais ne répète pas toujours le même : il finit par te lire.');
+  majBarres();
+  const mods=[]; if(C.def.malus) mods.push(`${C.def.malusRaison} : −${C.def.malus} de Force`); if(C.torche) mods.push('Torche contre une bête : +1 de Force');
+  $('tempe').textContent = TEMPE[E.temperament].txt + (mods.length?' '+mods.join('. ')+'.':'');
+  $('duel').innerHTML=`<div class="cote"><div class="post" id="pH">${esc(HEROS[S.heros].nom)}</div><div class="des"><div class="de" id="h1">${deHTML(1)}</div><div class="de" id="h2">${deHTML(1)}</div></div><div class="force" id="fH">·</div></div>
+    <div class="vs">contre</div>
+    <div class="cote"><div class="post" id="pE">${esc(E.nom)}</div><div class="des"><div class="de" id="e1">${deHTML(1)}</div><div class="de" id="e2">${deHTML(1)}</div></div><div class="force" id="fE">·</div></div>`;
+  $('journal').textContent=C.journal;
+  const icones={attaque:'<path d="M5 19L19 5 M14 5h5v5 M5 15l4 4"/>', ruse:'<path d="M4 12c4-6 12-6 16 0-4 6-12 6-16 0z M12 10v4"/>', defense:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>'};
+  const aideP={attaque:'3 dégâts', ruse:'2 dégâts', defense:'riposte 3 contre une attaque'};
+  $('postures').innerHTML=['attaque','ruse','defense'].map(p=>`<button class="btn" data-p="${p}"><svg viewBox="0 0 24 24">${icones[p]}</svg><span>${NOMP[p]}</span><small>${aideP[p]}</small></button>`).join('');
+  $('postures').querySelectorAll('.btn').forEach(b=>b.onclick=()=>tourCombat(b.dataset.p));
+  $('combat-extra').innerHTML = C.def.fuite ? `<button class="btn sec" id="fuir">Fuir (test d'Habileté, 2 dégâts si échec)</button>` : '';
+  if(C.def.fuite) $('fuir').onclick=fuir;
+}
+function majBarres(){
+  const C=S.combat, E=C.def.ennemi;
+  $('barres').innerHTML=`<div class="barre"><div class="nm"><span>${esc(HEROS[S.heros].nom)}</span><span>${S.vig}/${S.vigMax}</span></div><div class="fond"><div class="val" style="transform:scaleX(${S.vig/S.vigMax})"></div></div></div>
+    <div class="barre e"><div class="nm"><span>${esc(E.nom.split(' ')[0])}</span><span>${C.ev}/${C.evMax}</span></div><div class="fond"><div class="val" style="transform:scaleX(${C.ev/C.evMax})"></div></div></div>`;
+}
+let combatOccupe=false;
+function tourCombat(p){
+  if(combatOccupe) return; combatOccupe=true;
+  document.querySelectorAll('#postures .btn').forEach(b=>b.classList.toggle('lock', b.dataset.p!==p));
+  const C=S.combat, E=C.def.ennemi; C.hist=C.hist||[];
+  const q=choixEnnemi(E, C.hist); C.hist.push(p);
+  const des=[d6(),d6(),d6(),d6()];
+  const mod=(C.torche?1:0)-(C.def.malus||0);
+  const r=resoudre(S.hab, E.habilete, p, q, des, mod);
+  $('pH').textContent=NOMP[p]; $('pE').textContent='…';
+  roulerDes(['h1','h2','e1','e2'],des,()=>{
+    $('pE').textContent=NOMP[q]+(BAT[q]===p?' (+3)':'');
+    if(BAT[p]===q) $('pH').textContent=NOMP[p]+' (+3)';
+    $('fH').textContent=r.fH; $('fE').textContent=r.fE;
+    let txt, final=false;
+    if(r.versEnnemi){
+      C.ev=Math.max(0,C.ev-r.versEnnemi); final=C.ev<=0;
+      txt=(r.riposte?'Tu pares et ripostes : ':r.decisif?'Coup décisif : ':'Tu touches : ')+`−${r.versEnnemi} pour ${E.nom.toLowerCase()}.`;
+      coup('ch','ce','frappe-h',r.versEnnemi,{decisif:r.decisif||r.riposte, final});
+    } else if(r.versHeros){
+      S.vig=Math.max(0,S.vig-r.versHeros); final=S.vig<=0;
+      txt=(r.riposte?'Il pare et riposte : ':'Tu es touché : ')+`−${r.versHeros} Vigueur.`;
+      coup('ce','ch','frappe-e',r.versHeros,{final}); haptique(12);
+    } else txt='Vos coups se croisent sans effet.';
+    C.journal=txt; C.tour++;
+    const pause = final && !reduit.matches ? 1500 : 600;
+    setTimeout(()=>{
+      $('journal').textContent=txt; majBarres(); bandeau('bandeau-c'); sauver();
+      setTimeout(()=>{
+        combatOccupe=false;
+        if(S.vig<=0){ S.mode='mort'; S.mort='vigueur'; S.combat=null; sauver(); return afficher(); }
+        if(C.ev<=0){ const v=C.def.victoire; S.combat=null; S.mode='lecture'; vue('v-lecture'); return allerA(v, []); }
+        document.querySelectorAll('#postures .btn').forEach(b=>b.classList.remove('lock'));
+      }, pause);
+    }, 380);
+  });
+}
+// L'attaquant s'élance, la cible encaisse : entaille, éclair, chiffre ; « Coup décisif » quand la posture l'emporte ; ralenti sur le coup final
+function coup(att, cib, cls, d, o={}){
+  const A=$(att), B=$(cib), ar=$('arene');
+  if(o.final && !reduit.matches) ar.classList.add('ralenti');
+  A.classList.add(cls);
+  setTimeout(()=>{
+    A.classList.remove(cls);
+    B.classList.remove('touche'); void B.offsetWidth; B.classList.add('touche');
+    const ecl=$('ecl'); ecl.classList.remove('on'); void ecl.offsetWidth; ecl.classList.add('on');
+    const rb=B.getBoundingClientRect(), ra=ar.getBoundingClientRect();
+    const ent=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    ent.setAttribute('class','entaille'); ent.setAttribute('viewBox','0 0 100 100');
+    ent.style.left=(rb.left-ra.left+rb.width*.1)+'px'; ent.style.top=(rb.top-ra.top+rb.height*.15)+'px'; ent.style.width=rb.width*.8+'px'; ent.style.height=rb.width*.8+'px';
+    ent.innerHTML='<path d="M12 18 Q50 46 88 82" /><path d="M20 12 Q56 44 92 70" class="b"/>';
+    ar.appendChild(ent); setTimeout(()=>ent.remove(),700);
+    const n=document.createElement('div'); n.className='degat'; n.textContent='−'+d;
+    n.style.left=(rb.left-ra.left+rb.width*.4)+'px'; n.style.top=(rb.top-ra.top+rb.height*.12)+'px';
+    ar.appendChild(n); setTimeout(()=>n.remove(),950);
+    if(o.decisif){ const t=document.createElement('div'); t.className='tampon'; t.textContent='Coup décisif'; ar.appendChild(t); setTimeout(()=>t.remove(),1100); }
+    if(o.final){ B.classList.add('tombe'); setTimeout(()=>ar.classList.remove('ralenti'),1400); }
+  }, o.final && !reduit.matches ? 380 : 200);
+}
+function fuir(){
+  if(combatOccupe) return; combatOccupe=true;
+  const a=d6(), b=d6(), ok=a+b<=S.hab;
+  $('pH').textContent='Fuite';
+  roulerDes(['h1','h2'],[a,b],()=>{
+    $('fH').textContent=a+b;
+    if(ok){ const f=S.combat.def.fuite; S.combat=null; combatOccupe=false; vue('v-lecture'); return allerA(f, []); }
+    S.vig=Math.max(0,S.vig-2); S.combat.journal='Tu trébuches en reculant : −2 Vigueur.';
+    coup('ce','ch','frappe-e',2); haptique(12);
+    setTimeout(()=>{ combatOccupe=false; $('journal').textContent=S.combat.journal; majBarres(); bandeau('bandeau-c'); sauver();
+      if(S.vig<=0){ S.mode='mort'; S.mort='vigueur'; S.combat=null; sauver(); afficher(); } },500);
+  });
+}
+
+/* ---------- Écrans de fin ---------- */
+function enregistrerFin(){ const k='Chapitre 1 terminé'; if(!profil.fins.includes(k)) profil.fins.push(k); }
+function ecranFinChapitre(){
+  vue('v-fin');
+  const c=ch(), nb=S.indices.length, tot=Object.keys(c.indices).length;
+  const comp=S.drapeaux.includes('compagnon_hilde')?'Hilde t\'accompagne':'Tu pars seul';
+  $('v-fin').innerHTML=`<div class="gravure">${fond('aube')}</div>
+    <div class="entete"><p class="coll fell">Fin du chapitre ${c.numero}</p><h2>${esc(c.titre)}</h2></div>
+    <div class="bilan">
+      <div class="lig"><span>Indices trouvés</span><b>${nb} sur ${tot}</b></div>
+      <div class="lig"><span>Compagnon</span><span>${comp}</span></div>
+      <div class="lig"><span>Ombre</span><span>${S.ombre} sur 10</span></div>
+      <div class="lig"><span>Vigueur</span><span>${S.vig} sur ${S.vigMax}</span></div>
+    </div>
+    <p class="fins-liste">Le chapitre 2, <i>Les Villages du fleuve</i>, n'est pas encore écrit. Ta partie est gardée : tu le reprendras d'ici.</p>
+    <div class="choix"><button class="btn" id="rej">Rejouer le chapitre 1 avec un autre héros</button><button class="btn sec" id="acc">Retour à l'accueil</button></div>`;
+  $('rej').onclick=()=>{ if(!confirmer()) return; S=null; sauver(); try{localStorage.removeItem(CLE);}catch(e){} choixHeros(); };
+  $('acc').onclick=accueil;
+}
+function ecranMort(){
+  vue('v-fin');
+  const parOmbre=S.mort==='ombre';
+  $('v-fin').innerHTML=`<div class="gravure">${fond('lisiere')}</div>
+    <div class="entete"><p class="coll fell">${parOmbre?"L'Ombre t'a pris":'Ta Vigueur tombe à zéro'}</p>
+    <h2>${parOmbre?'Tu marches vers la forêt, et tu ne reviens pas.':'Ton aventure s\'arrête ici.'}</h2>
+    <p>${parOmbre?"Le chant était trop beau. Il ne reste de toi qu'une paire de sabots près d'une porte ouverte.":'Mais le fil n\'est pas rompu : tu peux reprendre au début du chapitre, avec la feuille d\'aventure de ce moment-là.'}</p></div>
+    <div class="choix"><button class="btn prim" id="rep">Reprendre au début du chapitre</button><button class="btn sec" id="acc">Retour à l'accueil</button></div>`;
+  $('rep').onclick=()=>{ S=JSON.parse(JSON.stringify(S.instantane)); S.instantane=JSON.parse(JSON.stringify(S)); S.mode='lecture'; sauver(); afficher(); };
+  $('acc').onclick=accueil;
+}
+
+/* ---------- Accueil et héros ---------- */
+function accueil(){
+  vue('v-accueil');
+  const g=$('acc-grav'); const cart=g.querySelector('.cartouche'); g.innerHTML=fond('accueil'); g.appendChild(cart);
+  if(!S) S=charger();
+  $('acc-menu').innerHTML = (S?`<button class="btn prim" id="cont">Continuer avec ${esc(HEROS[S.heros].nom)}</button>`:'') +
+    `<button class="btn ${S?'sec':'prim'}" id="nouv">Nouvelle partie</button>`;
+  if(S) $('cont').onclick=()=>afficher();
+  $('nouv').onclick=()=>{ if(S && !confirmer()) return; choixHeros(); };
+  $('acc-fins').innerHTML = profil.fins.length ? `Déjà accompli : ${profil.fins.map(f=>`<b>${esc(f)}</b>`).join(', ')}` : '';
+}
+let confirmPending=false;
+function confirmer(){
+  if(confirmPending){ confirmPending=false; return true; }
+  confirmPending=true; toast('Ta partie en cours sera effacée. Touche encore pour confirmer.');
+  setTimeout(()=>confirmPending=false, 3000); return false;
+}
+let herosSel=null;
+function choixHeros(){
+  vue('v-heros'); herosSel=null; window.scrollTo({top:0});
+  $('heros-grille').innerHTML=Object.entries(HEROS).map(([k,h])=>`<button class="carte-h" data-h="${k}">${portrait(k)}<div class="nm">${esc(h.nom)}</div><div class="ty">${esc(h.type.split(',')[0])}</div></button>`).join('');
+  $('heros-fiche').innerHTML=''; $('heros-go').innerHTML='';
+  $('heros-grille').querySelectorAll('.carte-h').forEach(b=>b.onclick=()=>{
+    herosSel=b.dataset.h; const h=HEROS[herosSel];
+    document.querySelectorAll('.carte-h').forEach(x=>x.classList.toggle('sel',x===b));
+    $('heros-fiche').innerHTML=`<div class="fiche"><b class="fell" style="font-size:20px">${esc(h.nom)}</b>, ${esc(h.type)}
+      <div class="stats"><span class="jauge vig"><span class="k">Vigueur</span><b>${h.vig}</b></span><span class="jauge"><span class="k">Habileté</span><b>${h.hab}</b></span><span class="jauge esp"><span class="k">Espoir</span><b>${h.esp}</b></span></div>
+      <p class="atout">${esc(h.atout)}</p><p>${esc(h.phrase)}</p></div>`;
+    $('heros-go').innerHTML=`<button class="btn prim" id="part">Commencer avec ${esc(h.nom)}</button>`;
+    $('part').onclick=()=>{ nouvellePartie(herosSel); };
+    $('heros-go').scrollIntoView({behavior:reduit.matches?'auto':'smooth',block:'end'});
+  });
+}
+
+/* ---------- Tiroir : feuille et carte ---------- */
+function ouvrirTiroir(t){ tiroirOnglet=t; rendreTiroir(); $('voile').classList.add('on'); $('tiroir').classList.add('on'); $('tiroir').setAttribute('aria-hidden','false'); }
+function fermerTiroir(){ $('voile').classList.remove('on'); $('tiroir').classList.remove('on'); $('tiroir').setAttribute('aria-hidden','true'); }
+$('voile').onclick=fermerTiroir;
+// Glisser vers le bas pour fermer
+{ let y0=null, dy=0, t0=0; const T=$('tiroir');
+  T.addEventListener('touchstart',e=>{ if(e.touches.length>1) return; if($('corps').scrollTop>0 && !e.target.closest('.poignee,.onglets')) return; y0=e.touches[0].clientY; t0=Date.now(); T.style.transition='none'; },{passive:true});
+  T.addEventListener('touchmove',e=>{ if(y0==null||e.touches.length>1) return; dy=Math.max(0,e.touches[0].clientY-y0); T.style.transform=`translateY(${dy<0?dy*.2:dy}px)`; },{passive:true});
+  T.addEventListener('touchend',()=>{ if(y0==null) return; T.style.transition=''; T.style.transform=''; const v=dy/(Date.now()-t0); if(dy>110||v>.6) fermerTiroir(); y0=null; dy=0; });
+}
+function rendreTiroir(){
+  const ongl=[['feuille','Feuille'],['inventaire','Sac'],['carnet','Carnet'],['carte','Carte'],['reglages','Réglages']];
+  $('onglets').innerHTML=ongl.map(([k,l])=>`<button class="${k===tiroirOnglet?'on':''}" data-o="${k}">${l}</button>`).join('');
+  $('onglets').querySelectorAll('button').forEach(b=>b.onclick=()=>{ tiroirOnglet=b.dataset.o; rendreTiroir(); });
+  const H=HEROS[S.heros], c=ch(), corps=$('corps'); let h='';
+  const enCombat=S.mode==='combat';
+  if(tiroirOnglet==='feuille'){
+    const pal=paliers();
+    h=`<h3>${esc(H.nom)}</h3><p style="margin:0 0 8px;color:var(--paper2)">${esc(H.type)}</p>
+      <div class="lig"><span>Vigueur</span><b>${S.vig} / ${S.vigMax}</b></div>
+      <div class="lig"><span>Habileté</span><b>${S.hab}</b></div>
+      <div class="lig"><span>Espoir</span><b>${S.esp} / ${espMax()}</b></div>
+      <div class="lig"><span>Pièces</span><b>${S.pieces}</b></div>
+      <div class="lig"><span>Provisions <span class="d">(+4 Vigueur)</span></span><b>${S.provisions}</b></div>
+      <div style="padding:10px 0"><div class="lig" style="border:0;padding:0"><span>Ombre</span><b style="color:var(--shadow)">${S.ombre} / 10</b></div>
+      <div class="ombre-jauge">${Array.from({length:10},(_,i)=>`<i class="${i<S.ombre?'on':''} ${pal.includes(i+1)?'pal':''}"></i>`).join('')}</div>
+      <span class="d" style="color:var(--dim);font-size:14px">${S.ombre>=pal[1]?'Assombri : ton Espoir maximum baisse de 2.':S.ombre>=pal[0]?'Troublé : certains choix lumineux se ferment.':'Ton cœur est encore clair.'} Paliers à ${pal[0]}, ${pal[1]} et ${pal[2]}.</span></div>
+      <p style="color:var(--gold);font-size:15.5px;margin:4px 0">${esc(H.atout)}</p>
+      <div class="mini">
+        <button class="btn" id="manger" ${S.provisions&&!enCombat&&S.vig<S.vigMax?'':'disabled style="opacity:.45"'}>Manger une provision</button>
+        ${S.heros==='rodeur'?`<button class="btn" id="athelas" ${!S.athelas&&!enCombat&&S.vig<S.vigMax?'':'disabled style="opacity:.45"'}>Athelas${S.athelas?' (utilisé)':''}</button>`:''}
+      </div>`;
+  }
+  if(tiroirOnglet==='inventaire'){
+    h=`<h3>Sac <span style="color:var(--dim);font-size:16px">${S.inventaire.length} sur 8</span></h3>` +
+      (S.inventaire.length? S.inventaire.map(o=>`<div class="obj"><b>${esc(c.items[o].nom)}</b><p>${esc(c.items[o].desc)}</p></div>`).join('') : '<p class="vide">Ton sac est vide, à part tes provisions.</p>');
+  }
+  if(tiroirOnglet==='carnet'){
+    h=`<h3>Carnet d'enquête</h3><div class="carnet">`+(S.indices.length? S.indices.map(i=>`<div class="ind"><b>${esc(c.indices[i].nom)}</b><br>${esc(c.indices[i].desc)}</div>`).join('') : '<div class="ind">Rien encore. Ouvre l\'œil.</div>')+'</div>';
+  }
+  if(tiroirOnglet==='carte'){ h=`<h3>Le Rhovanion</h3>${carte()}`; }
+  if(tiroirOnglet==='reglages'){
+    h=`<h3>Réglages</h3>
+      <div class="reglages"><span>Taille du texte</span><span style="display:flex;gap:8px"><button class="ico" id="tm" aria-label="Plus petit">A−</button><button class="ico" id="tp" aria-label="Plus grand">A+</button></span></div>
+      <p style="color:var(--paper2);font-size:15px;margin:10px 0 6px">Sauvegarde de secours : copie ce texte et garde-le quelque part. Pour restaurer, colle-le puis touche Restaurer.</p>
+      <textarea id="exp">${esc(coder(S))}</textarea>
+      <div class="mini"><button class="btn" id="copier">Copier</button><button class="btn" id="restaurer">Restaurer</button></div>
+      <div class="mini"><button class="btn sec" id="quitter">Retour à l'accueil</button></div>
+      <h3 style="margin-top:22px">Crédits</h3><p class="credits">Décors : œuvres du domaine public (Wikimedia Commons)${credits()}. Polices EB Garamond et IM Fell English (licence SIL OFL). D'après l'univers de J.R.R. Tolkien ; projet personnel, non commercial.</p>`;
+  }
+  corps.innerHTML=h;
+  const on=(id,f)=>{ const el=$(id); if(el) el.onclick=f; };
+  on('manger',()=>{ if(!S.provisions||S.vig>=S.vigMax) return; S.provisions--; S.vig=Math.min(S.vigMax,S.vig+4); sauver(); rendreTiroir(); majBandeau(); toast('+4 Vigueur'); });
+  on('athelas',()=>{ if(S.athelas||S.vig>=S.vigMax) return; S.athelas=true; S.vig=Math.min(S.vigMax,S.vig+6); sauver(); rendreTiroir(); majBandeau(); toast("L'athelas embaume : +6 Vigueur"); });
+  on('tm',()=>taille(-1)); on('tp',()=>taille(1));
+  on('copier',()=>{ try{ navigator.clipboard.writeText($('exp').value).then(()=>toast('Sauvegarde copiée'),()=>{ $('exp').select(); toast('Sélectionne et copie le texte'); }); }catch(e){ $('exp').select(); } });
+  on('restaurer',()=>{ try{ const v=decoder($('exp').value); if(!v.heros||!v.noeud) throw 0; S=v; sauver(); fermerTiroir(); afficher(); toast('Partie restaurée'); }catch(e){ toast('Ce texte ne ressemble pas à une sauvegarde'); } });
+  on('quitter',()=>{ fermerTiroir(); accueil(); });
+}
+function majBandeau(){ if(S.mode==='combat'){ bandeau('bandeau-c'); majBarres(); } else bandeau('bandeau'); }
+function taille(d){ profil.taille=Math.max(15,Math.min(23,profil.taille+d)); document.documentElement.style.setProperty('--fs',profil.taille+'px'); sauver(); }
+
+/* ---------- Aides (une seule fois) ---------- */
+function aide(cle, titre, html){
+  if(profil.tuto[cle]) return;
+  const d=document.createElement('div'); d.className='aide';
+  d.innerHTML=`<div class="aide-carte"><h3>${titre}</h3><p>${html}</p><button class="btn prim">Compris</button></div>`;
+  document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
+  d.querySelector('button').onclick=()=>{ profil.tuto[cle]=1; sauver(); d.classList.remove('on'); setTimeout(()=>d.remove(),250); };
+}
+
+/* ---------- Démarrage ---------- */
+if('serviceWorker' in navigator && /github\.io$|^localhost$/.test(location.hostname)){ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} }
+accueil();
+
+}
+</script>
+</body>
+</html>

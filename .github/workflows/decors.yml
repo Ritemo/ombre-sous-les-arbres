@@ -1,0 +1,28 @@
+# Télécharge les décors (œuvres du domaine public, Wikimedia Commons) puis reconstruit le jeu.
+# Se lance tout seul quand outils/decors.py change, ou à la main (Actions > Décors > Run workflow).
+name: Décors
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['outils/decors.py']
+permissions:
+  contents: write
+jobs:
+  decors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - run: python outils/decors.py
+      - run: python build.py
+      - name: Enregistrer
+        run: |
+          git config user.name "Ritemo"
+          git config user.email "noreply@anthropic.com"
+          git add art/decor docs
+          git diff --cached --quiet || git commit -m "Décors : œuvres du domaine public"
+          git push

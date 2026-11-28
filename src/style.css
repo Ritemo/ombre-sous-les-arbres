@@ -1,0 +1,224 @@
+@font-face{font-family:"EB Garamond";src:url(art/polices/eb-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(art/polices/eb-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(art/polices/eb-garamond-latin-600-normal.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"IM Fell English SC";src:url(art/polices/im-fell-english-sc-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+/* VOICE : grave, nocturne, un vieux livre-jeu qu'on lit à la chandelle.
+   IDEA : une page de livre illustrée d'une gravure, avec la feuille d'aventure en marge.
+   PICTURE : une scène gravée par paragraphe (ciel, lisière, palissade), silhouettes au combat.
+   COLOUR and TYPE : nuit de forêt, papier pâle, or terni pour l'accent, rouge sang rare ; IM Fell + EB Garamond.
+   LAYOUT : une colonne de lecture, gravure en tête, choix sous le pouce, bandeau d'état fixe. */
+:root{
+  --bg:#11130f;--bg2:#1a1d17;--paper:#e8e0cb;--paper2:#b9b19c;--dim:#7d7868;
+  --gold:#c6a45e;--gold2:#8a7340;--blood:#b0443a;--shadow:#8f86b0;--hope:#9fc0a8;
+  --line:rgba(232,224,203,.14);
+  --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --fs:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--paper)}
+body{font:var(--fs)/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.fell{font-family:"IM Fell English SC","EB Garamond",serif;letter-spacing:.01em}
+.app{max-width:620px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.vue{display:none;flex:1;flex-direction:column}
+.vue.on{display:flex}
+.vue:not(.on){display:none!important}
+
+/* Bandeau d'état */
+.bandeau{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:linear-gradient(var(--bg) 70%,rgba(17,19,15,0));}
+.jauge{display:flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jauge b{font-weight:600}
+.jauge .k{color:var(--dim);font-size:12px}
+.jauge.pulse{animation:pulse 700ms var(--ease-out)}
+@keyframes pulse{0%{transform:scale(1)}30%{transform:scale(1.12);border-color:var(--gold)}100%{transform:scale(1)}}
+.jauge.ombre b{color:var(--shadow)}
+.jauge.vig b{color:#e7b3a6}
+.jauge.esp b{color:var(--hope)}
+.bandeau .esp-flex{flex:1}
+.ico{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:none;border-radius:12px;transition:transform 160ms var(--ease-out)}
+.ico:active{transform:scale(.95)}
+.ico svg{width:22px;height:22px;stroke:var(--paper2);fill:none;stroke-width:1.6}
+
+/* Gravure */
+.gravure{position:relative;aspect-ratio:5/3;overflow:hidden;border-bottom:1px solid var(--line)}
+.gravure>svg,.gravure>.decor{position:absolute;inset:0;width:100%;height:100%;transition:opacity 420ms var(--ease-out)}
+.decor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.decor svg{position:absolute;inset:0;width:100%;height:100%}
+.arene>.decor{position:absolute;inset:0}
+.arene-fond img{filter:brightness(.55) saturate(.8)}
+.gravure .old{opacity:0}
+
+/* Page */
+.page{padding:18px 22px 10px;transition:opacity 260ms var(--ease-out),transform 260ms var(--ease-out),filter 260ms var(--ease-out)}
+.page.sort{opacity:0;transform:translateY(10px);filter:blur(2px)}
+.titre-noeud{font-family:"IM Fell English SC",serif;color:var(--gold);font-size:15px;margin:0 0 6px;letter-spacing:.04em}
+.texte p{margin:0 0 .85em;max-width:65ch;text-wrap:pretty}
+.texte p:first-child::first-letter{font-family:"IM Fell English SC",serif;font-size:2.6em;float:left;line-height:.9;padding:4px 8px 0 0;color:var(--gold)}
+.effets{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.puce{font-size:14px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--paper2);animation:entre 320ms var(--ease-out) both}
+.puce.ombre{color:var(--shadow);border-color:rgba(143,134,176,.4)}
+.puce.mal{color:#e7b3a6;border-color:rgba(176,68,58,.45)}
+.puce.bien{color:var(--hope);border-color:rgba(159,192,168,.4)}
+.puce.indice{color:var(--gold);border-color:rgba(198,164,94,.45)}
+@keyframes entre{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Choix */
+.choix{display:flex;flex-direction:column;gap:10px;padding:6px 18px 22px}
+.btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:54px;padding:12px 16px;border-radius:14px;border:1px solid rgba(198,164,94,.35);background:linear-gradient(180deg,rgba(198,164,94,.10),rgba(198,164,94,.04));font-size:17px;line-height:1.3;transition:transform 160ms var(--ease-out),background-color 160ms ease;animation:entre 300ms var(--ease-out) both}
+.btn:active{transform:scale(.97)}
+.btn .fl{margin-left:auto;color:var(--gold);flex-shrink:0}
+.btn.lock{opacity:.5;border-style:dashed;border-color:var(--line);background:none;cursor:not-allowed}
+.btn.lock:active{transform:none}
+.btn .rai{display:block;font-size:14px;color:var(--dim);font-style:italic;margin-top:2px}
+.btn.prim{justify-content:center;text-align:center;background:var(--gold);color:#1b1a14;border-color:var(--gold);font-weight:600}
+.btn.prim .fl{color:#1b1a14;margin-left:0}
+.btn.sec{justify-content:center;text-align:center;background:none}
+@media (hover:hover) and (pointer:fine){.btn:not(.lock):hover{background-color:rgba(198,164,94,.12)}}
+
+/* Dés */
+.des{display:flex;gap:10px;justify-content:center;align-items:center;margin:8px 0}
+.de{width:46px;height:46px;border-radius:10px;background:var(--paper);color:#1b1a14;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;box-shadow:0 3px 0 #8d856f,0 6px 14px rgba(0,0,0,.5)}
+.de i{width:8px;height:8px;border-radius:50%;background:#1b1a14;place-self:center;opacity:0}
+.de.roule{animation:roule 520ms var(--ease-out)}
+@keyframes roule{0%{transform:rotate(0) translateY(-14px)}40%{transform:rotate(200deg) translateY(4px)}70%{transform:rotate(330deg)}100%{transform:rotate(360deg)}}
+.cible{text-align:center;color:var(--paper2);font-size:15px}
+.verdict{text-align:center;font-family:"IM Fell English SC",serif;font-size:24px;margin:6px 0 0;animation:entre 300ms var(--ease-out) both}
+.verdict.ok{color:var(--hope)}.verdict.ko{color:#e7b3a6}
+
+/* Accueil */
+.accueil{flex:1;display:flex;flex-direction:column}
+.accueil .gravure{aspect-ratio:auto;flex:1;min-height:52dvh;border:0}
+.accueil .cartouche{position:absolute;left:0;right:0;bottom:0;padding:24px 22px 18px;background:linear-gradient(rgba(17,19,15,0),var(--bg) 70%)}
+.coll{color:var(--gold);font-size:14px;letter-spacing:.06em;margin:0}
+.grand{font-family:"IM Fell English SC",serif;font-size:clamp(38px,11vw,54px);line-height:1.02;margin:4px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.sous{color:var(--paper2);margin:0;font-style:italic}
+.menu{padding:10px 18px 24px;display:flex;flex-direction:column;gap:10px}
+.fins-liste{font-size:15px;color:var(--paper2);padding:0 22px 22px}
+.fins-liste b{color:var(--gold);font-weight:500}
+
+/* Héros */
+.entete{padding:calc(env(safe-area-inset-top) + 18px) 22px 6px}
+.entete h2{font-family:"IM Fell English SC",serif;font-size:30px;line-height:1.05;margin:0 0 4px;font-weight:400}
+.entete p{margin:0;color:var(--paper2)}
+.heros-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 18px}
+.carte-h{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:0 0 10px;text-align:center;transition:transform 160ms var(--ease-out),border-color 200ms ease;overflow:hidden}
+.carte-h:active{transform:scale(.97)}
+.carte-h.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.carte-h svg{display:block;width:100%;height:auto;aspect-ratio:1/1.05}
+.carte-h .nm{font-family:"IM Fell English SC",serif;font-size:19px}
+.carte-h .ty{font-size:14px;color:var(--dim)}
+.fiche{margin:0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);animation:entre 260ms var(--ease-out) both}
+.fiche .stats{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.fiche p{margin:.3em 0}
+.fiche .atout{color:var(--gold)}
+
+/* Combat */
+.arene{position:relative;aspect-ratio:5/3;overflow:hidden;border-bottom:1px solid var(--line)}
+.arene>svg.fond{position:absolute;inset:0;width:100%;height:100%}
+.comb{position:absolute;bottom:6%;width:40%;height:78%;transition:transform 220ms var(--ease-out)}
+.comb svg{width:100%;height:100%;overflow:visible}
+.comb.h{left:4%;z-index:2}.comb.e{right:2%;z-index:2}
+.comb.a{left:-12%;height:70%;opacity:.75;z-index:1}
+.comb.h{left:12%}
+.comb .corps{transform-origin:50% 100%;animation:souffle 3.2s ease-in-out infinite alternate}
+.comb.e .corps{animation-duration:2.6s}
+@keyframes souffle{to{transform:scaleY(1.014)}}
+.comb.tombe{transition:transform 900ms var(--ease-out),opacity 900ms var(--ease-out);transform:translateY(8%) rotate(6deg);opacity:.2}
+.arene.ralenti .comb{transition-duration:520ms}
+.entaille{position:absolute;pointer-events:none;overflow:visible;z-index:3}
+.entaille path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;animation:taille 320ms var(--ease-out) forwards,fondu2 700ms linear forwards}
+.entaille path.b{stroke:#e8b0a2;stroke-width:2;animation-delay:60ms}
+@keyframes taille{to{stroke-dashoffset:0}}
+@keyframes fondu2{0%,50%{opacity:1}100%{opacity:0}}
+.tampon{position:absolute;left:50%;top:38%;z-index:4;font-family:"IM Fell English SC",serif;font-size:26px;color:var(--gold);border:3px double var(--gold);padding:4px 14px;border-radius:6px;background:rgba(10,10,8,.55);transform:translate(-50%,-50%) rotate(-7deg);animation:tampon 1100ms var(--ease-out) forwards;pointer-events:none;white-space:nowrap}
+@keyframes tampon{0%{opacity:0;transform:translate(-50%,-50%) rotate(-7deg) scale(1.35)}15%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(1)}75%{opacity:1}100%{opacity:0}}
+.comb.frappe-h{transform:translateX(22%)}
+.comb.frappe-e{transform:translateX(-22%)}
+.comb.touche{animation:touche 380ms var(--ease-out)}
+@keyframes touche{0%{transform:translateX(0);filter:brightness(3)}25%{transform:translateX(-6px)}50%{transform:translateX(6px);filter:brightness(1.4)}100%{transform:none;filter:none}}
+.comb.e.touche{animation-name:touche}
+.eclair{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.eclair.on{animation:eclair 260ms var(--ease-out)}
+@keyframes eclair{0%{opacity:.55}100%{opacity:0}}
+.degat{position:absolute;font-family:"IM Fell English SC",serif;font-size:34px;color:#ffd9cf;text-shadow:0 2px 6px #000;pointer-events:none;animation:monte 900ms var(--ease-out) forwards}
+@keyframes monte{0%{opacity:0;transform:translateY(8px) scale(.9)}20%{opacity:1;transform:translateY(-6px) scale(1.05)}100%{opacity:0;transform:translateY(-44px)}}
+.barres{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 18px 4px}
+.barre .nm{font-size:15px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.barre .nm span:last-child{color:var(--paper2)}
+.barre .fond{height:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.barre .val{height:100%;border-radius:9px;background:linear-gradient(90deg,#8e3a31,#d2705f);transform-origin:left;transition:transform 400ms var(--ease-out)}
+.barre.e .val{background:linear-gradient(90deg,#4a4460,#8f86b0)}
+.tempe{padding:2px 18px;color:var(--paper2);font-size:15px;font-style:italic}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:6px 18px}
+.duel .cote{text-align:center}
+.duel .post{font-size:14px;color:var(--paper2);min-height:1.4em}
+.duel .force{font-family:"IM Fell English SC",serif;font-size:26px;font-variant-numeric:tabular-nums}
+.duel .vs{color:var(--dim);font-style:italic}
+.duel .des{margin:4px 0}
+.duel .de{width:34px;height:34px;padding:5px;border-radius:8px}
+.duel .de i{width:6px;height:6px}
+.journal{min-height:3.2em;padding:2px 22px 8px;color:var(--paper);text-align:center;font-size:16px}
+.postures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 18px}
+.postures .btn{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:10px 6px;min-height:72px}
+.postures .btn small{font-size:12.5px;color:var(--dim);line-height:1.2}
+.postures .btn svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.cycle{padding:8px 18px 0;text-align:center;font-size:13.5px;color:var(--dim)}
+
+/* Tiroir feuille et carte */
+.voile{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity 260ms var(--ease-out);z-index:20}
+.voile.on{opacity:1;pointer-events:auto}
+.tiroir{position:fixed;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;max-height:88dvh;background:var(--bg2);border-radius:22px 22px 0 0;border-top:1px solid var(--line);z-index:21;transform:translateY(102%);visibility:hidden;transition:transform 380ms var(--ease-drawer),visibility 0s linear 380ms;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.tiroir.on{transform:none;visibility:visible;transition:transform 380ms var(--ease-drawer),visibility 0s}
+.poignee{width:44px;height:5px;border-radius:5px;background:var(--line);margin:9px auto 4px}
+.onglets{display:flex;gap:4px;padding:6px 14px;border-bottom:1px solid var(--line)}
+.onglets button{flex:1;min-height:44px;background:none;border:0;border-bottom:2px solid transparent;color:var(--paper2);font-size:16px}
+.onglets button.on{color:var(--gold);border-color:var(--gold)}
+.corps{overflow:auto;padding:14px 20px 22px}
+.corps h3{font-family:"IM Fell English SC",serif;font-weight:400;font-size:22px;margin:0 0 6px}
+.lig{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lig .d{color:var(--dim);font-size:14px}
+.obj{padding:10px 0;border-bottom:1px solid var(--line)}
+.obj b{font-weight:600}
+.obj p{margin:2px 0 0;color:var(--paper2);font-size:15.5px}
+.vide{color:var(--dim);font-style:italic}
+.carnet{background:#e6dcc3;color:#2a2418;border-radius:6px;padding:14px 16px;box-shadow:inset 0 0 40px rgba(120,90,40,.25)}
+.carnet .ind{padding:8px 0;border-bottom:1px dashed rgba(42,36,24,.25);font-style:italic}
+.carnet .ind b{font-style:normal;font-family:"IM Fell English SC",serif;font-weight:400}
+.carnet .ind:last-child{border:0}
+.ombre-jauge{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:6px 0 2px}
+.ombre-jauge i{height:10px;border-radius:2px;background:rgba(255,255,255,.07)}
+.ombre-jauge i.on{background:var(--shadow)}
+.ombre-jauge i.pal{outline:1px solid rgba(143,134,176,.6)}
+.mini{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mini .btn{min-height:44px;width:auto;flex:1;justify-content:center;font-size:15px}
+.reglages{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 0}
+textarea{width:100%;min-height:90px;background:var(--bg);color:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;font:14px/1.4 ui-monospace,monospace}
+.carte-svg{width:100%;height:auto;display:block;border-radius:12px}
+
+/* Écrans de fin */
+.fin-ecran{flex:1;display:flex;flex-direction:column}
+.bilan{margin:0 18px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.bilan .lig:last-child{border:0}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--paper);color:#1b1a14;padding:10px 16px;border-radius:12px;font-size:15px;z-index:30;transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Aides (une seule fois) */
+.aide{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(0,0,0,.55);opacity:0;transition:opacity 240ms var(--ease-out)}
+.aide.on{opacity:1}
+.aide-carte{max-width:560px;width:100%;background:var(--bg2);border:1px solid rgba(198,164,94,.4);border-radius:18px;padding:18px 18px 16px;transform:translateY(12px);transition:transform 300ms var(--ease-out)}
+.aide.on .aide-carte{transform:none}
+.aide-carte h3{font-family:"IM Fell English SC",serif;font-weight:400;font-size:24px;margin:0 0 6px;color:var(--gold)}
+.aide-carte p{margin:0 0 14px}
+.credits{color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){
+  .comb .corps{animation:none}
+  .comb.tombe{transform:none}
+  .tampon{animation:fondu 1100ms linear forwards}
+  .page.sort{transform:none;filter:none}
+  .comb.frappe-h,.comb.frappe-e{transform:none}
+  .comb.touche,.de.roule,.jauge.pulse{animation:none}
+  .degat{animation:fondu 900ms linear forwards}
+  @keyframes fondu{0%{opacity:1}100%{opacity:0}}
+}
