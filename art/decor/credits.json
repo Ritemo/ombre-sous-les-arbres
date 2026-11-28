@@ -73,5 +73,80 @@
   "auteur": "Gustave Doré",
   "fichier": "Gustave Doré - Dante Alighieri - Inferno - Plate 1 (I found myself within a forest dark...).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_Dante_Alighieri_-_Inferno_-_Plate_1_(I_found_myself_within_a_forest_dark...).jpg"
+ },
+ "route": {
+  "auteur": "Isaac Levitan",
+  "fichier": "Vladimirka without frame.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vladimirka_without_frame.jpg"
+ },
+ "gue": {
+  "auteur": "Arkhip Kouïndji",
+  "fichier": "Kuindzhi Dnieper in the morning 1881.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuindzhi_Dnieper_in_the_morning_1881.jpg"
+ },
+ "village_gris": {
+  "auteur": "Arkhip Kouïndji",
+  "fichier": "Kuindzhi Forgotten village 1874.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuindzhi_Forgotten_village_1874.jpg"
+ },
+ "marais": {
+  "auteur": "Isaac Levitan",
+  "fichier": "Levitan Spring High Water study Sychyovka.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Levitan_Spring_High_Water_study_Sychyovka.jpg"
+ },
+ "rhosgobel": {
+  "auteur": "Ivan Chichkine",
+  "fichier": "Shishkin, Ivan - Morning in a Pine Forest.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shishkin,_Ivan_-_Morning_in_a_Pine_Forest.jpg"
+ },
+ "tertre": {
+  "auteur": "Caspar David Friedrich",
+  "fichier": "Caspar David Friedrich - Cairn in Snow - Google Art Project.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Cairn_in_Snow_-_Google_Art_Project.jpg"
+ },
+ "crypte": {
+  "auteur": "Giovanni Battista Piranesi",
+  "fichier": "Giovanni Battista Piranesi - Le Carceri d'Invenzione - First Edition - 1750 - 13 - The Well.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Piranesi_-_Le_Carceri_d%27Invenzione_-_First_Edition_-_1750_-_13_-_The_Well.jpg"
+ },
+ "sentier": {
+  "auteur": "Jacob van Ruisdael",
+  "fichier": "Jacob Isaacksz van Ruisdael - A Marsh in a Forest at Dusk - Google Art Project.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jacob_Isaacksz_van_Ruisdael_-_A_Marsh_in_a_Forest_at_Dusk_-_Google_Art_Project.jpg"
+ },
+ "toiles": {
+  "auteur": "Caspar David Friedrich",
+  "fichier": "Caspar David Friedrich - Cairn in Snow - Google Art Project.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Cairn_in_Snow_-_Google_Art_Project.jpg"
+ },
+ "ruisseau": {
+  "auteur": "Ivan Chichkine",
+  "fichier": "Ivan Ivanovich Shishkin - Brook in a Birch Forest, 1883.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Brook_in_a_Birch_Forest,_1883.jpg"
+ },
+ "camp_elfe": {
+  "auteur": "Ivan Chichkine",
+  "fichier": "Ivan Ivanovich Shishkin - Oak Grove, 1887.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Oak_Grove,_1887.jpg"
+ },
+ "colline_sorcellerie": {
+  "auteur": "Gustave Doré",
+  "fichier": "Inferno Canto 10 verses 40-42.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Inferno_Canto_10_verses_40-42.jpg"
+ },
+ "fosses": {
+  "auteur": "Giovanni Battista Piranesi",
+  "fichier": "Giovanni Battista Piranesi - Le Carceri d'Invenzione - First Edition - 1750 - 07 - The Drawbridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Piranesi_-_Le_Carceri_d%27Invenzione_-_First_Edition_-_1750_-_07_-_The_Drawbridge.jpg"
+ },
+ "donjon": {
+  "auteur": "Giovanni Battista Piranesi",
+  "fichier": "Giovanni Battista Piranesi - Le Carceri d'Invenzione - First Edition - 1750 - 14 - The Gothic Arch.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Piranesi_-_Le_Carceri_d%27Invenzione_-_First_Edition_-_1750_-_14_-_The_Gothic_Arch.jpg"
+ },
+ "aube_fin": {
+  "auteur": "Caspar David Friedrich",
+  "fichier": "Caspar David Friedrich - Woman before the Rising Sun (Woman before the Setting Sun) - WGA08253.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Woman_before_the_Rising_Sun_(Woman_before_the_Setting_Sun)_-_WGA08253.jpg"
  }
 }
