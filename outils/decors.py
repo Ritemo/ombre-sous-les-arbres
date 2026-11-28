@@ -6,12 +6,12 @@ from PIL import Image, ImageOps, ImageEnhance
 
 # cle de scène : (recherche sur Commons, auteur, ambiance)
 DECORS = {
-    'accueil':          (['Gustave Doré Inferno Canto 1', 'Gustave Doré Dante forest', 'Dore Inferno 1'], 'Gustave Doré', 'nuit'),
+    'accueil':          (['Gustave Doré Dante Alighieri Inferno Plate 1 Canto I', 'Gustave Doré Inferno Plate 1 Abandoned'], 'Gustave Doré', 'nuit'),
     'route_crepuscule': ('Caspar David Friedrich Two Men Contemplating the Moon', 'Caspar David Friedrich', 'soir'),
     'colline':          ('Caspar David Friedrich Hill and Ploughed Field near Dresden', 'Caspar David Friedrich', 'soir'),
     'porte':            ('Nicholas Roerich Building the city 1902', 'Nicolas Roerich', 'soir'),
-    'place':            (['Levitan Evening Golden Plyos', 'Isaac Levitan evening village'], 'Isaac Levitan', 'soir'),
-    'maison_vide':      (['Hammershøi White Doors', 'Hammershøi Open Doors', 'Hammershøi empty room'], 'Vilhelm Hammershøi', 'jour'),
+    'place':            (['Kuindzhi Evening in Ukraine', 'Kuindzhi Evening Ukraine 1878'], 'Arkhip Kouïndji', 'soir'),
+    'maison_vide':      (['Hammershøi Dust Motes Dancing in the Sunbeams', 'Hammershøi Sunbeams 1900'], 'Vilhelm Hammershøi', 'jour'),
     'halle':            ('Rembrandt Philosopher in Meditation', 'Rembrandt', 'feu'),
     'hutte':            (['Adriaen van Ostade The Alchemist', 'Ostade alchemist 1661'], 'Adriaen van Ostade', 'feu'),
     'place_nuit':       ('Arkhip Kuindzhi Ukrainian Night', 'Arkhip Kouïndji', 'nuit'),
