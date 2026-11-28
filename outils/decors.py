@@ -6,17 +6,17 @@ from PIL import Image, ImageOps, ImageEnhance
 
 # cle de scène : (recherche sur Commons, auteur, ambiance)
 DECORS = {
-    'accueil':          ('Gustave Doré Inferno Canto 1 dark wood', 'Gustave Doré', 'nuit'),
+    'accueil':          (['Gustave Doré Inferno Canto 1', 'Gustave Doré Dante forest', 'Dore Inferno 1'], 'Gustave Doré', 'nuit'),
     'route_crepuscule': ('Caspar David Friedrich Two Men Contemplating the Moon', 'Caspar David Friedrich', 'soir'),
     'colline':          ('Caspar David Friedrich Hill and Ploughed Field near Dresden', 'Caspar David Friedrich', 'soir'),
     'porte':            ('Nicholas Roerich Building the city 1902', 'Nicolas Roerich', 'soir'),
-    'place':            ('Nicholas Roerich Slavs on the Dnieper', 'Nicolas Roerich', 'soir'),
-    'maison_vide':      ('Vilhelm Hammershøi Interior Strandgade sunlight', 'Vilhelm Hammershøi', 'jour'),
+    'place':            (['Levitan Evening Golden Plyos', 'Isaac Levitan evening village'], 'Isaac Levitan', 'soir'),
+    'maison_vide':      (['Hammershøi White Doors', 'Hammershøi Open Doors', 'Hammershøi empty room'], 'Vilhelm Hammershøi', 'jour'),
     'halle':            ('Rembrandt Philosopher in Meditation', 'Rembrandt', 'feu'),
-    'hutte':            ('Adriaen van Ostade interior peasant cottage', 'Adriaen van Ostade', 'feu'),
+    'hutte':            (['Adriaen van Ostade The Alchemist', 'Ostade alchemist 1661'], 'Adriaen van Ostade', 'feu'),
     'place_nuit':       ('Arkhip Kuindzhi Ukrainian Night', 'Arkhip Kouïndji', 'nuit'),
     'palissade_nuit':   ('Arkhip Kuindzhi Moonlit Night on the Dnieper', 'Arkhip Kouïndji', 'nuit'),
-    'lisiere':          ('Arnold Böcklin Das Schweigen im Walde', 'Arnold Böcklin', 'nuit'),
+    'lisiere':          (['Caspar David Friedrich Chasseur in the Forest', 'Friedrich Der Chasseur im Walde'], 'Caspar David Friedrich', 'nuit'),
     'bergerie':         ('Jean-François Millet Sheepfold Moonlight', 'Jean-François Millet', 'nuit'),
     'aube':             ('Caspar David Friedrich Morning mist in the mountains', 'Caspar David Friedrich', 'aube'),
 }
@@ -34,6 +34,11 @@ def api(params):
     url = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(params, format='json'))
     return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read())
 def chercher(q):
+    if isinstance(q, list):
+        for x in q:
+            try: return chercher(x)
+            except Exception: pass
+        raise Exception('rien trouvé')
     r = api({'action': 'query', 'list': 'search', 'srnamespace': 6, 'srlimit': 8, 'srsearch': q + ' filetype:bitmap'})
     res = [x['title'] for x in r['query']['search'] if x['title'].lower().endswith(('.jpg', '.jpeg', '.png', '.tif', '.tiff'))]
     if not res: raise Exception('rien trouvé')

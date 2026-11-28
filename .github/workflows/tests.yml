@@ -19,4 +19,5 @@ jobs:
       - name: Alerte
         if: failure() && env.SUJET != ''
         env: { SUJET: "${{ secrets.NTFY_SUJET }}" }
-        run: curl -s -H "Title: L'Ombre sous les Arbres" -d "Les tests ont échoué sur ${{ github.sha }}" "https://ntfy.sh/$SUJET"
+        run: |
+          curl -s -H "Title: Ombre sous les Arbres" -d "Les tests ont échoué sur ${{ github.sha }}" "https://ntfy.sh/$SUJET"
