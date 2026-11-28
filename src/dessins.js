@@ -171,6 +171,37 @@ const SIL={
     <path d="M30 14 q-14 38 0 76" fill="none" stroke="#06070a" stroke-width="3.2"/>
     <line x1="30" y1="14" x2="64" y2="56" stroke="rgba(232,224,203,.5)" stroke-width=".7"/><line x1="30" y1="90" x2="64" y2="56" stroke="rgba(232,224,203,.5)" stroke-width=".7"/>
     <line x1="22" y1="56" x2="100" y2="50" stroke="#06070a" stroke-width="1.6"/>`},
+  orque:{vb:'0 0 120 200', d:`
+    <path d="M44 62 q14 -16 30 -2 l2 8 q-16 -6 -32 0z"/>
+    <ellipse cx="60" cy="72" rx="12" ry="11"/>
+    <path d="M50 76 l-4 4 l6 -1z M70 76 l4 4 l-6 -1z" fill="#d8d2b8" stroke="none"/>
+    <path d="M36 84 q24 -12 50 0 l8 50 q-4 10 -14 10 l2 50 h-13 l-6 -44 l-6 44 h-13 l2 -50 q-14 -2 -16 -12z"/>
+    <path d="M38 92 q-14 24 -10 56 l8 0 q-2 -26 8 -46z"/>
+    <path d="M84 92 q16 16 16 38 l-7 2 q-2 -18 -14 -30z"/>
+    <path d="M96 128 q24 -10 18 -46 q-6 26 -24 40z"/>
+    <circle cx="55" cy="70" r="1.8" fill="#e0a040" stroke="none"/><circle cx="65" cy="70" r="1.8" fill="#e0a040" stroke="none"/>`},
+  araignee:{vb:'0 0 200 150', bete:true, d:`
+    <path d="M118 70 q26 -40 58 -22 l8 30 M122 78 q34 -18 60 8 l10 40 M118 86 q28 2 46 32 l6 28 M108 88 q14 20 20 58" fill="none" stroke="#06070a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M96 70 q-28 -40 -60 -20 l-8 30 M92 78 q-36 -20 -64 6 l-10 40 M96 86 q-30 0 -50 30 l-6 30 M104 88 q-14 20 -22 58" fill="none" stroke="#06070a" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="140" cy="66" rx="36" ry="26"/>
+    <ellipse cx="102" cy="80" rx="18" ry="15"/>
+    <g fill="#d33a2c" stroke="none"><circle cx="90" cy="76" r="2.4"/><circle cx="96" cy="72" r="2.4"/><circle cx="91" cy="83" r="1.8"/><circle cx="97" cy="80" r="1.8"/></g>`},
+  ours:{vb:'0 0 200 150', bete:true, d:`
+    <path d="M20 96 q2 -18 16 -24 l4 -10 l8 6 q20 -4 34 4 q30 -24 70 -18 q36 6 40 46 q2 18 -6 26 l2 18 h-14 l-6 -20 q-20 6 -40 2 l-4 18 h-14 l2 -20 q-12 -4 -18 -12 l-6 32 h-14 l2 -34 q-8 2 -16 -2 q-10 -4 -8 -10 q-10 0 -14 -6z"/>
+    <circle cx="34" cy="86" r="2.2" fill="#d9e48a" stroke="none"/>`},
+  esprit:{vb:'0 0 120 200', teinte:'#b9c6c9', d:`
+    <path d="M46 34 q14 -18 28 0 l-2 6 h-24z"/>
+    <ellipse cx="60" cy="44" rx="10" ry="11"/>
+    <path d="M40 58 q20 -10 40 0 l10 70 q-4 30 -30 60 q-26 -30 -30 -60z"/>
+    <path d="M86 60 l14 -40 l4 2 l-12 44z"/>
+    <ellipse cx="34" cy="96" rx="16" ry="22"/>`},
+  gardien:{vb:'0 0 120 200', teinte:'#d6d8d4', d:`
+    <path d="M42 26 q18 -26 36 0 l4 30 q-22 10 -44 0z"/>
+    <ellipse cx="60" cy="40" rx="9" ry="11" fill="#0c0d10"/>
+    <circle cx="56" cy="40" r="1.6" fill="#8fb0d8" stroke="none"/><circle cx="64" cy="40" r="1.6" fill="#8fb0d8" stroke="none"/>
+    <path d="M34 56 q26 -12 52 0 l14 130 q-40 10 -80 0z"/>
+    <path d="M86 70 l18 -6 l2 4 l-18 8z"/>
+    <path d="M104 64 L112 4" stroke="#d6d8d4" stroke-width="3"/>`},
   loup:{vb:'0 0 200 150', bete:true, d:`
     <path d="M16 78 l7 -15 l6 11 l9 -1 l7 -14 l4 15 q9 4 15 14 q32 -8 64 -5 q24 3 36 15 q9 8 22 3 q-3 12 -17 12 l-3 8 q5 20 9 42 h-11 l-11 -36 q-17 5 -32 3 l-6 33 h-11 l2 -35 q-21 -4 -35 -15 q-7 19 -13 47 h-11 l7 -52 q-7 -8 -11 -19 q-11 4 -21 1 q-9 -2 -13 -9 q7 -3 13 -1 q-7 -4 -13 -11z"/>
     <path d="M22 88 l3 4 l3 -4 l3 4 l3 -4" fill="none" stroke="#e8e0cb" stroke-width="1.2" opacity=".85"/>
@@ -178,9 +209,9 @@ const SIL={
 };
 function silhouette(k){
   const S_=SIL[k]; if(!S_) return '';
-  const ink='#06070a', rim='rgba(232,224,203,.55)';
+  const ink=S_.teinte||'#06070a', rim=S_.teinte?'rgba(255,255,255,.85)':'rgba(232,224,203,.55)';
   const sol = S_.bete ? `<ellipse cx="100" cy="146" rx="80" ry="5" fill="#000" opacity=".5"/>` : `<ellipse cx="60" cy="196" rx="44" ry="5" fill="#000" opacity=".5"/>`;
-  return `<svg viewBox="${S_.vb}" preserveAspectRatio="xMidYMax meet">${sol}<g class="corps" fill="${ink}" stroke="${rim}" stroke-width=".9" stroke-linejoin="round">${S_.d}</g></svg>`;
+  return `<svg viewBox="${S_.vb}" preserveAspectRatio="xMidYMax meet">${sol}<g class="corps${S_.teinte?' spectre':''}" fill="${ink}" stroke="${rim}" stroke-width=".9" stroke-linejoin="round">${S_.d}</g></svg>`;
 }
 function portrait(k){
   const id=++uid;

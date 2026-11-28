@@ -1,0 +1,923 @@
+{
+ "id": "ch6",
+ "numero": 6,
+ "titre": "Les Sentiers de l'Ombre",
+ "debut": "c6_001",
+ "suivant": "ch7",
+ "items": {
+  "lembas": {
+   "nom": "Pain des elfes",
+   "desc": "Des galettes légères enveloppées dans des feuilles. Une seule bouchée rend des forces pour une journée de marche."
+  }
+ },
+ "indices": {
+  "fosses": {
+   "nom": "Les fosses",
+   "desc": "Les disparus sont conduits dans des fosses creusées sous la Colline. Ils y creusent sans fin, endormis, sous la garde des orques."
+  }
+ },
+ "noeuds": {
+  "c6_001": {
+   "scene": "sentier",
+   "titre": "La Forêt Noire",
+   "texte": [
+    "Plus tu avances vers le sud, plus la forêt change. Les troncs deviennent gris et lisses, couverts d'une mousse qui pend comme des cheveux. La lumière ne descend plus jusqu'au sol. L'air est lourd, immobile, et sent le champignon et l'eau croupie.",
+    "Il n'y a plus d'oiseaux. Seulement, parfois, des écureuils noirs qui te regardent passer avec des yeux trop brillants.",
+    {
+     "si": {
+      "drapeau": "chemin_sur"
+     },
+     "t": "La carte de Waldhar te guide sur une piste étroite que les orques ont tracée. Elle est moins belle que les autres. Elle est plus sûre."
+    },
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde garde une flèche sur la corde, en permanence. Elle ne parle plus qu'à voix basse."
+    }
+   ],
+   "effets": [
+    {
+     "ombre": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Suivre le chemin de Waldhar",
+     "vers": "c6_020",
+     "montrer": {
+      "drapeau": "chemin_sur"
+     }
+    },
+    {
+     "t": "Suivre les traces des disparus",
+     "vers": "c6_010",
+     "montrer": {
+      "pasDrapeau": "chemin_sur"
+     }
+    }
+   ]
+  },
+  "c6_010": {
+   "scene": "toiles",
+   "texte": [
+    "Les traces mènent dans une partie de la forêt où les arbres sont reliés entre eux par des cordages gris, épais comme le doigt. Des toiles. Il y en a partout, de plus en plus serrées, et des formes enveloppées pendent aux branches, immobiles. Des daims. Des renards. Un sanglier.",
+    "Quelque chose bouge, tout là-haut, dans le feuillage."
+   ],
+   "choix": [
+    {
+     "t": "Avancer sans bruit sous les toiles (test d'Habileté)",
+     "vers": "c6_011"
+    },
+    {
+     "t": "Brandir ta torche et passer en force",
+     "vers": "c6_012",
+     "condition": {
+      "objet": "torche"
+     },
+     "raison": "Il te faudrait une torche"
+    }
+   ]
+  },
+  "c6_011": {
+   "scene": "toiles",
+   "texte": [
+    "Tu te glisses sous les toiles, courbé, en retenant ton souffle, sans frôler un seul fil."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 0,
+    "reussite": "c6_014",
+    "echec": "c6_012"
+   }
+  },
+  "c6_012": {
+   "scene": "toiles",
+   "texte": [
+    "Un fil tremble. Puis toute la toile. Une araignée énorme descend d'un coup, au bout de son fil, aussi grosse qu'un poney, avec des yeux rouges en grappe et des mandibules qui claquent.",
+    "« Viande fraîche, siffle-t-elle d'une voix horrible. Viande qui marche toute seule. »"
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Araignée de la forêt",
+     "vigueur": 11,
+     "habilete": 7,
+     "temperament": "ruse",
+     "silhouette": "araignee",
+     "bete": true,
+     "lit": 0.5
+    },
+    "allie": {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "nom": "Hilde",
+     "degats": 2,
+     "texte": "Hilde vise les yeux. Une flèche fait mouche."
+    },
+    "bonus": {
+     "si": {
+      "objet": "epee_roi"
+     },
+     "mod": 1,
+     "texte": "La lame du champion brille dans la pénombre : +1 de Force."
+    },
+    "victoire": "c6_013",
+    "fuite": "c6_014"
+   }
+  },
+  "c6_013": {
+   "scene": "toiles",
+   "texte": [
+    "L'araignée remonte précipitamment dans les branches, en sifflant des injures. Tu ne t'attardes pas : il y en a d'autres, tu les entends remuer tout autour.",
+    "Dans une des formes enveloppées qui pendent, tu crois voir une main. Une main d'homme. Tu coupes la toile. C'est un chasseur, mort depuis longtemps. À son cou, un collier d'os d'oiseaux, comme en portent ceux de Saulnaie."
+   ],
+   "choix": [
+    {
+     "t": "Sortir des toiles",
+     "vers": "c6_014"
+    }
+   ]
+  },
+  "c6_014": {
+   "scene": "sentier",
+   "texte": [
+    "Les toiles s'éclaircissent, puis disparaissent. Tu as perdu une demi-journée, mais tu es passé."
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers le sud",
+     "vers": "c6_030"
+    }
+   ]
+  },
+  "c6_020": {
+   "scene": "sentier",
+   "texte": [
+    "Le chemin de Waldhar contourne les toiles d'araignées par l'ouest, en suivant une crête de rochers où rien ne pousse. C'est un chemin d'orques : piétiné, sale, jonché d'os rongés. Mais personne ne t'y attend.",
+    "Au milieu de l'après-midi, des voix rauques, devant toi. Une patrouille qui remonte la piste."
+   ],
+   "choix": [
+    {
+     "t": "Te cacher dans les rochers (test d'Habileté facile)",
+     "vers": "c6_021"
+    },
+    {
+     "t": "Leur tendre une embuscade",
+     "vers": "c6_022"
+    }
+   ]
+  },
+  "c6_021": {
+   "scene": "sentier",
+   "texte": [
+    "Tu te plaques entre deux rochers, sous un rideau de mousse grise."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 2,
+    "reussite": "c6_023",
+    "echec": "c6_022"
+   }
+  },
+  "c6_022": {
+   "scene": "sentier",
+   "texte": [
+    "Les orques te voient, ou c'est toi qui sautes le premier. Le chef de la patrouille lève son cimeterre."
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Orque de patrouille",
+     "vigueur": 10,
+     "habilete": 7,
+     "temperament": "agressif",
+     "silhouette": "orque",
+     "lit": 0.6
+    },
+    "allie": {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "nom": "Hilde",
+     "degats": 2,
+     "texte": "Hilde tire depuis les rochers."
+    },
+    "bonus": {
+     "si": {
+      "objet": "epee_roi"
+     },
+     "mod": 1,
+     "texte": "La lame du champion brille dans la pénombre : +1 de Force."
+    },
+    "victoire": "c6_023"
+   }
+  },
+  "c6_023": {
+   "scene": "sentier",
+   "texte": [
+    "La piste est de nouveau libre. Tu as gagné une demi-journée sur ceux qui suivent les traces dans les toiles."
+   ],
+   "effets": [
+    {
+     "drapeau": "avance"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers le sud",
+     "vers": "c6_030"
+    }
+   ]
+  },
+  "c6_030": {
+   "scene": "ruisseau",
+   "texte": [
+    "Un ruisseau barre le chemin. Il n'est pas large, une dizaine de pas, mais son eau est noire et parfaitement immobile, comme de l'encre. Aucun reflet ne s'y forme. Une brume légère flotte au-dessus, qui sent le miel.",
+    {
+     "si": {
+      "heros": [
+       "elfe"
+      ]
+     },
+     "t": "Tu connais ces eaux-là. Les tiens les appellent les eaux d'oubli. Qui les boit dort longtemps. Qui y tombe dort parfois pour toujours."
+    },
+    "Tu as soif. Tu as très soif, tout d'un coup."
+   ],
+   "choix": [
+    {
+     "t": "Boire, juste une gorgée",
+     "vers": "c6_031"
+    },
+    {
+     "t": "Passer d'un bond (test d'Habileté)",
+     "vers": "c6_032"
+    },
+    {
+     "t": "Tendre ta corde entre deux arbres et passer à la force des bras",
+     "vers": "c6_034",
+     "condition": {
+      "objet": "corde"
+     },
+     "raison": "Il te faudrait une corde"
+    }
+   ]
+  },
+  "c6_031": {
+   "scene": "ruisseau",
+   "texte": [
+    "L'eau est fraîche et douce. Tu te réveilles allongé dans la mousse, la tête lourde, sans savoir combien de temps a passé.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde est assise à côté de toi, l'air furieux et soulagé. « Un jour et une nuit. Tu as dormi un jour et une nuit. J'ai cru que tu ne te réveillerais pas. »"
+    },
+    "Un jour perdu. Les disparus, eux, ont continué à marcher."
+   ],
+   "effets": [
+    {
+     "drapeau": "retard"
+    },
+    {
+     "soinComplet": true
+    }
+   ],
+   "choix": [
+    {
+     "t": "Traverser enfin et repartir",
+     "vers": "c6_040"
+    }
+   ]
+  },
+  "c6_032": {
+   "scene": "ruisseau",
+   "texte": [
+    "Tu prends ton élan sur la berge."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 1,
+    "reussite": "c6_034",
+    "echec": "c6_033"
+   }
+  },
+  "c6_033": {
+   "scene": "ruisseau",
+   "texte": [
+    "Ton pied glisse au dernier moment. Tu retombes dans l'eau noire jusqu'à la taille. Un sommeil immense te tombe dessus d'un coup.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde t'attrape par le col et te hisse sur la berge en jurant comme un charretier. Tu lutteras contre le sommeil toute la journée."
+    },
+    {
+     "si": {
+      "pasDrapeau": "compagnon_hilde"
+     },
+     "t": "Tu te traînes sur la berge à quatre pattes avant de sombrer. Tu te réveilles des heures plus tard, transi."
+    }
+   ],
+   "effets": [
+    {
+     "vigueur": -2
+    },
+    {
+     "si": {
+      "pasDrapeau": "compagnon_hilde"
+     },
+     "drapeau": "retard"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir",
+     "vers": "c6_040"
+    }
+   ]
+  },
+  "c6_034": {
+   "scene": "ruisseau",
+   "texte": [
+    "Tu passes de l'autre côté sans toucher l'eau. La brume au parfum de miel te suit quelques pas, comme un regret, puis se dissipe."
+   ],
+   "choix": [
+    {
+     "t": "Repartir",
+     "vers": "c6_040"
+    }
+   ]
+  },
+  "c6_040": {
+   "scene": "sentier",
+   "texte": [
+    "Le soir tombe quand une flèche vient se planter dans le tronc, à un pouce de ta tête. Une flèche à l'empennage vert.",
+    "« Pas un geste », dit une voix claire, quelque part au-dessus de toi.",
+    "Un elfe se laisse glisser d'une branche et atterrit sans bruit devant toi, une autre flèche encochée. Grand, mince, vêtu de gris et de vert, les cheveux sombres noués en arrière. Ses yeux brillent dans la pénombre."
+   ],
+   "choix": [
+    {
+     "t": "Le saluer dans votre langue",
+     "vers": "c6_041",
+     "montrer": {
+      "heros": [
+       "elfe"
+      ]
+     }
+    },
+    {
+     "t": "Lui montrer la plume de grive de Radagast",
+     "vers": "c6_042",
+     "condition": {
+      "objet": "plume_grive"
+     },
+     "raison": "Il te faudrait un signe d'un ami des bêtes",
+     "montrer": {
+      "heros": [
+       "nain",
+       "homme",
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Lui montrer la lame du champion de Vidugavia",
+     "vers": "c6_042",
+     "condition": {
+      "objet": "epee_roi"
+     },
+     "raison": "Il te faudrait une arme qu'il reconnaisse",
+     "montrer": {
+      "heros": [
+       "nain",
+       "homme",
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Lui expliquer ce que tu viens faire (test d'Espoir)",
+     "vers": "c6_043",
+     "montrer": {
+      "heros": [
+       "nain",
+       "homme",
+       "rodeur"
+      ]
+     }
+    }
+   ]
+  },
+  "c6_041": {
+   "scene": "sentier",
+   "texte": [
+    "Au premier mot, l'elfe abaisse son arc. « Elrevan ! On te disait parti chez les Hommes. » Il te serre l'avant-bras. « Je suis Faelon, de la garde du sud. Nous surveillons la Colline depuis le printemps. Nous avons vu passer des files de gens endormis. Le roi refuse d'intervenir tant qu'on ne sait pas ce qui habite là-bas. »",
+    "Il regarde vers le sud. « Moi, j'en ai assez de regarder. »"
+   ],
+   "choix": [
+    {
+     "t": "Lui proposer de venir avec toi",
+     "vers": "c6_044"
+    }
+   ]
+  },
+  "c6_042": {
+   "scene": "sentier",
+   "texte": [
+    "L'elfe regarde ce que tu lui montres, et son arc s'abaisse.",
+    "« Ceci ne se trouve pas entre les mains des serviteurs de la Colline. » Il incline la tête. « Je suis Faelon, de la garde du sud. Nous surveillons la Colline depuis le printemps. Nous avons vu passer des files de gens endormis. Le roi refuse d'intervenir tant qu'on ne sait pas ce qui habite là-bas. »",
+    "Il regarde vers le sud. « Moi, j'en ai assez de regarder. »"
+   ],
+   "choix": [
+    {
+     "t": "Lui proposer de venir avec toi",
+     "vers": "c6_044"
+    }
+   ]
+  },
+  "c6_043": {
+   "scene": "sentier",
+   "texte": [
+    "Tu lui parles sans détour, sans baisser les yeux, de Haldsted, des pieds nus, de la corne."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 0,
+    "reussite": "c6_042",
+    "echec": "c6_045"
+   }
+  },
+  "c6_045": {
+   "scene": "sentier",
+   "texte": [
+    "L'elfe t'écoute sans un mot. Puis il range sa flèche. « Je ne sais pas si tu dis vrai. Mais si tu vas vraiment là-bas, tu n'as pas besoin de moi pour mourir. »",
+    "Il te lance un petit paquet enveloppé de feuilles et disparaît dans les branches. Du pain des elfes. C'est déjà beaucoup."
+   ],
+   "effets": [
+    {
+     "objet": "lembas"
+    },
+    {
+     "provisions": 2
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers le sud",
+     "vers": "c6_050"
+    }
+   ]
+  },
+  "c6_044": {
+   "scene": "camp_elfe",
+   "texte": [
+    "Faelon accepte d'un signe de tête. Il te conduit d'abord à un poste de guet des elfes, une plateforme cachée dans un grand hêtre, où trois autres gardes te regardent avec curiosité.",
+    "On te donne à manger, du pain léger qui rend des forces pour une journée entière. On panse tes plaies. On chante, à voix très basse, un chant qui n'a rien de commun avec celui de la Colline : un chant qui parle d'étoiles.",
+    "Pour la première fois depuis Haldsted, tu dors sans rêver."
+   ],
+   "effets": [
+    {
+     "drapeau": "compagnon_faelon"
+    },
+    {
+     "objet": "lembas"
+    },
+    {
+     "provisions": 2
+    },
+    {
+     "ombre": -2
+    },
+    {
+     "soinComplet": true
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir avec Faelon",
+     "vers": "c6_050"
+    }
+   ]
+  },
+  "c6_050": {
+   "scene": "sentier",
+   "titre": "Le convoi",
+   "texte": [
+    {
+     "si": {
+      "drapeau": "retard"
+     },
+     "t": "Tu as perdu du temps, mais les traces sont encore lisibles. Au matin, tu entends enfin des pas, devant toi."
+    },
+    {
+     "si": {
+      "pasDrapeau": "retard"
+     },
+     "t": "Au matin, tu entends des pas devant toi, sur la piste. Beaucoup de pas."
+    },
+    "Un convoi. Une dizaine d'orques encadrent une file de gens qui marchent pieds nus, les yeux ouverts sur rien. La meunière de Haldsted et ses trois filles. Le forgeron. D'autres encore, que tu ne connais pas.",
+    {
+     "si": {
+      "drapeau": "tanneur_sauve"
+     },
+     "t": "Et le vieux tanneur, que tu avais sauvé une fois déjà."
+    },
+    {
+     "si": {
+      "drapeau": "compagnon_faelon"
+     },
+     "t": "Faelon t'a rejoint sans bruit. « Ils marchent sans s'arrêter jusqu'à la Colline. Si nous voulons les reprendre, c'est maintenant. »"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Attaquer le convoi",
+     "vers": "c6_051"
+    },
+    {
+     "t": "Les suivre de loin jusqu'à la Colline, pour ne pas te faire repérer",
+     "vers": "c6_058"
+    }
+   ]
+  },
+  "c6_051": {
+   "scene": "sentier",
+   "texte": [
+    "Tu jaillis des fougères. Les orques de l'escorte se retournent, surpris, et leur chef, un grand orque à la peau grise couturée de cicatrices, se plante devant toi en hurlant ses ordres.",
+    {
+     "si": {
+      "drapeau": "compagnon_faelon"
+     },
+     "t": "Les flèches de Faelon abattent deux orques avant même qu'ils aient compris d'où elles venaient."
+    }
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Chef du convoi",
+     "vigueur": 11,
+     "habilete": 8,
+     "temperament": "agressif",
+     "silhouette": "orque",
+     "lit": 0.6
+    },
+    "allies": [
+     {
+      "si": {
+       "drapeau": "compagnon_hilde"
+      },
+      "nom": "Hilde",
+      "degats": 2,
+      "texte": "Hilde tire sur le chef.",
+      "silhouette": "hilde"
+     },
+     {
+      "si": {
+       "drapeau": "compagnon_faelon"
+      },
+      "nom": "Faelon",
+      "degats": 2,
+      "texte": "Faelon décoche deux flèches coup sur coup.",
+      "silhouette": "elfe"
+     }
+    ],
+    "bonus": {
+     "si": {
+      "objet": "epee_roi"
+     },
+     "mod": 1,
+     "texte": "La lame du champion brille dans la pénombre : +1 de Force."
+    },
+    "victoire": "c6_052"
+   }
+  },
+  "c6_052": {
+   "scene": "sentier",
+   "texte": [
+    "Le chef du convoi s'effondre, et les orques survivants s'enfuient vers le sud en abandonnant leurs prisonniers.",
+    "Les captifs se sont arrêtés au milieu de la piste. Ils restent debout, immobiles, les yeux dans le vide, comme des pantins dont on aurait lâché les fils."
+   ],
+   "choix": [
+    {
+     "t": "Les réveiller avec le sifflet d'os",
+     "vers": "c6_053",
+     "condition": {
+      "objet": "sifflet_os"
+     },
+     "raison": "Il te faudrait de quoi faire un son clair"
+    },
+    {
+     "t": "Les secouer un par un, les appeler par leur nom",
+     "vers": "c6_054"
+    }
+   ]
+  },
+  "c6_053": {
+   "scene": "sentier",
+   "texte": [
+    "Un coup de sifflet, aigu et clair. Les captifs clignent des yeux, l'un après l'autre, et le monde leur revient. La plus petite des filles de la meunière se met à pleurer. Sa mère la serre contre elle sans comprendre où elle est.",
+    "Tu n'as pas eu besoin de la corne. Le Pâle ne saura pas qu'elle est ici."
+   ],
+   "effets": [
+    {
+     "drapeau": "convoi_libere"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Leur expliquer",
+     "vers": "c6_055"
+    }
+   ]
+  },
+  "c6_054": {
+   "scene": "sentier",
+   "texte": [
+    "Tu les secoues un par un, tu les appelles par leur nom. Il te faut longtemps. Le forgeron se réveille le premier, en hurlant. Puis les autres, un à un, hébétés, pleurant, tremblant de froid.",
+    "Ça a pris presque une heure. Le soleil est haut."
+   ],
+   "effets": [
+    {
+     "drapeau": "convoi_libere"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Leur expliquer",
+     "vers": "c6_055"
+    }
+   ]
+  },
+  "c6_055": {
+   "scene": "sentier",
+   "texte": [
+    "Ils sont six, ou sept, perdus au milieu de la forêt la plus dangereuse du Rhovanion, pieds nus, sans armes. Ils ne retrouveront jamais seuls le chemin de Haldsted.",
+    "La meunière te regarde. « Mes filles. Ramène mes filles chez nous. Je t'en supplie. »",
+    "Mais la Colline est à moins d'un jour de marche, et ceux qui sont déjà dans les fosses t'attendent aussi."
+   ],
+   "choix": [
+    {
+     "t": "Demander à Hilde de les ramener à Haldsted",
+     "vers": "c6_056",
+     "montrer": {
+      "drapeau": "compagnon_hilde"
+     }
+    },
+    {
+     "t": "Demander à Faelon de les conduire au poste des elfes",
+     "vers": "c6_057",
+     "montrer": {
+      "drapeau": "compagnon_faelon"
+     }
+    },
+    {
+     "t": "Leur indiquer le chemin du nord et les laisser partir seuls",
+     "vers": "c6_059"
+    },
+    {
+     "t": "Les emmener avec toi jusqu'à la Colline",
+     "vers": "c6_060"
+    }
+   ]
+  },
+  "c6_056": {
+   "scene": "sentier",
+   "texte": [
+    "Hilde te regarde comme si tu l'avais giflée. « Ewald est là-bas. Dans les fosses. »",
+    "« Et eux sont ici. »",
+    "Elle serre les dents si fort que ses mâchoires blanchissent. Puis elle hoche la tête. « Ramène-le. Tu me l'as promis, ou presque. » Elle prend la plus petite fille dans ses bras et part vers le nord à la tête de la file, sans se retourner."
+   ],
+   "effets": [
+    {
+     "retirerDrapeau": "compagnon_hilde"
+    },
+    {
+     "drapeau": "hilde_escorte"
+    },
+    {
+     "drapeau": "convoi_sauf"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir vers le sud",
+     "vers": "c6_070"
+    }
+   ]
+  },
+  "c6_057": {
+   "scene": "sentier",
+   "texte": [
+    "Faelon hoche la tête sans discuter. « Le poste des gardes n'est qu'à une demi-journée. Ils y seront en sûreté, et nous les ramènerons chez eux. » Il pose une main sur ton épaule. « Tâche d'être encore vivant quand je reviendrai. »",
+    "Il s'éloigne avec la file des rescapés, si léger que les fougères ne bougent pas sur son passage."
+   ],
+   "effets": [
+    {
+     "retirerDrapeau": "compagnon_faelon"
+    },
+    {
+     "drapeau": "faelon_escorte"
+    },
+    {
+     "drapeau": "convoi_sauf"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir vers le sud",
+     "vers": "c6_070"
+    }
+   ]
+  },
+  "c6_059": {
+   "scene": "sentier",
+   "texte": [
+    "Tu leur dessines le chemin dans la terre, tu leur donnes ta torche et ce que tu peux de tes provisions. Le forgeron prend la tête de la file, une branche à la main en guise d'arme.",
+    "Tu les regardes partir vers le nord en te demandant combien d'entre eux reverront Haldsted."
+   ],
+   "effets": [
+    {
+     "drapeau": "convoi_seul"
+    },
+    {
+     "retirerObjet": "torche"
+    },
+    {
+     "provisions": -1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir vers le sud",
+     "vers": "c6_070"
+    }
+   ]
+  },
+  "c6_060": {
+   "scene": "sentier",
+   "texte": [
+    "« Vous venez avec moi. Restez groupés, restez derrière, et ne faites pas de bruit. »",
+    "La meunière te regarde, horrifiée. Mais elle ne discute pas. Personne ne discute. La file des rescapés se remet en marche, vers le sud cette fois, derrière toi. Vers l'endroit même d'où ils viennent de s'échapper."
+   ],
+   "effets": [
+    {
+     "drapeau": "convoi_avec_toi"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir vers le sud",
+     "vers": "c6_070"
+    }
+   ]
+  },
+  "c6_058": {
+   "scene": "sentier",
+   "texte": [
+    "Tu laisses passer le convoi et tu le suis de loin, à couvert. Les captifs marchent sans s'arrêter, sans boire, sans manger. Ils marcheront jusqu'aux fosses.",
+    "Au moins, tu sais maintenant exactement où ils vont."
+   ],
+   "effets": [
+    {
+     "drapeau": "convoi_perdu"
+    },
+    {
+     "indice": "fosses"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers le sud",
+     "vers": "c6_070"
+    }
+   ]
+  },
+  "c6_070": {
+   "scene": "sentier",
+   "texte": [
+    "À l'approche de la Colline, la forêt se tait tout à fait. Puis, au détour d'un vallon, tu aperçois une cage de bois accrochée à une branche, au-dessus d'un petit camp d'orques à moitié abandonné.",
+    {
+     "si": {
+      "drapeau": "radagast_trouve"
+     },
+     "t": "La cage est vide. Il ne reste dedans que des plumes."
+    },
+    {
+     "si": {
+      "pasDrapeau": "radagast_trouve"
+     },
+     "t": "Dans la cage, recroquevillé, un vieil homme en robe brune. Une barbe pleine de brindilles. Un chapeau cabossé. Autour de la cage, des oiseaux tournent en silence."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Passer ton chemin",
+     "vers": "c6_080",
+     "montrer": {
+      "drapeau": "radagast_trouve"
+     }
+    },
+    {
+     "t": "Libérer le prisonnier",
+     "vers": "c6_071",
+     "montrer": {
+      "pasDrapeau": "radagast_trouve"
+     }
+    },
+    {
+     "t": "Ne pas risquer d'être repéré si près du but",
+     "vers": "c6_080",
+     "montrer": {
+      "pasDrapeau": "radagast_trouve"
+     }
+    }
+   ]
+  },
+  "c6_071": {
+   "scene": "sentier",
+   "texte": [
+    "Deux orques somnolent près du feu, sous la cage. L'un d'eux se réveille au craquement d'une branche et se dresse, la lance à la main."
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Geôlier orque",
+     "vigueur": 9,
+     "habilete": 7,
+     "temperament": "prudent",
+     "silhouette": "orque",
+     "lit": 0.5
+    },
+    "allies": [
+     {
+      "si": {
+       "drapeau": "compagnon_hilde"
+      },
+      "nom": "Hilde",
+      "degats": 2,
+      "texte": "Hilde abat le second orque avant qu'il ne se lève.",
+      "silhouette": "hilde"
+     },
+     {
+      "si": {
+       "drapeau": "compagnon_faelon"
+      },
+      "nom": "Faelon",
+      "degats": 2,
+      "texte": "Faelon tire depuis les arbres.",
+      "silhouette": "elfe"
+     }
+    ],
+    "victoire": "c6_072"
+   }
+  },
+  "c6_072": {
+   "scene": "sentier",
+   "texte": [
+    "Tu descends la cage et brises le loquet. Le vieil homme en sort à quatre pattes, se redresse en faisant craquer son dos, et te regarde avec des yeux bruns très doux.",
+    "« Ah. Enfin quelqu'un avec des mains. Ils m'ont attrapé dans mon propre dédale, tu imagines ? Moi ! » C'est Radagast le Brun.",
+    "Il t'écoute à peine raconter, hoche la tête. « La corne, je vois. Bien. Très bien. Je file prévenir un ami gris qui rôde au sud de la forêt. Il voulait entrer dans la Colline depuis longtemps. Il n'attendait peut-être qu'une bonne raison. » Les oiseaux se posent sur ses épaules. Il disparaît entre les arbres en marmonnant."
+   ],
+   "effets": [
+    {
+     "drapeau": "radagast_trouve"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers la Colline",
+     "vers": "c6_080"
+    }
+   ]
+  },
+  "c6_080": {
+   "scene": "colline_sorcellerie",
+   "titre": "La Colline de la Sorcellerie",
+   "texte": [
+    "La forêt s'ouvre d'un coup. Devant toi, une colline nue, pelée, sans un arbre, se dresse au milieu des bois comme un crâne. À son sommet, des murailles de pierre noire. Une tour inachevée. Une fumée grise qui monte sans fin.",
+    "Dol Guldur.",
+    "Au pied de la colline, des trous béants s'ouvrent dans la terre, d'où sortent des gens chargés de paniers de pierres, qu'ils vident, et puis qui redescendent. Sans un mot. Sans une plainte. Des centaines.",
+    "Et dans l'air, très bas, à la limite de ce qu'on entend, le chant."
+   ],
+   "effets": [
+    {
+     "ombre": 1
+    },
+    {
+     "indice": "fosses"
+    },
+    {
+     "carte": "dolguldur"
+    }
+   ],
+   "fin": "chapitre"
+  }
+ }
+}

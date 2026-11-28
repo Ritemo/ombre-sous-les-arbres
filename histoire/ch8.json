@@ -1,0 +1,191 @@
+{
+ "id": "ch8",
+ "numero": 8,
+ "titre": "Épilogue",
+ "debut": "c8_001",
+ "items": {},
+ "indices": {},
+ "noeuds": {
+  "c8_001": {
+   "scene": "aube_fin",
+   "titre": "Épilogue",
+   "texte": [
+    "Il faut onze jours pour ramener tout le monde.",
+    "Onze jours de marche lente à travers la forêt, avec des centaines de gens affaiblis, pieds nus pour la plupart, qui se tiennent par la main pour ne pas se perdre. Les araignées ne se montrent pas. Les orques non plus. La forêt elle-même semble retenir son souffle, comme si quelque chose de très lourd venait de la quitter."
+   ],
+   "aiguillage": [
+    {
+     "si": {
+      "ombreMin": 7
+     },
+     "vers": "c8_sombre"
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "corne_sonnee"
+       },
+       {
+        "drapeau": "ewald_sauve"
+       },
+       {
+        "drapeau": "waldhar_rachete"
+       },
+       {
+        "drapeau": "radagast_trouve"
+       },
+       {
+        "ombreMax": 4
+       }
+      ]
+     },
+     "vers": "c8_vraie"
+    },
+    {
+     "si": {
+      "drapeau": "gardien_vaincu"
+     },
+     "vers": "c8_glorieuse"
+    },
+    {
+     "vers": "c8_amere"
+    }
+   ]
+  },
+  "c8_vraie": {
+   "scene": "aube_fin",
+   "texte": [
+    "Haldsted t'attend sur sa colline, toutes portes ouvertes. Quand la longue file des revenants sort de la forêt, le village entier descend à sa rencontre en courant, et les cris de joie montent jusqu'aux nuages.",
+    "Hilde voit son frère de loin. Elle ne crie pas. Elle lâche son arc dans l'herbe et elle court, et Ewald court aussi, et quand ils se rejoignent, ils tombent à genoux ensemble au milieu du pré, et personne n'ose les approcher.",
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "enfants_sauves"
+       },
+       {
+        "drapeau": "cheval_rendu"
+       }
+      ]
+     },
+     "t": "Les enfants de Berengar trottent à côté de leurs parents. Le plus jeune n'a pas lâché son cheval de bois une seule fois depuis la Colline."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "enfants_sauves"
+       },
+       {
+        "pasDrapeau": "cheval_rendu"
+       }
+      ]
+     },
+     "t": "Les enfants de Berengar trottent à côté de leurs parents, et le plus jeune a déjà demandé qu'on lui taille un nouveau cheval de bois."
+    },
+    "Waldhar marche le dernier, un enfant endormi dans les bras. Quand il arrive à la porte, personne ne lui crache dessus. Il passera le reste de sa vie à soigner les gens du fleuve sans rien demander, et chaque année, au jour de la mort de son fils, il ira seul à la lisière déposer des fleurs, là où il enterrait autrefois des pierres.",
+    "Trois jours plus tard, un vieil homme en robe brune arrive à Haldsted sur une charrette tirée par un ours. Il est accompagné d'un autre vieil homme, vêtu de gris, avec un grand chapeau pointu et une pipe qui fume. Ils restent une soirée. Le vieil homme en gris te pose beaucoup de questions, et écoute tes réponses avec une attention qui te met mal à l'aise.",
+    "« Le Nécromancien a fui vers l'Est, dit-il enfin. Il reviendra, un jour. Ils reviennent toujours. Mais pas avant longtemps. » Il souffle un rond de fumée qui prend la forme d'un cheval au galop. « Et ce jour-là, il y aura peut-être encore quelqu'un comme toi pour lui barrer la route. »",
+    "Il ne reviendra pas avant près de quatre siècles. Les sages appelleront ces années la Paix Vigilante. Les gens du fleuve, eux, se souviendront d'un nom, et le donneront à leurs fils pendant des générations."
+   ],
+   "fin": "histoire",
+   "finNom": "Vraie fin"
+  },
+  "c8_glorieuse": {
+   "scene": "aube_fin",
+   "texte": [
+    "Haldsted t'attend sur sa colline, toutes portes ouvertes. Quand la longue file des revenants sort de la forêt, le village entier descend à sa rencontre en courant.",
+    {
+     "si": {
+      "drapeau": "ewald_sauve"
+     },
+     "t": "Ewald court vers sa sœur. Hilde le serre si fort qu'il proteste en riant. Puis elle se tourne vers toi, et pendant un instant elle ne trouve pas ses mots, ce qui ne lui ressemble pas."
+    },
+    {
+     "si": {
+      "pasDrapeau": "ewald_sauve"
+     },
+     "t": "Hilde cherche son frère dans la file, visage après visage, jusqu'au dernier. On le retrouvera trois jours plus tard, errant seul à la lisière, amaigri, muet, mais vivant. Il lui faudra un an pour recommencer à rire trop fort."
+    },
+    {
+     "si": {
+      "drapeau": "enfants_sauves"
+     },
+     "t": "Les enfants de Berengar trottent à côté de leurs parents."
+    },
+    {
+     "si": {
+      "drapeau": "waldhar_mort"
+     },
+     "t": "Personne ne parle de Waldhar. Sa maison reste fermée. Au printemps, on la brûle."
+    },
+    {
+     "si": {
+      "drapeau": "waldhar_livre"
+     },
+     "t": "Waldhar est jugé au printemps, par les chefs des villages du fleuve. On l'exile vers le nord. Personne ne sait ce qu'il est devenu."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "waldhar_enfui"
+       },
+       {
+        "pasDrapeau": "waldhar_rachete"
+       }
+      ]
+     },
+     "t": "On ne revoit jamais Waldhar. Certains disent qu'il est mort dans les fosses, d'autres qu'il marche encore dans la forêt en appelant son fils."
+    },
+    {
+     "si": {
+      "drapeau": "convoi_seul"
+     },
+     "t": "Des rescapés du convoi que tu avais renvoyés seuls vers le nord, quatre seulement ont revu Haldsted. Tu ne demandes pas ce qui est arrivé aux autres."
+    },
+    "Quelques semaines plus tard, des marchands venus du sud racontent que la Colline est vide, que la tour s'est à moitié effondrée, et qu'un vieil homme en gris a été vu en sortir, seul, l'air satisfait.",
+    "L'Ombre a fui vers l'Est. Elle ne reviendra pas avant près de quatre siècles. Les sages appelleront ces années la Paix Vigilante. Les gens du fleuve, eux, les appelleront d'un autre nom : le tien."
+   ],
+   "fin": "histoire",
+   "finNom": "Fin glorieuse"
+  },
+  "c8_amere": {
+   "scene": "aube",
+   "texte": [
+    "Tu reviens à Haldsted avec ceux que tu as pu sauver. Une poignée de gens, tout au plus.",
+    {
+     "si": {
+      "drapeau": "ewald_trouve"
+     },
+     "t": "Ewald est parmi eux. Hilde le serre contre elle en pleurant, et pendant quelques jours, le village se reprend à espérer."
+    },
+    {
+     "si": {
+      "drapeau": "enfants_trouves"
+     },
+     "t": "La famille de Berengar est parmi eux. Ils réapprennent lentement à parler, à manger, à dormir sans rêver."
+    },
+    "Mais des centaines d'autres creusent encore sous la Colline.",
+    "Quand, quelques semaines plus tard, un vieil homme vêtu de gris entre dans Dol Guldur et en chasse le Nécromancien, les fosses sont vides. Les dormeurs ont été emmenés vers l'Est, dans la nuit, en longues files silencieuses. On ne les reverra jamais.",
+    "L'Ombre a fui. Elle ne reviendra pas avant près de quatre siècles. Mais à Haldsted, à Bréholt, à Langgué et à Saulnaie, il reste des maisons vides, avec des sabots rangés près des portes, côte à côte, qui attendent."
+   ],
+   "fin": "histoire",
+   "finNom": "Fin amère"
+  },
+  "c8_sombre": {
+   "scene": "lisiere",
+   "texte": [
+    "On t'acclame à Haldsted. On t'offre une maison, une place à la table d'Oswin, et la plus belle bière du fleuve. Les enfants te suivent dans la rue. Tu souris, tu remercies.",
+    "Tu ne dors pas.",
+    "La nuit, quand tout se tait, tu l'entends. Pas le chant : une voix, juste une, tout au fond de ta tête, patiente, qui t'appelle par ton nom. Elle ne promet rien. Elle attend.",
+    "Un matin d'hiver, on retrouve ta porte ouverte, et tes bottes rangées près du seuil, côte à côte.",
+    "Des traces de pieds nus partent dans la neige, vers la forêt, vers le sud, vers l'Est. Personne n'a le courage de les suivre.",
+    "L'Ombre a fui Dol Guldur. Elle ne reviendra pas avant près de quatre siècles. Mais elle n'est pas partie seule."
+   ],
+   "fin": "histoire",
+   "finNom": "Fin sombre"
+  }
+ }
+}

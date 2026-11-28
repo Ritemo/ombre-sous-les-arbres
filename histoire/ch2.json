@@ -1,0 +1,1359 @@
+{
+ "id": "ch2",
+ "numero": 2,
+ "titre": "Les Villages du fleuve",
+ "debut": "c2_001",
+ "suivant": "ch3",
+ "items": {
+  "corde": {
+   "nom": "Corde",
+   "desc": "Trente pieds de bonne corde de chanvre, enroulée serré."
+  },
+  "pierre_noire": {
+   "nom": "Pierre noire",
+   "desc": "Une pierre lisse et froide, gravée de signes. Quand tout se tait, il semble qu'elle bourdonne."
+  },
+  "sifflet_os": {
+   "nom": "Sifflet d'os",
+   "desc": "Un sifflet de berger taillé dans un os d'oiseau. Son cri est aigu et clair."
+  }
+ },
+ "indices": {
+  "visites_waldhar": {
+   "nom": "Le guérisseur",
+   "desc": "Chez les disparus de Bréholt aussi, Waldhar était passé quelques jours avant, pour des mauvais rêves."
+  },
+  "pierre_noire": {
+   "nom": "La pierre qui chante",
+   "desc": "Une pierre noire gravée, enfouie près de la palissade de Langgué. L'herbe est morte tout autour."
+  },
+  "orques": {
+   "nom": "Les orques",
+   "desc": "Des orques rôdent le long du fleuve. Ils ne pillent rien : ils attendent, et ils suivent les traces des dormeurs."
+  },
+  "son_pur": {
+   "nom": "Le son clair",
+   "desc": "Un son aigu et pur a réveillé un dormeur d'un coup, comme on brise une glace."
+  },
+  "silhouette_pale": {
+   "nom": "La silhouette pâle",
+   "desc": "À la lisière, une haute silhouette pâle guidait les dormeurs. Les orques s'écartaient devant elle."
+  }
+ },
+ "noeuds": {
+  "c2_001": {
+   "scene": "route",
+   "texte": [
+    "Le chemin du fleuve longe l'Anduin vers le sud, entre les prés gris et la lisière de la Forêt Noire, qui ne te quitte jamais tout à fait du regard. Trois villages s'égrènent sur la rive : Bréholt, Langgué près du gué, et Saulnaie, la dernière, au bord des marais.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde marche à tes côtés, l'arc à l'épaule. Elle connaît chaque saule du chemin. « Les gens du fleuve n'aiment pas les étrangers, dit-elle. Mais ils aiment encore moins avoir peur. Ça peut jouer pour nous. »"
+    },
+    {
+     "si": {
+      "heros": [
+       "homme"
+      ]
+     },
+     "t": "Bréholt est chez toi. Tu en reconnais déjà la fumée, au loin, et ton cœur se serre : ton père y vit encore."
+    },
+    "Le vent apporte l'odeur du fleuve, de la vase et de l'herbe mouillée. Nulle part on ne voit de bétail dans les prés."
+   ],
+   "effets": [
+    {
+     "carte": "villages"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Regarder la route",
+     "vers": "c2_010"
+    }
+   ]
+  },
+  "c2_010": {
+   "scene": "route",
+   "titre": "Le chemin du fleuve",
+   "texte": [
+    "Le chemin se divise entre les villages. Tu ne pourras pas passer plus d'une nuit dans chacun ; Saulnaie, la plus au sud, sera la dernière étape avant la forêt.",
+    {
+     "si": {
+      "visitesMin": {
+       "liste": [
+        "c2_020",
+        "c2_030"
+       ],
+       "n": 2
+      }
+     },
+     "t": "Tu as vu Bréholt et Langgué. Il ne reste que Saulnaie."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Aller à Bréholt",
+     "vers": "c2_020",
+     "montrer": {
+      "pasVisite": "c2_020"
+     }
+    },
+    {
+     "t": "Aller à Langgué, près du gué",
+     "vers": "c2_029",
+     "montrer": {
+      "pasVisite": "c2_029"
+     }
+    },
+    {
+     "t": "Descendre jusqu'à Saulnaie (la nuit y tombera)",
+     "vers": "c2_050"
+    }
+   ]
+  },
+  "c2_020": {
+   "scene": "village_gris",
+   "titre": "Bréholt",
+   "texte": [
+    "Bréholt est plus grand que Haldsted, mais tout aussi silencieux. Devant la porte, deux hommes armés de fourches te barrent le passage.",
+    {
+     "si": {
+      "heros": [
+       "homme"
+      ]
+     },
+     "t": "« Leofric ! » L'un d'eux baisse sa fourche. C'est Wulfstan, avec qui tu pêchais le brochet enfant. « Ton père sera heureux. Il ne dort plus, comme tout le monde. »"
+    },
+    {
+     "si": {
+      "heros": [
+       "elfe",
+       "nain",
+       "rodeur"
+      ]
+     },
+     "t": "« On ne laisse plus entrer personne, dit le plus vieux. Pas depuis que les fils de la tisserande sont partis. »"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Entrer avec Wulfstan",
+     "vers": "c2_022",
+     "montrer": {
+      "heros": [
+       "homme"
+      ]
+     }
+    },
+    {
+     "t": "Montrer la lettre d'Oswin",
+     "vers": "c2_021",
+     "condition": {
+      "objet": "lettre_oswin"
+     },
+     "raison": "Il te faudrait une lettre de recommandation",
+     "montrer": {
+      "heros": [
+       "elfe",
+       "nain",
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Les convaincre de te laisser entrer (test d'Espoir)",
+     "vers": "c2_020b",
+     "montrer": {
+      "heros": [
+       "elfe",
+       "nain",
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Renoncer et reprendre la route",
+     "vers": "c2_010",
+     "montrer": {
+      "heros": [
+       "elfe",
+       "nain",
+       "rodeur"
+      ]
+     }
+    }
+   ]
+  },
+  "c2_020b": {
+   "scene": "village_gris",
+   "texte": [
+    "Tu leur parles de Haldsted, de ce que tu as vu, de ce que tu cherches. Ils t'écoutent, la fourche toujours levée."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 0,
+    "reussite": "c2_021",
+    "echec": "c2_020c"
+   }
+  },
+  "c2_020c": {
+   "scene": "village_gris",
+   "texte": [
+    "« Des belles paroles, on en a eu, dit le vieux. Va-t'en, l'étranger. » La porte se referme. Tu n'entreras pas à Bréholt aujourd'hui."
+   ],
+   "effets": [
+    {
+     "drapeau": "breholt_ferme"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Reprendre la route",
+     "vers": "c2_010"
+    }
+   ]
+  },
+  "c2_021": {
+   "scene": "village_gris",
+   "texte": [
+    "Les hommes s'écartent. Le chef de Bréholt, Hrothmund, un colosse aux cheveux gris, te reçoit sur le seuil de sa maison sans te faire entrer.",
+    "« Oswin te fait confiance. Alors je vais faire comme lui, à moitié. » Il désigne une maison basse, au bout de la rue. « Aldgyth, la tisserande. Ses deux fils sont partis il y a cinq nuits. Elle ne parle plus à personne. Si tu arrives à la faire parler, tu feras mieux que moi. »"
+   ],
+   "choix": [
+    {
+     "t": "Aller chez la tisserande",
+     "vers": "c2_023"
+    }
+   ]
+  },
+  "c2_022": {
+   "scene": "hutte",
+   "texte": [
+    "Ton père, Eadwin, t'attend sur le seuil de votre maison. Il a vieilli d'un coup, depuis l'été. Il te serre contre lui longtemps, sans un mot.",
+    "Puis il te fait asseoir, te sert du pain et du lard, et te raconte : les deux fils d'Aldgyth la tisserande, partis il y a cinq nuits. Le village qui se barricade. Hrothmund qui ne sait plus quoi faire.",
+    "« Aldgyth te connaît depuis que tu marches, dit-il. Elle te parlera, à toi. » Il glisse deux galettes dans ta besace. « Et reviens-moi entier. »"
+   ],
+   "effets": [
+    {
+     "provisions": 2
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Aller chez la tisserande",
+     "vers": "c2_023"
+    }
+   ]
+  },
+  "c2_023": {
+   "scene": "maison_vide",
+   "texte": [
+    "Aldgyth est assise devant son métier à tisser, les mains immobiles sur les fils. Elle ne lève pas la tête quand tu entres.",
+    {
+     "si": {
+      "heros": [
+       "homme"
+      ]
+     },
+     "t": "Puis elle te reconnaît. « Leofric. Petit Leofric. » Elle se met à pleurer, sans bruit."
+    },
+    "Sur le rebord de la fenêtre, deux bols sont posés côte à côte, lavés, retournés. Comme si on attendait encore quelqu'un pour les remplir."
+   ],
+   "choix": [
+    {
+     "t": "T'asseoir près d'elle et attendre qu'elle parle",
+     "vers": "c2_024",
+     "montrer": {
+      "heros": [
+       "homme"
+      ]
+     }
+    },
+    {
+     "t": "Lui poser doucement des questions (test d'Espoir)",
+     "vers": "c2_023b",
+     "montrer": {
+      "heros": [
+       "elfe",
+       "nain",
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Lui montrer le cheval de bois des enfants de Berengar",
+     "vers": "c2_024",
+     "condition": {
+      "objet": "cheval_bois"
+     },
+     "raison": "Il te faudrait quelque chose qui la touche",
+     "montrer": {
+      "heros": [
+       "elfe",
+       "nain",
+       "rodeur"
+      ]
+     }
+    }
+   ]
+  },
+  "c2_023b": {
+   "scene": "maison_vide",
+   "texte": [
+    "Tu t'assieds sur le banc, sans la presser, et tu lui parles de Haldsted. Des autres familles. Du fait qu'elle n'est pas seule."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 1,
+    "reussite": "c2_024",
+    "echec": "c2_023c"
+   }
+  },
+  "c2_023c": {
+   "scene": "maison_vide",
+   "texte": [
+    "Elle secoue la tête et se remet à fixer ses fils. Tu comprends qu'elle ne dira rien aujourd'hui. En sortant, tu croises le regard de Hrothmund : il n'est pas surpris."
+   ],
+   "choix": [
+    {
+     "t": "Reprendre la route",
+     "vers": "c2_010"
+    }
+   ]
+  },
+  "c2_024": {
+   "scene": "maison_vide",
+   "texte": [
+    "Elle finit par parler, la voix rauque d'avoir pleuré.",
+    "« Ils faisaient de mauvais rêves. Tous les deux, les mêmes. Quelqu'un chantait dans la forêt, disaient-ils. Alors j'ai fait venir le guérisseur. »",
+    "« Waldhar ? »",
+    "« Oui. Il est si bon. Il a fait tout le chemin depuis Haldsted, il n'a rien voulu prendre. Il leur a laissé une tisane, pour dormir. C'était trois jours avant. » Elle regarde les bols retournés. « Ils dormaient si bien, après. »"
+   ],
+   "effets": [
+    {
+     "indice": "visites_waldhar"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Lui demander si d'autres familles ont reçu sa visite",
+     "vers": "c2_025"
+    },
+    {
+     "t": "La remercier et repartir",
+     "vers": "c2_026"
+    }
+   ]
+  },
+  "c2_025": {
+   "scene": "maison_vide",
+   "texte": [
+    "Aldgyth réfléchit.",
+    "« Il passe partout, tu sais. Il soigne tous les villages du fleuve. Chez le meunier aussi, je crois, mais le meunier n'a perdu personne. » Elle hésite. « Pourquoi tu demandes ça ? »",
+    "Tu ne sais pas encore quoi lui répondre."
+   ],
+   "choix": [
+    {
+     "t": "Repartir",
+     "vers": "c2_026"
+    }
+   ]
+  },
+  "c2_026": {
+   "scene": "village_gris",
+   "texte": [
+    "Quand tu quittes Bréholt, un berger t'arrête à la porte et te tend un petit sifflet taillé dans un os d'oiseau.",
+    "« Pour les bêtes, dit-il. Mais aussi pour toi. Quand on est perdu dans les roseaux, c'est la seule chose qu'on entende de loin. Il n'y a plus de bêtes à rassembler, de toute façon. »"
+   ],
+   "effets": [
+    {
+     "objet": "sifflet_os"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Reprendre la route",
+     "vers": "c2_010"
+    }
+   ]
+  },
+  "c2_029": {
+   "scene": "route",
+   "texte": [
+    "Le chemin vers Langgué serpente entre les saules et les bras morts du fleuve. La brume monte des eaux."
+   ],
+   "hasard": [
+    {
+     "vers": "c2_031",
+     "poids": 2
+    },
+    {
+     "vers": "c2_033",
+     "poids": 2
+    },
+    {
+     "vers": "c2_030",
+     "poids": 1
+    }
+   ]
+  },
+  "c2_031": {
+   "scene": "route",
+   "texte": [
+    "Un bruit de bottes, devant toi, dans la brume. Des voix rauques qui parlent une langue de pierre et de rouille.",
+    "Une patrouille d'orques. Trois, peut-être quatre. Ils viennent vers toi."
+   ],
+   "choix": [
+    {
+     "t": "Te cacher dans les saules (test d'Habileté)",
+     "vers": "c2_031b"
+    },
+    {
+     "t": "Les attendre de pied ferme",
+     "vers": "c2_032"
+    }
+   ]
+  },
+  "c2_031b": {
+   "scene": "route",
+   "texte": [
+    "Tu te jettes dans les saules, les pieds dans l'eau froide, et tu retiens ton souffle."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 1,
+    "reussite": "c2_031c",
+    "echec": "c2_032"
+   }
+  },
+  "c2_031c": {
+   "scene": "route",
+   "texte": [
+    "Ils passent à deux pas de toi sans te voir. Des orques des montagnes, à en juger par leur taille, mais ils portent un signe peint sur leurs boucliers que tu ne connais pas : un œil sans paupière, blanc sur noir.",
+    "L'un d'eux grogne quelque chose en langue commune, avec un accent atroce : « … pas avant la nuit. Le Pâle a dit : on suit, on ne touche pas. »",
+    "Ils s'éloignent vers le nord. Tu sors de l'eau en grelottant."
+   ],
+   "effets": [
+    {
+     "indice": "orques"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers Langgué",
+     "vers": "c2_030"
+    }
+   ]
+  },
+  "c2_032": {
+   "scene": "route",
+   "texte": [
+    "Ils te voient. Le plus grand s'avance en ricanant, un cimeterre ébréché à la main, tandis que les autres restent en arrière à l'encourager.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde décoche une flèche avant même que tu aies tiré ton arme."
+    }
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Orque des montagnes",
+     "vigueur": 11,
+     "habilete": 7,
+     "temperament": "agressif",
+     "silhouette": "orque",
+     "lit": 0.6
+    },
+    "allie": {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "nom": "Hilde",
+     "degats": 2,
+     "texte": "La flèche de Hilde se plante dans l'épaule de l'orque."
+    },
+    "victoire": "c2_032b"
+   }
+  },
+  "c2_032b": {
+   "scene": "route",
+   "texte": [
+    "Le grand orque s'effondre dans la boue. Les autres hésitent, puis s'enfuient dans la brume en hurlant.",
+    "Sur le bouclier du mort, un œil sans paupière, peint en blanc sur fond noir. Dans sa bourse, rien qu'une lanière de cuir et quelques dents. Ils ne pillent pas. Ils ne volent rien. Alors que font-ils là ?"
+   ],
+   "effets": [
+    {
+     "indice": "orques"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers Langgué",
+     "vers": "c2_030"
+    }
+   ]
+  },
+  "c2_033": {
+   "scene": "route",
+   "texte": [
+    "Un colporteur te rattrape, tirant une mule chargée à ras bord. Un petit homme rond et bavard, qui a l'air d'être le seul voyageur du Rhovanion à ne pas avoir peur.",
+    "« Des affaires, des affaires ! Personne n'achète plus rien depuis que les gens disparaissent. Pour toi, l'ami, prix d'ami. »"
+   ],
+   "choix": [
+    {
+     "t": "Acheter une corde (2 pièces)",
+     "vers": "c2_033b",
+     "condition": {
+      "piecesMin": 2
+     },
+     "raison": "Il te faudrait 2 pièces",
+     "montrer": {
+      "pasObjet": "corde"
+     },
+     "effets": [
+      {
+       "pieces": -2
+      },
+      {
+       "objet": "corde"
+      }
+     ]
+    },
+    {
+     "t": "Acheter deux provisions (1 pièce)",
+     "vers": "c2_033b",
+     "condition": {
+      "piecesMin": 1
+     },
+     "raison": "Il te faudrait 1 pièce",
+     "montrer": {
+      "pasDrapeau": "provisions_colporteur"
+     },
+     "effets": [
+      {
+       "pieces": -1
+      },
+      {
+       "provisions": 2
+      },
+      {
+       "drapeau": "provisions_colporteur"
+      }
+     ]
+    },
+    {
+     "t": "Le saluer et continuer",
+     "vers": "c2_030"
+    }
+   ]
+  },
+  "c2_033b": {
+   "scene": "route",
+   "texte": [
+    "Le colporteur empoche tes pièces avec un clin d'œil. « Et si tu croises des orques, dis-leur que je suis passé par là-bas. » Il montre le nord, puis part vers le sud en sifflotant."
+   ],
+   "choix": [
+    {
+     "t": "Acheter encore autre chose",
+     "vers": "c2_033",
+     "montrer": {
+      "un": [
+       {
+        "pasObjet": "corde"
+       },
+       {
+        "pasDrapeau": "provisions_colporteur"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Continuer vers Langgué",
+     "vers": "c2_030"
+    }
+   ]
+  },
+  "c2_030": {
+   "scene": "gue",
+   "titre": "Langgué",
+   "texte": [
+    "Langgué tient son nom du gué qui traverse l'Anduin à cet endroit, large et peu profond, où les troupeaux passaient autrefois. Le passeur, Osric, un vieil homme sec comme un bâton, est assis sur sa barque tirée sur la grève.",
+    "« Trois de chez nous, dit-il sans qu'on lui demande. En deux semaines. Ils sont passés devant ma cabane, la nuit, pieds nus. J'ai vu le dernier, j'ai crié son nom. Il ne s'est même pas retourné. »",
+    "Il crache dans l'eau. « Et depuis, l'herbe meurt près de la palissade. Va voir, si tu veux. Moi, je n'y vais plus. »"
+   ],
+   "choix": [
+    {
+     "t": "Aller voir l'herbe morte près de la palissade",
+     "vers": "c2_034"
+    },
+    {
+     "t": "Demander à Osric ce qu'il a vu d'autre",
+     "vers": "c2_035"
+    }
+   ]
+  },
+  "c2_035": {
+   "scene": "gue",
+   "texte": [
+    "Osric te regarde longtemps.",
+    "« Des orques. Pas souvent, mais de plus en plus. Ils ne traversent pas le gué, ils restent sur notre rive. Ils suivent les traces, comme des chiens. » Il baisse la voix. « Et une fois, une seule, j'ai vu autre chose avec eux. Grand. Pâle. Qui ne marchait pas comme un homme. Je me suis caché sous ma barque jusqu'au matin. »"
+   ],
+   "effets": [
+    {
+     "indice": "orques"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Aller voir l'herbe morte près de la palissade",
+     "vers": "c2_034",
+     "montrer": {
+      "pasVisite": "c2_034"
+     }
+    },
+    {
+     "t": "Quitter Langgué",
+     "vers": "c2_039",
+     "montrer": {
+      "visite": "c2_034"
+     }
+    }
+   ]
+  },
+  "c2_034": {
+   "scene": "village_gris",
+   "texte": [
+    "Contre la palissade sud, un cercle d'herbe jaunie, large comme une table, tranche sur le vert du pré. Au centre, la terre a été remuée puis tassée.",
+    {
+     "si": {
+      "heros": [
+       "elfe"
+      ]
+     },
+     "t": "Un malaise te serre la gorge dès que tu approches. Quelque chose est enfoui là, quelque chose qui n'aime pas ce qui vit."
+    },
+    "Tu t'agenouilles et creuses avec les mains. À une coudée de profondeur, tes doigts rencontrent une pierre lisse et glacée."
+   ],
+   "effets": [
+    {
+     "indice": "pierre_noire"
+    }
+   ],
+   "choix": [
+    {
+     "t": "La sortir de terre",
+     "vers": "c2_036"
+    }
+   ]
+  },
+  "c2_036": {
+   "scene": "village_gris",
+   "texte": [
+    "La pierre est noire, de la taille d'un poing, polie comme du verre. Des signes y sont gravés en spirale, si fins qu'on dirait des cheveux.",
+    {
+     "si": {
+      "heros": [
+       "nain"
+      ]
+     },
+     "t": "Tu connais ces signes. Pas leur langue, mais leur forme : ce sont des runes anciennes, détournées, tordues, comme un mot honnête qu'on aurait forcé à mentir. Tu en déchiffres le sens à grand-peine : « Écoute. Et viens. »"
+    },
+    {
+     "si": {
+      "heros": [
+       "elfe",
+       "homme",
+       "rodeur"
+      ]
+     },
+     "t": "Tu ne sais pas lire ces signes. Mais en les regardant trop longtemps, il te semble que la spirale tourne."
+    },
+    "Quand le vent tombe, tu crois entendre la pierre bourdonner, tout bas, comme une ruche sous la terre."
+   ],
+   "effets": [
+    {
+     "si": {
+      "heros": [
+       "nain"
+      ]
+     },
+     "drapeau": "runes_lues"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Briser la pierre à coups de marteau",
+     "vers": "c2_037",
+     "montrer": {
+      "heros": [
+       "nain"
+      ]
+     }
+    },
+    {
+     "t": "La jeter au plus profond du fleuve",
+     "vers": "c2_038"
+    },
+    {
+     "t": "La garder, pour la montrer à quelqu'un qui saura",
+     "vers": "c2_039",
+     "effets": [
+      {
+       "objet": "pierre_noire"
+      },
+      {
+       "ombre": 1
+      }
+     ]
+    }
+   ]
+  },
+  "c2_037": {
+   "scene": "village_gris",
+   "texte": [
+    "Tu poses la pierre sur une souche et l'abats de toute ta force. Le premier coup rebondit. Au second, la pierre se fend avec un cri aigu qui fait fuir les corbeaux à cent pas. Au troisième, elle n'est plus que du gravier noir.",
+    "L'air te semble plus léger. Même l'herbe morte paraît un peu moins grise."
+   ],
+   "effets": [
+    {
+     "drapeau": "pierre_detruite"
+    },
+    {
+     "ombre": -1
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Quitter Langgué",
+     "vers": "c2_039"
+    }
+   ]
+  },
+  "c2_038": {
+   "scene": "gue",
+   "texte": [
+    "Osric te prête sa barque. Tu rames jusqu'au milieu du courant, là où l'eau devient noire, et tu y laisses tomber la pierre. Elle coule sans une bulle.",
+    "Le vieux passeur hoche la tête, sur la grève. « Bon débarras. »"
+   ],
+   "effets": [
+    {
+     "drapeau": "pierre_detruite"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Quitter Langgué",
+     "vers": "c2_039"
+    }
+   ]
+  },
+  "c2_039": {
+   "scene": "gue",
+   "texte": [
+    "Tu reprends le chemin du fleuve. Derrière toi, Osric a recommencé à surveiller la rive, assis sur sa barque, comme une sentinelle oubliée."
+   ],
+   "choix": [
+    {
+     "t": "Reprendre la route",
+     "vers": "c2_010"
+    }
+   ]
+  },
+  "c2_050": {
+   "scene": "marais",
+   "titre": "Saulnaie",
+   "texte": [
+    "Saulnaie est bâtie sur pilotis, au milieu des roseaux. Des passerelles de planches relient les maisons au-dessus de l'eau dormante. On y arrive par une longue digue de terre, au crépuscule.",
+    "La cheffe du village, Hereswith, une femme large d'épaules aux mains crevassées, t'accueille au bout de la digue. Elle n'a perdu personne encore. « Encore », répète-t-elle, comme on touche du bois.",
+    "Et sur la passerelle, sortant d'une maison avec son panier d'herbes, il y a Waldhar."
+   ],
+   "choix": [
+    {
+     "t": "Aller vers Waldhar",
+     "vers": "c2_051"
+    }
+   ]
+  },
+  "c2_051": {
+   "scene": "marais",
+   "texte": [
+    "Le guérisseur te reconnaît et son visage s'illumine.",
+    "« Toi ici ! Le monde est petit sur le fleuve. Le fils de Hereswith a de la fièvre, je suis venu le soigner. Je repars demain pour Haldsted. » Il te pose la main sur l'épaule. « Tu as l'air épuisé. Tu dors, au moins ? »",
+    {
+     "si": {
+      "drapeau": "soupcon_tisane"
+     },
+     "t": "Il sourit, mais ses yeux ne sourient pas. Il se souvient que tu as refusé sa tisane."
+    },
+    {
+     "si": {
+      "indice": "visites_waldhar"
+     },
+     "t": "Tu repenses aux paroles d'Aldgyth. Trois jours avant. Toujours trois jours avant."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Lui demander ce qu'il a donné au garçon",
+     "vers": "c2_052"
+    },
+    {
+     "t": "Lui dire que tu dors bien, merci, et t'éloigner",
+     "vers": "c2_053"
+    }
+   ]
+  },
+  "c2_052": {
+   "scene": "marais",
+   "texte": [
+    "« De l'écorce de saule pour la fièvre, dit-il sans hésiter. Et un peu de ma tisane, pour qu'il dorme. Les enfants dorment mal en ce moment, tu sais. Tout le monde a peur. » Il te regarde avec une bienveillance infinie. « Pourquoi ? »",
+    {
+     "si": {
+      "heros": [
+       "rodeur"
+      ]
+     },
+     "t": "Il répond trop vite. Il a l'habitude qu'on lui pose la question, ou il s'y attendait."
+    }
+   ],
+   "choix": [
+    {
+     "t": "« Pour rien. Simple curiosité. »",
+     "vers": "c2_053"
+    },
+    {
+     "t": "« Parce que tous ceux qui ont bu ta tisane ont disparu. »",
+     "vers": "c2_054"
+    }
+   ]
+  },
+  "c2_054": {
+   "scene": "marais",
+   "texte": [
+    "Waldhar te dévisage. Pendant un instant, quelque chose passe sur son visage, une ombre, une douleur peut-être. Puis il éclate de rire, et le rire sonne presque vrai.",
+    "« Tous ceux que je soigne boivent ma tisane ! La moitié du fleuve en boit. Si tu cherches un coupable, regarde plutôt vers la forêt. » Il reprend son panier. « Je ne t'en veux pas. La peur rend soupçonneux. Bonne nuit. »",
+    "Il s'éloigne sur la passerelle sans se retourner. Hereswith, qui a tout entendu, te regarde de travers. « Waldhar a sauvé la moitié de nos enfants, étranger. Fais attention à ce que tu dis ici. »"
+   ],
+   "effets": [
+    {
+     "drapeau": "waldhar_alerte"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Attendre la nuit",
+     "vers": "c2_055"
+    }
+   ]
+  },
+  "c2_053": {
+   "scene": "marais",
+   "texte": [
+    "Waldhar te souhaite une bonne nuit et rentre dans la maison qu'on lui a prêtée, au bout de la passerelle. Hereswith t'installe dans une cabane de pêcheur, à l'entrée du village."
+   ],
+   "choix": [
+    {
+     "t": "Attendre la nuit",
+     "vers": "c2_055"
+    }
+   ]
+  },
+  "c2_055": {
+   "scene": "place_nuit",
+   "titre": "La nuit à Saulnaie",
+   "texte": [
+    "La nuit tombe sur les marais. Les grenouilles se taisent les unes après les autres, puis il ne reste plus que le clapotis de l'eau sous les pilotis.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde s'est assise à côté de toi, son arc sur les genoux. « Si ça doit arriver cette nuit, dit-elle, je veux le voir. »"
+    },
+    "Tu dois décider comment passer la nuit."
+   ],
+   "choix": [
+    {
+     "t": "Veiller sur le toit de la cabane, face aux maisons",
+     "vers": "c2_056"
+    },
+    {
+     "t": "Surveiller la maison de Waldhar",
+     "vers": "c2_060"
+    },
+    {
+     "t": "Dormir, pour être en forme demain",
+     "vers": "c2_070"
+    }
+   ]
+  },
+  "c2_060": {
+   "scene": "place_nuit",
+   "texte": [
+    "Tu t'installes dans l'ombre d'un tas de nasses, d'où tu vois la porte de la maison de Waldhar. Une chandelle brûle derrière le volet. Puis elle s'éteint.",
+    "Le temps passe. Le froid monte du marais. Tu te demandes si tu ne t'es pas trompé.",
+    "Au cœur de la nuit, la porte s'ouvre sans bruit. Waldhar sort, son panier à la main. Il ne prend pas la passerelle vers les maisons : il descend par une échelle jusqu'à une barque, et rame sans bruit vers la terre ferme, vers la lisière."
+   ],
+   "effets": [
+    {
+     "drapeau": "waldhar_vu_nuit"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Le suivre à pied par la digue (test d'Habileté)",
+     "vers": "c2_061"
+    },
+    {
+     "t": "Rester pour surveiller le village",
+     "vers": "c2_056"
+    }
+   ]
+  },
+  "c2_061": {
+   "scene": "lisiere",
+   "texte": [
+    "Tu cours sur la digue, courbé, en tâchant de ne pas perdre de vue la petite barque qui glisse entre les roseaux."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 0,
+    "reussite": "c2_062",
+    "echec": "c2_063"
+   }
+  },
+  "c2_062": {
+   "scene": "lisiere",
+   "texte": [
+    "Waldhar accoste au pied des premiers arbres. Il s'agenouille dans l'herbe, creuse un trou avec un petit plantoir, et y dépose quelque chose qu'il tire de son panier. Quelque chose de noir, qui brille sous la lune.",
+    "Puis il reste agenouillé un long moment, la tête baissée. Tu crois l'entendre murmurer un nom. Peut-être un prénom d'enfant. Le vent l'emporte avant que tu ne le saisisses.",
+    "Il se relève, essuie ses mains, et repart vers sa barque. Tu restes caché jusqu'à ce qu'il ait disparu."
+   ],
+   "effets": [
+    {
+     "drapeau": "waldhar_enfouit"
+    },
+    {
+     "indice": "pierre_noire"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Déterrer ce qu'il a enfoui",
+     "vers": "c2_064"
+    },
+    {
+     "t": "Retourner au village avant que la nuit n'avance",
+     "vers": "c2_056"
+    }
+   ]
+  },
+  "c2_063": {
+   "scene": "lisiere",
+   "texte": [
+    "Tu glisses sur la digue mouillée et tombes à moitié dans l'eau. Quand tu te relèves, la barque a disparu dans les roseaux. Il ne te reste qu'à rentrer au village, trempé jusqu'aux os."
+   ],
+   "effets": [
+    {
+     "vigueur": -1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Rentrer au village",
+     "vers": "c2_056"
+    }
+   ]
+  },
+  "c2_064": {
+   "scene": "lisiere",
+   "texte": [
+    "C'est une pierre noire, gravée en spirale. La même qu'à Langgué. Elle est encore tiède des mains de Waldhar.",
+    "Il n'y a plus de doute possible sur celui qui les enterre. Reste à savoir pourquoi un homme si bon fait une chose pareille."
+   ],
+   "effets": [
+    {
+     "drapeau": "preuve_waldhar"
+    }
+   ],
+   "choix": [
+    {
+     "t": "La garder comme preuve",
+     "vers": "c2_056",
+     "effets": [
+      {
+       "objet": "pierre_noire"
+      },
+      {
+       "ombre": 1
+      }
+     ]
+    },
+    {
+     "t": "La jeter dans le marais",
+     "vers": "c2_056"
+    }
+   ]
+  },
+  "c2_056": {
+   "scene": "place_nuit",
+   "texte": [
+    "Tu t'installes sur le toit de la cabane, enveloppé dans ton manteau, face aux maisons sur pilotis.",
+    "Il est tard quand tu l'entends. Une mélodie sans voix, qui monte des marais et redescend de la forêt à la fois, si belle qu'elle fait mal.",
+    {
+     "si": {
+      "drapeau": "a_bu"
+     },
+     "t": "Ton corps se lève avant que tu le décides. Tes jambes veulent marcher vers la forêt. Il faut lutter."
+    },
+    "Sur la passerelle, une porte s'ouvre. Un garçon d'une dizaine d'années sort, pieds nus, en chemise. Le fils de Hereswith. Il marche vers la digue, d'un pas tranquille."
+   ],
+   "choix": [
+    {
+     "t": "Lutter contre le chant (test d'Espoir)",
+     "vers": "c2_057",
+     "montrer": {
+      "drapeau": "a_bu"
+     }
+    },
+    {
+     "t": "Courir rattraper le garçon",
+     "vers": "c2_058",
+     "montrer": {
+      "pasDrapeau": "a_bu"
+     }
+    }
+   ]
+  },
+  "c2_057": {
+   "scene": "place_nuit",
+   "texte": [
+    "Tu t'agrippes au chaume du toit et serres les dents. La mélodie te tire comme un courant."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 0,
+    "reussite": "c2_058",
+    "echec": "c2_057b"
+   }
+  },
+  "c2_057b": {
+   "scene": "lisiere",
+   "texte": [
+    "Tu marches. Tu ne sais pas depuis combien de temps. L'herbe de la digue est fraîche sous tes pieds, et devant toi, le garçon marche aussi.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Une main te gifle à toute volée. Hilde. Elle crie ton nom, te secoue. Le monde revient d'un coup, glacé."
+    },
+    {
+     "si": {
+      "pasDrapeau": "compagnon_hilde"
+     },
+     "t": "Ton pied heurte une racine et tu tombes de tout ton long. La douleur te réveille. Tu es au bout de la digue, à la lisière."
+    }
+   ],
+   "effets": [
+    {
+     "ombre": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Rattraper le garçon",
+     "vers": "c2_058"
+    }
+   ]
+  },
+  "c2_058": {
+   "scene": "lisiere",
+   "texte": [
+    "Tu rattrapes le garçon au bout de la digue. Ses yeux sont ouverts mais ne voient rien. Quand tu le saisis par l'épaule, il se débat sans un cri, avec une force qui n'est pas la sienne, et t'échappe des mains.",
+    "Il continue de marcher vers les arbres."
+   ],
+   "choix": [
+    {
+     "t": "Siffler de toutes tes forces dans le sifflet d'os",
+     "vers": "c2_059",
+     "condition": {
+      "objet": "sifflet_os"
+     },
+     "raison": "Il te faudrait de quoi faire un son très aigu"
+    },
+    {
+     "t": "Le plaquer au sol (test d'Habileté)",
+     "vers": "c2_058b"
+    },
+    {
+     "t": "Le laisser aller et le suivre de loin, pour voir où il va",
+     "vers": "c2_065"
+    }
+   ]
+  },
+  "c2_058b": {
+   "scene": "lisiere",
+   "texte": [
+    "Tu te jettes sur lui pour le ceinturer."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 0,
+    "reussite": "c2_058c",
+    "echec": "c2_065"
+   }
+  },
+  "c2_058c": {
+   "scene": "lisiere",
+   "texte": [
+    "Tu le plaques dans l'herbe et le tiens de toutes tes forces. Il se débat longtemps, en silence, puis la mélodie s'éteint, et il s'effondre, inerte, dans tes bras. Quand il rouvre les yeux, il pleure et appelle sa mère.",
+    "Tu le ramènes au village. Hereswith te prend son fils des bras sans un mot, et te regarde comme on regarde quelqu'un qu'on avait mal jugé."
+   ],
+   "effets": [
+    {
+     "drapeau": "garcon_sauve"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Attendre le matin",
+     "vers": "c2_080"
+    }
+   ]
+  },
+  "c2_059": {
+   "scene": "lisiere",
+   "texte": [
+    "Tu portes le sifflet à tes lèvres et souffles de toutes tes forces. Le cri aigu déchire la nuit, et la mélodie se brise net, comme un verre qui éclate.",
+    "Le garçon s'arrête. Il cligne des yeux, regarde ses pieds nus, la forêt devant lui, et se met à hurler de terreur. Tu le prends dans tes bras et le ramènes en courant vers le village.",
+    "Un son clair. Il a suffi d'un son clair."
+   ],
+   "effets": [
+    {
+     "indice": "son_pur"
+    },
+    {
+     "drapeau": "garcon_sauve"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Attendre le matin",
+     "vers": "c2_080"
+    }
+   ]
+  },
+  "c2_065": {
+   "scene": "lisiere",
+   "texte": [
+    "Le garçon marche jusqu'aux premiers arbres. Tu le suis de loin, courbé dans l'herbe haute.",
+    "Sous les troncs, d'autres silhouettes l'attendent. Des orques, une demi-douzaine, immobiles. Et devant eux, une haute forme pâle, enveloppée d'un manteau gris comme la cendre, dont tu ne vois pas le visage.",
+    "Les orques s'écartent devant elle. La forme pâle tend une main longue et blanche, et le garçon vient la prendre, docile. Puis elle tourne la tête vers l'endroit exact où tu te caches.",
+    "Le froid te prend jusqu'aux os."
+   ],
+   "effets": [
+    {
+     "indice": "silhouette_pale"
+    },
+    {
+     "ombre": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Bondir pour arracher le garçon à la forme pâle",
+     "vers": "c2_066"
+    },
+    {
+     "t": "Fuir vers le village",
+     "vers": "c2_067"
+    }
+   ]
+  },
+  "c2_066": {
+   "scene": "lisiere",
+   "texte": [
+    "Tu bondis hors des herbes. La forme pâle ne bouge pas : elle recule simplement entre les arbres, avec le garçon, et c'est un orque qui se jette sur toi en grondant pour lui couvrir la retraite.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Derrière toi, Hilde a suivi. Sa première flèche part avant que l'orque n'arrive sur toi."
+    }
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Orque de l'Œil blanc",
+     "vigueur": 11,
+     "habilete": 8,
+     "temperament": "agressif",
+     "silhouette": "orque",
+     "lit": 0.6
+    },
+    "allie": {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "nom": "Hilde",
+     "degats": 2,
+     "texte": "La flèche de Hilde frappe l'orque en pleine course."
+    },
+    "victoire": "c2_066b",
+    "fuite": "c2_067"
+   }
+  },
+  "c2_066b": {
+   "scene": "lisiere",
+   "texte": [
+    "L'orque s'effondre. Mais quand tu relèves la tête, la forêt est vide. Les autres orques sont partis, la forme pâle aussi, et le garçon avec eux.",
+    "Il ne reste dans l'herbe que l'empreinte de pieds nus, toutes tournées vers le sud."
+   ],
+   "effets": [
+    {
+     "drapeau": "garcon_perdu"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Rentrer au village",
+     "vers": "c2_080"
+    }
+   ]
+  },
+  "c2_067": {
+   "scene": "place_nuit",
+   "texte": [
+    "Tu cours sans te retourner jusqu'à la digue, jusqu'aux passerelles, jusqu'à la cabane. Personne ne te suit. Personne n'a besoin de te suivre.",
+    "Le garçon ne reviendra pas."
+   ],
+   "effets": [
+    {
+     "drapeau": "garcon_perdu"
+    },
+    {
+     "espoir": -1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Attendre le matin",
+     "vers": "c2_080"
+    }
+   ]
+  },
+  "c2_070": {
+   "scene": "hutte_nuit",
+   "texte": [
+    "Tu t'enroules dans ton manteau, dans la cabane de pêcheur, et le sommeil vient vite.",
+    {
+     "si": {
+      "drapeau": "a_bu"
+     },
+     "t": "Tu rêves d'une mélodie. Tu marches. Tu te réveilles debout sur la passerelle, à trois pas de l'eau noire, les pieds glacés. Le chant s'est tu."
+    },
+    "Au matin, des cris te réveillent."
+   ],
+   "effets": [
+    {
+     "drapeau": "garcon_perdu"
+    },
+    {
+     "si": {
+      "drapeau": "a_bu"
+     },
+     "ombre": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Sortir",
+     "vers": "c2_080"
+    }
+   ]
+  },
+  "c2_080": {
+   "scene": "aube",
+   "titre": "Le matin",
+   "texte": [
+    {
+     "si": {
+      "drapeau": "garcon_sauve"
+     },
+     "t": "Au matin, tout Saulnaie sait que tu as ramené le fils de Hereswith. On t'apporte du poisson fumé, du pain, une couverture sèche. La cheffe vient elle-même s'asseoir près de toi."
+    },
+    {
+     "si": {
+      "drapeau": "garcon_perdu"
+     },
+     "t": "Au matin, les cris de Hereswith résonnent sur tout le marais. Son fils est parti dans la nuit, pieds nus, comme les autres. Elle passe devant toi sans te voir."
+    },
+    "Waldhar, lui, est déjà reparti pour Haldsted, à l'aube, avant que quiconque soit levé. Il a laissé un mot pour Hereswith : de quoi soigner la fièvre de son fils.",
+    "Tu rassembles ce que tu sais. Les disparus marchent vers la forêt, vers le sud. Des orques les attendent. Quelqu'un, quelque chose, les mène. Et le seul à connaître la forêt mieux que les orques, le magicien Radagast, a disparu lui aussi."
+   ],
+   "effets": [
+    {
+     "si": {
+      "drapeau": "garcon_sauve"
+     },
+     "provisions": 1
+    },
+    {
+     "si": {
+      "drapeau": "garcon_sauve"
+     },
+     "soinComplet": true
+    }
+   ],
+   "choix": [
+    {
+     "t": "Décider de la suite",
+     "vers": "c2_081"
+    }
+   ]
+  },
+  "c2_081": {
+   "scene": "marais",
+   "texte": [
+    "Hereswith t'indique le chemin de Rhosgobel : une journée de marche vers le sud-est, le long de la lisière, jusqu'à une clairière où le magicien brun a sa maison.",
+    {
+     "si": {
+      "drapeau": "garcon_sauve"
+     },
+     "t": "« Trouve-le, dit-elle. Trouve ce qui fait ça. Et si tu as besoin de Saulnaie, Saulnaie sera là. »"
+    },
+    {
+     "si": {
+      "drapeau": "garcon_perdu"
+     },
+     "t": "« Trouve mon fils », dit-elle simplement. Ce n'est pas une prière. C'est un ordre."
+    },
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde ajuste son carquois. « Rhosgobel, alors. Mon père y allait, quand les bêtes étaient malades. Le magicien parlait aux oiseaux. On disait qu'ils lui répondaient. »"
+    },
+    "Tu prends la route du sud-est, vers la clairière de Rhosgobel."
+   ],
+   "effets": [
+    {
+     "carte": "rhosgobel"
+    }
+   ],
+   "fin": "chapitre"
+  }
+ }
+}

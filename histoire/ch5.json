@@ -1,0 +1,376 @@
+{
+ "id": "ch5",
+ "numero": 5,
+ "titre": "Le Retour",
+ "debut": "c5_001",
+ "suivant": "ch6",
+ "items": {
+  "lettres_aldric": { "nom": "Lettres à Aldric", "desc": "Une liasse de lettres jamais envoyées, de l'écriture de Waldhar. Toutes commencent par « Mon fils ». La plus récente dit : « Bientôt. Il me l'a promis. »" },
+  "carte_waldhar": { "nom": "Carte du guérisseur", "desc": "Une carte du fleuve où chaque village est marqué de petits points noirs, avec des dates. Chaque date précède de trois jours une disparition." }
+ },
+ "indices": {
+  "aldric": { "nom": "Aldric", "desc": "Waldhar avait un fils, Aldric, mort d'une fièvre il y a deux hivers. Il lui écrit encore. Quelqu'un lui a promis de le lui rendre." },
+  "carte_points": { "nom": "Les points noirs", "desc": "Sur une carte de Waldhar, chaque village porte des points noirs et des dates, trois jours avant chaque disparition." }
+ },
+ "noeuds": {
+  "c5_001": {
+   "scene": "place",
+   "titre": "Haldsted",
+   "texte": [
+    "La bergerie brûle encore quand tu passes la porte. Des hommes jettent des seaux d'eau sur les braises, d'autres portent des blessés vers la halle. Un orque mort gît dans la rue, une fourche plantée dans le dos.",
+    "Une femme te reconnaît et t'attrape par le bras. « Ils sont venus cette nuit ! Pas en cachette, cette fois. Le chant a commencé, plus fort que jamais, et les orques sont entrés derrière les dormeurs. La meunière et ses trois filles. Le forgeron. On a à peine pu les retenir à la porte. »",
+    { "si": { "drapeau": "tanneur_sauve" }, "t": "« Et le vieux tanneur, ajoute-t-elle. Celui que tu avais sauvé. Ils l'ont pris quand même. »" },
+    { "si": { "drapeau": "compagnon_hilde" }, "t": "Hilde revient en courant de la palissade, le visage blanc de colère. « Les traces partent vers le sud. Fraîches. Ils ont quelques heures d'avance, pas plus. »" }
+   ],
+   "choix": [ { "t": "Aller à la halle voir Oswin", "vers": "c5_002" } ]
+  },
+  "c5_002": {
+   "scene": "halle",
+   "texte": [
+    "Oswin est allongé près du feu, la cuisse bandée. Une lance orque. Il a voulu tenir la porte lui-même, à son âge.",
+    "« Tu es revenu », dit-il, et il y a dans sa voix plus de soulagement qu'il ne voudrait en montrer.",
+    "Au fond de la halle, penché sur un blessé, Waldhar recoud une plaie avec des gestes précis et doux. Il a les yeux rouges de fatigue. Il lève la tête, te voit, et te fait un petit signe de la main, comme à un ami.",
+    { "si": { "objet": "corne" }, "t": "La corne pèse sous ton manteau. Tu ne la montres à personne." }
+   ],
+   "choix": [ { "t": "Réfléchir à ce que tu sais", "vers": "c5_010" } ]
+  },
+  "c5_010": {
+   "scene": "halle",
+   "titre": "Ce que tu sais",
+   "texte": [
+    "Les traces des disparus partent vers le sud. Chaque heure perdue les éloigne. Mais avant de partir, il y a ce que tu sais, et ce que tu ne sais pas encore.",
+    { "si": { "indice": "visites_waldhar" }, "t": "Waldhar était passé chez les disparus de Bréholt, trois jours avant." },
+    { "si": { "drapeau": "waldhar_enfouit" }, "t": "Tu as vu Waldhar enterrer une pierre noire à la lisière de Saulnaie." },
+    { "si": { "indice": "breuvage" }, "t": "Radagast écrivait que le chant ne prend que ceux qui ont bu un breuvage." }
+   ],
+   "choix": [
+    { "t": "Fouiller la maison de Waldhar pendant qu'il soigne les blessés", "vers": "c5_020", "montrer": { "pasVisite": "c5_020" } },
+    { "t": "Parler à Hilde", "vers": "c5_015", "montrer": { "tous": [ { "drapeau": "compagnon_hilde" }, { "pasVisite": "c5_015" } ] } },
+    { "t": "Interroger les blessés sur la nuit", "vers": "c5_016", "montrer": { "pasVisite": "c5_016" } },
+    { "t": "Confronter Waldhar devant tout le monde", "vers": "c5_030", "condition": { "tous": [ { "indicesMin": { "liste": ["visites_waldhar", "pierre_noire", "bols", "breuvage", "aldric", "carte_points", "chant"], "n": 4 } }, { "un": [ { "indice": "visites_waldhar" }, { "indice": "carte_points" }, { "drapeau": "preuve_waldhar" } ] } ] }, "raison": "Il te faudrait plus de preuves contre lui" },
+    { "t": "Te préparer à partir sur les traces des disparus", "vers": "c5_050" }
+   ]
+  },
+  "c5_015": {
+   "scene": "halle",
+   "texte": [
+    "Hilde t'entraîne dans un coin de la halle.",
+    "« Tu le regardes depuis qu'on est entrés. Waldhar. » Ce n'est pas une question. « Moi aussi, j'y ai pensé. Il était chez nous la veille du départ d'Ewald. Il lui avait donné quelque chose pour ses rêves. » Sa voix tremble. « Je n'ai pas voulu le croire. Il m'a mise au monde, tu sais. »",
+    "Elle serre les poings. « Si c'est lui, je veux savoir pourquoi. Avant de le tuer. »"
+   ],
+   "effets": [ { "indice": "visites_waldhar" } ],
+   "choix": [ { "t": "Revenir à tes réflexions", "vers": "c5_010" } ]
+  },
+  "c5_016": {
+   "scene": "halle",
+   "texte": [
+    "Un jeune garçon, le bras en écharpe, te raconte la nuit d'une voix hachée. Le chant. Les dormeurs qui sortent. Les orques derrière la palissade, qui attendaient.",
+    "« Et la petite porte sud était ouverte, dit-il. Quelqu'un avait levé la barre avant même que le chant commence. Je l'ai vu de la tour. Quelqu'un avec un panier. »",
+    "Il ne sait pas qui. Il faisait trop sombre."
+   ],
+   "effets": [ { "drapeau": "temoin_panier" } ],
+   "choix": [ { "t": "Revenir à tes réflexions", "vers": "c5_010" } ]
+  },
+  "c5_020": {
+   "scene": "hutte",
+   "titre": "Chez Waldhar",
+   "texte": [
+    "La maison du guérisseur est vide, et la marmite froide. Les bottes d'herbes pendent toujours au plafond.",
+    "Tu fouilles vite. Sous le lit, un coffre de bois clair, fermé par un simple loquet. Sur l'étagère du fond, des bocaux d'herbes sèches, dont un, plus grand que les autres, plein d'une plante grise aux petites fleurs violettes."
+   ],
+   "choix": [
+    { "t": "Ouvrir le coffre", "vers": "c5_021" },
+    { "t": "Examiner l'herbe grise", "vers": "c5_022" }
+   ]
+  },
+  "c5_021": {
+   "scene": "hutte",
+   "texte": [
+    "Dans le coffre, soigneusement pliés, des vêtements d'enfant. Une paire de petits souliers. Une mèche de cheveux clairs nouée d'un fil rouge. Et une liasse de lettres, toutes de l'écriture de Waldhar, toutes commençant par les mêmes mots : « Mon fils ».",
+    "Tu en lis une, la plus récente.",
+    "« Mon fils, mon Aldric. Il m'a parlé encore cette nuit, dans le rêve. Il dit que c'est bientôt. Encore quelques-uns, et il te rendra à moi. Je sais ce que je fais. Je sais ce que ça coûte. Je le ferais mille fois. »",
+    "Au fond du coffre, sous les lettres, une carte du fleuve couverte de petits points noirs."
+   ],
+   "effets": [ { "indice": "aldric" }, { "objet": "lettres_aldric" } ],
+   "choix": [ { "t": "Regarder la carte", "vers": "c5_023" } ]
+  },
+  "c5_023": {
+   "scene": "hutte",
+   "texte": [
+    "Chaque village du fleuve y est marqué. Haldsted, Bréholt, Langgué, Saulnaie, d'autres plus loin. À côté de chacun, des points noirs à l'encre, et des dates. Tu reconnais celle du départ d'Ewald, moins trois jours. Celle des fils d'Aldgyth, moins trois jours.",
+    "Et une date encore à venir, à côté de Saulnaie. Dans cinq jours."
+   ],
+   "effets": [ { "indice": "carte_points" }, { "objet": "carte_waldhar" } ],
+   "choix": [
+    { "t": "Examiner l'herbe grise", "vers": "c5_022", "montrer": { "pasVisite": "c5_022" } },
+    { "t": "Sortir avant qu'il ne revienne", "vers": "c5_025" }
+   ]
+  },
+  "c5_022": {
+   "scene": "hutte",
+   "texte": [
+    "Tu ouvres le bocal. L'odeur te saute au visage : amère, entêtante. La même que dans les bols de Berengar.",
+    { "si": { "heros": ["rodeur"] }, "t": "Cette fois, tu la reconnais. On l'appelle l'oreille-de-veuve, dans le Sud. Elle ne pousse pas dans le Rhovanion. Quelqu'un l'a apportée ici." },
+    { "si": { "heros": ["elfe"] }, "t": "Cette plante n'est pas d'ici. Elle a poussé loin, au sud, dans une terre qui n'aime pas la lumière." }
+   ],
+   "effets": [ { "indice": "bols" } ],
+   "choix": [
+    { "t": "Ouvrir le coffre", "vers": "c5_021", "montrer": { "pasVisite": "c5_021" } },
+    { "t": "Sortir avant qu'il ne revienne", "vers": "c5_025" }
+   ]
+  },
+  "c5_025": {
+   "scene": "hutte",
+   "texte": [ "Tu remets tout en place, aussi bien que tu le peux, et tu sors par la porte de derrière." ],
+   "hasard": [
+    { "vers": "c5_026", "poids": 1 },
+    { "vers": "c5_010", "poids": 3 }
+   ]
+  },
+  "c5_026": {
+   "scene": "place",
+   "texte": [
+    "Sur le seuil, tu tombes nez à nez avec Waldhar. Il porte une bassine d'eau rougie. Son regard va de ton visage à la porte de sa maison, puis revient à ton visage.",
+    "Il ne dit rien. Il pose la bassine, très lentement, et rentre chez lui en refermant la porte derrière lui."
+   ],
+   "effets": [ { "drapeau": "waldhar_alerte" } ],
+   "choix": [ { "t": "Revenir à la halle", "vers": "c5_010" } ]
+  },
+  "c5_030": {
+   "scene": "halle",
+   "titre": "La confrontation",
+   "texte": [
+    "Tu traverses la halle et t'arrêtes devant Waldhar. Il finit de nouer un bandage avant de lever les yeux.",
+    "« Tu étais chez les fils d'Aldgyth trois jours avant. Chez Ewald. Chez Berengar. Partout, trois jours avant. »",
+    "Le silence tombe sur la halle. Oswin se redresse sur un coude. Hilde, si elle est là, a déjà la main sur son couteau.",
+    "Waldhar te regarde avec une immense lassitude. « Je soigne les gens. C'est mon métier. Je suis partout. »"
+   ],
+   "choix": [
+    { "t": "Poser la carte aux points noirs sur la table", "vers": "c5_031", "condition": { "objet": "carte_waldhar" }, "raison": "Il te faudrait une preuve écrite" },
+    { "t": "Poser la pierre noire sur la table", "vers": "c5_031", "condition": { "objet": "pierre_noire" }, "raison": "Il te faudrait une pierre noire" },
+    { "t": "Dire que tu l'as vu enterrer une pierre à Saulnaie", "vers": "c5_031", "condition": { "drapeau": "waldhar_enfouit" }, "raison": "Il faudrait l'avoir vu de tes yeux" },
+    { "t": "Insister sans preuve", "vers": "c5_032" }
+   ]
+  },
+  "c5_032": {
+   "scene": "halle",
+   "texte": [
+    "Tu insistes. Il nie, doucement, patiemment, comme on parle à un malade. Autour de vous, les gens de Haldsted murmurent. Waldhar les a tous soignés. Toi, ils ne te connaissent que depuis une semaine.",
+    "Oswin finit par lever la main. « Assez. Sans preuve, je ne laisserai pas accuser un homme qui a passé la nuit à recoudre mes gens. »",
+    "Waldhar te jette un regard que tu n'oublieras pas : pas de la haine. De la peur."
+   ],
+   "effets": [ { "drapeau": "waldhar_alerte" }, { "drapeau": "accusation_ratee" } ],
+   "choix": [ { "t": "Sortir de la halle", "vers": "c5_050" } ]
+  },
+  "c5_031": {
+   "scene": "halle",
+   "texte": [
+    "Waldhar regarde la preuve longtemps. Ses mains se mettent à trembler. Puis, d'un coup, toute sa force semble le quitter, et il s'assoit sur le banc, comme un vieil homme qu'il est.",
+    "« Il me parle, dit-il enfin. Dans les rêves. Depuis que mon Aldric est mort. Il dit qu'il peut le ramener. Que la mort n'est qu'une porte, et qu'il en a la clé. Il lui faut seulement… des bras. Des gens pour creuser. Il ne leur fait pas de mal, il me l'a juré. Ils dorment. Ils creusent en dormant. Et quand ce sera fini, ils reviendront, et Aldric avec eux. »",
+    "Un grondement monte de la halle. Quelqu'un crie « Qu'on le pende ! » et d'autres reprennent."
+   ],
+   "effets": [ { "drapeau": "waldhar_confondu" } ],
+   "choix": [
+    { "t": "Le tuer, ici, maintenant", "vers": "c5_033" },
+    { "t": "Le livrer au jugement d'Oswin", "vers": "c5_034" },
+    { "t": "Lui parler d'Aldric", "vers": "c5_035", "condition": { "indice": "aldric" }, "raison": "Il faudrait savoir qui était Aldric" }
+   ]
+  },
+  "c5_033": {
+   "scene": "halle",
+   "texte": [
+    "Ta lame est sortie avant que quiconque ait pu t'arrêter. Waldhar ne se défend pas. Il te regarde même avec une sorte de soulagement.",
+    "Il meurt sans un mot. Dans la halle, plus personne ne crie. Hilde détourne la tête.",
+    "Tu essuies ta lame. Tu sais où sont les disparus, maintenant. Pas comment les ramener."
+   ],
+   "effets": [ { "drapeau": "waldhar_mort" }, { "ombre": 2 } ],
+   "choix": [ { "t": "Préparer le départ", "vers": "c5_060" } ]
+  },
+  "c5_034": {
+   "scene": "halle",
+   "texte": [
+    "Tu t'interposes entre Waldhar et la foule. « Oswin jugera. Pas vous. Pas moi. »",
+    "Le vieux chef approuve d'un signe. On enferme le guérisseur dans le cellier de la halle, sous bonne garde. Il se laisse faire sans résister. Avant que la porte ne se referme, il te lance : « Tu ne comprends pas. Il me rendra mon fils. »",
+    "Il ne dira rien de plus. Ni sur le chemin, ni sur la Colline."
+   ],
+   "effets": [ { "drapeau": "waldhar_livre" } ],
+   "choix": [ { "t": "Préparer le départ", "vers": "c5_060" } ]
+  },
+  "c5_035": {
+   "scene": "halle",
+   "texte": [
+    "Tu t'assieds à côté de lui, sur le banc, et tu poses devant lui la liasse de lettres. Ou tu lui dis simplement le nom.",
+    "« Aldric. »",
+    "Le vieil homme ferme les yeux."
+   ],
+   "choix": [
+    { "t": "« La mort n'est pas une porte. Celui qui te parle ment, et tu le sais. »", "vers": "c5_036" }
+   ]
+  },
+  "c5_036": {
+   "scene": "halle",
+   "texte": [ "Tu lui parles longtemps, à voix basse, pendant que la halle retient son souffle. De son fils. De ceux qu'il a envoyés creuser à sa place. De ce que ferait Aldric, s'il voyait son père aujourd'hui." ],
+   "test": { "carac": "espoir", "mod": 0, "reussite": "c5_037", "echec": "c5_038" }
+  },
+  "c5_037": {
+   "scene": "halle",
+   "texte": [
+    "Waldhar se met à pleurer. Pas comme un homme qu'on a pris en faute : comme un père qui enterre enfin son enfant.",
+    "« Je le savais, souffle-t-il. Je l'ai toujours su. Je ne voulais pas l'entendre. » Il relève la tête. « Écoute. Il y a un chemin à travers la forêt, celui que prennent les orques. Il évite les toiles des araignées et le ruisseau noir. Je l'ai suivi une fois, en rêve, et puis en vrai. Je vais te le dessiner. »",
+    "Il trace le chemin sur la carte, d'une main qui ne tremble plus. « Ils sont dans les fosses, sous la Colline. Ils creusent. Celui qui les garde est pâle, et grand, et il craint deux choses : la lumière vive et les sons purs. »",
+    "Il te prend le poignet. « Et je vais faire ce que j'aurais dû faire depuis le début : une tisane qui défait la mienne. Pour ceux qui ont bu. Pour ceux qui reviendront. »"
+   ],
+   "effets": [ { "drapeau": "waldhar_rachete" }, { "drapeau": "chemin_sur" }, { "retirerDrapeau": "a_bu" }, { "ombre": -2 }, { "espoir": 1 } ],
+   "choix": [ { "t": "Préparer le départ", "vers": "c5_060" } ]
+  },
+  "c5_038": {
+   "scene": "halle",
+   "texte": [
+    "Waldhar secoue la tête, de plus en plus vite. « Non. Non. Tu ne sais pas. Il me l'a promis. » Ses yeux s'affolent.",
+    "D'un bond qu'on n'attendait pas d'un homme de son âge, il renverse le banc, bouscule deux hommes et s'enfuit par la porte de la halle. Le temps qu'on sorte, il a passé la petite porte sud et court vers la forêt.",
+    "Personne ne le rattrape. Il va vers celui qui lui a fait la promesse."
+   ],
+   "effets": [ { "drapeau": "waldhar_enfui" } ],
+   "choix": [ { "t": "Préparer le départ", "vers": "c5_060" } ]
+  },
+  "c5_050": {
+   "scene": "place_nuit",
+   "titre": "La veillée",
+   "texte": [
+    "Les traces sont fraîches, mais la nuit tombe, et partir maintenant dans la forêt serait de la folie. Oswin ordonne une veillée : tous les hommes valides sur la palissade, des feux à chaque coin.",
+    "Vers minuit, Waldhar fait le tour des sentinelles avec une marmite fumante. « Pour tenir jusqu'au matin. » On le remercie. On boit.",
+    "Il arrive jusqu'à toi et te tend un bol."
+   ],
+   "choix": [
+    { "t": "Boire", "vers": "c5_051" },
+    { "t": "Refuser, et le regarder continuer sa tournée", "vers": "c5_053" }
+   ]
+  },
+  "c5_051": {
+   "scene": "place_nuit",
+   "texte": [ "Tu bois. C'est chaud et sucré. Une douce torpeur te gagne, de plus en plus lourde." ],
+   "effets": [ { "drapeau": "a_bu" }, { "ombre": 1 } ],
+   "choix": [ { "t": "Lutter contre le sommeil (test d'Espoir)", "vers": "c5_052" } ]
+  },
+  "c5_052": {
+   "scene": "place_nuit",
+   "texte": [ "Tes paupières pèsent comme du plomb. Autour de toi, les sentinelles s'affaissent une à une." ],
+   "test": { "carac": "espoir", "mod": -1, "reussite": "c5_053", "echec": "c5_054" }
+  },
+  "c5_054": {
+   "scene": "place_nuit",
+   "texte": [
+    "Tu sombres. Puis le chant vient, et tu te lèves, et tu marches.",
+    { "si": { "drapeau": "compagnon_hilde" }, "t": "Une claque. Une autre. Hilde, qui n'a pas bu, te secoue comme un sac de grain. « Réveille-toi ! Réveille-toi ! »" },
+    { "si": { "pasDrapeau": "compagnon_hilde" }, "t": "Ton pied heurte un seau. Le fracas te tire du rêve. Tu es au milieu de la rue, pieds nus, devant la petite porte sud." }
+   ],
+   "effets": [ { "vigueur": -1 } ],
+   "choix": [ { "t": "Regarder autour de toi", "vers": "c5_055" } ]
+  },
+  "c5_053": {
+   "scene": "place_nuit",
+   "texte": [
+    "Tu restes éveillé. Autour de toi, les sentinelles s'endorment une à une, la tête sur les rondins. Puis, au cœur de la nuit, le chant monte de la forêt.",
+    "Et tu vois Waldhar."
+   ],
+   "choix": [ { "t": "Regarder", "vers": "c5_055" } ]
+  },
+  "c5_055": {
+   "scene": "place_nuit",
+   "texte": [
+    "Waldhar marche dans la rue, son panier au bras. Il s'arrête devant la petite porte sud et lève la barre, posément, comme on ouvre à un ami.",
+    "Derrière lui, des portes s'ouvrent. Des dormeurs sortent, pieds nus. Et de l'autre côté de la palissade, des ombres attendent."
+   ],
+   "choix": [
+    { "t": "Souffler dans la corne de Vidugavia", "vers": "c5_056", "condition": { "objet": "corne" }, "raison": "Il te faudrait la corne" },
+    { "t": "Siffler dans le sifflet d'os", "vers": "c5_057", "condition": { "objet": "sifflet_os" }, "raison": "Il te faudrait un sifflet" },
+    { "t": "Te jeter sur Waldhar", "vers": "c5_058" }
+   ]
+  },
+  "c5_056": {
+   "scene": "place_nuit",
+   "texte": [
+    "Tu portes la corne à tes lèvres et tu souffles de toutes tes forces.",
+    "Le son roule sur Haldsted comme une aube soudaine. Les dormeurs s'arrêtent net, clignent des yeux, et poussent des cris en découvrant où ils sont. Les sentinelles se redressent. De l'autre côté de la palissade, les orques reculent en hurlant, les mains sur les oreilles, et s'enfuient vers la forêt.",
+    "Waldhar est resté figé devant la porte, la barre dans les mains. Il te regarde, et il comprend que tout est fini."
+   ],
+   "effets": [ { "drapeau": "corne_revelee" }, { "drapeau": "veillee_sauvee" }, { "espoir": 1 } ],
+   "choix": [ { "t": "Aller vers lui", "vers": "c5_059" } ]
+  },
+  "c5_057": {
+   "scene": "place_nuit",
+   "texte": [
+    "Le cri aigu du sifflet brise le chant. Les dormeurs les plus proches se réveillent en sursaut, et leurs cris réveillent les autres. Les orques, voyant le village s'éveiller, hésitent, puis se retirent dans la nuit.",
+    "Waldhar est resté figé devant la porte, la barre dans les mains."
+   ],
+   "effets": [ { "drapeau": "veillee_sauvee" } ],
+   "choix": [ { "t": "Aller vers lui", "vers": "c5_059" } ]
+  },
+  "c5_058": {
+   "scene": "place_nuit",
+   "texte": [
+    "Tu traverses la rue en courant et tu plaques Waldhar contre la palissade. La barre tombe dans la boue. Le vieil homme ne se débat pas.",
+    "Mais les dormeurs, eux, continuent de marcher. Deux d'entre eux passent la porte avant que les sentinelles réveillées par le bruit ne puissent les retenir. Les ombres, dehors, les emmènent."
+   ],
+   "effets": [ { "espoir": -1 } ],
+   "choix": [ { "t": "Faire face à Waldhar", "vers": "c5_059" } ]
+  },
+  "c5_059": {
+   "scene": "place_nuit",
+   "texte": [
+    "Waldhar est à genoux dans la boue, devant la porte ouverte. Le village entier s'est réveillé et l'entoure, des torches à la main. Il n'y a plus de doute pour personne.",
+    "« Il me parle, dit-il d'une voix brisée. Dans les rêves. Il a dit qu'il me rendrait mon fils. Il lui faut seulement des bras pour creuser. »",
+    "Les gens de Haldsted grondent. Quelqu'un apporte une corde."
+   ],
+   "effets": [ { "drapeau": "waldhar_confondu" } ],
+   "choix": [
+    { "t": "Le tuer, ici, maintenant", "vers": "c5_033" },
+    { "t": "Le livrer au jugement d'Oswin", "vers": "c5_034" },
+    { "t": "Lui parler d'Aldric", "vers": "c5_035", "condition": { "indice": "aldric" }, "raison": "Il faudrait savoir qui était Aldric" }
+   ]
+  },
+  "c5_060": {
+   "scene": "aube",
+   "titre": "Le départ",
+   "texte": [
+    "À l'aube, Oswin te fait appeler. Il tient debout, appuyé sur une canne.",
+    "« Ce que tu as fait ici, aucun de nous n'aurait su le faire. Maintenant, va les chercher. » Il te remet un sac de provisions, et une torche neuve.",
+    { "si": { "drapeau": "waldhar_rachete" }, "t": "Waldhar est déjà au travail dans sa maison, sous la garde de deux hommes, à préparer sa contre-tisane. Il ne lève pas la tête quand tu passes. Mais la carte qu'il t'a dessinée est dans ta besace." }
+   ],
+   "effets": [ { "provisions": 3 }, { "objet": "torche" } ],
+   "choix": [
+    { "t": "Partir avec Hilde", "vers": "c5_062", "montrer": { "drapeau": "compagnon_hilde" } },
+    { "t": "Partir", "vers": "c5_061", "montrer": { "pasDrapeau": "compagnon_hilde" } }
+   ]
+  },
+  "c5_061": {
+   "scene": "aube",
+   "texte": [
+    "À la porte sud, quelqu'un t'attend. Hilde, l'arc à l'épaule, un sac sur le dos.",
+    "« Je me suis trompée sur toi, dit-elle sans te regarder. Tu as fait plus pour Ewald que tout le village réuni. Je viens. Ne discute pas. »"
+   ],
+   "choix": [
+    { "t": "Accepter qu'elle vienne", "vers": "c5_062", "effets": [ { "drapeau": "compagnon_hilde" } ] },
+    { "t": "Refuser : quelqu'un doit protéger le village", "vers": "c5_063" }
+   ]
+  },
+  "c5_063": {
+   "scene": "aube",
+   "texte": [ "Hilde serre les dents, mais elle reste. « Ramène-le », dit-elle seulement. Tu pars seul vers la forêt." ],
+   "choix": [ { "t": "Entrer dans la forêt", "vers": "c5_064" } ]
+  },
+  "c5_062": {
+   "scene": "aube",
+   "texte": [ "Hilde ajuste son carquois et regarde la forêt en face. « Allons chercher mon frère. »" ],
+   "choix": [ { "t": "Entrer dans la forêt", "vers": "c5_064" } ]
+  },
+  "c5_064": {
+   "scene": "lisiere",
+   "texte": [
+    "Les premiers arbres se referment derrière toi, et la lumière du matin devient verte, puis grise. Les traces des disparus de la nuit s'enfoncent vers le sud, nettes dans la mousse.",
+    "Quelque part devant, à des jours de marche, la Colline de la Sorcellerie t'attend."
+   ],
+   "fin": "chapitre"
+  }
+ }
+}

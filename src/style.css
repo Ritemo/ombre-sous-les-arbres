@@ -121,6 +121,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .comb.h{left:4%;z-index:2}.comb.e{right:2%;z-index:2}
 .comb.a{left:-12%;height:70%;opacity:.75;z-index:1}
 .comb.h{left:12%}
+.comb .corps.spectre{opacity:.72;filter:drop-shadow(0 0 6px rgba(200,220,230,.7))}
 .comb .corps{transform-origin:50% 100%;animation:souffle 3.2s ease-in-out infinite alternate}
 .comb.e .corps{animation-duration:2.6s}
 @keyframes souffle{to{transform:scaleY(1.014)}}
@@ -145,7 +146,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @keyframes monte{0%{opacity:0;transform:translateY(8px) scale(.9)}20%{opacity:1;transform:translateY(-6px) scale(1.05)}100%{opacity:0;transform:translateY(-44px)}}
 .barres{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 18px 4px}
 .barre .nm{font-size:15px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
-.barre .nm span:last-child{color:var(--paper2)}
+.barre .nm span:last-child{color:var(--paper2);flex-shrink:0;margin-left:6px}
+.barre .nm .nm-e{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .barre .fond{height:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
 .barre .val{height:100%;border-radius:9px;background:linear-gradient(90deg,#8e3a31,#d2705f);transform-origin:left;transition:transform 400ms var(--ease-out)}
 .barre.e .val{background:linear-gradient(90deg,#4a4460,#8f86b0)}

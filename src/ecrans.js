@@ -67,6 +67,7 @@ function afficher(){
   if(S.mode==='mort') return ecranMort();
   if(S.mode==='combat') return afficherCombat();
   if(S.mode==='finChapitre') return ecranFinChapitre();
+  if(S.mode==='finHistoire') return ecranFinHistoire();
   vue('v-lecture');
   const n=ch().noeuds[S.noeud];
   bandeau('bandeau');
@@ -76,8 +77,11 @@ function afficher(){
     `<div class="texte">${S.texte.map(p=>`<p>${esc(p)}</p>`).join('')}</div>` + (puces?`<div class="effets">${puces}</div>`:'');
   const zone=$('choix');
   if(n.test) return afficherTest(n, zone);
+  if(n.hasard){ zone.innerHTML=`<button class="btn prim" id="go-h">Continuer</button>`; $('go-h').onclick=()=>allerA(tirer(n), []); return; }
+  if(n.aiguillage){ zone.innerHTML=`<button class="btn prim" id="go-a">Continuer</button>`; $('go-a').onclick=()=>allerA(aiguiller(n), []); return; }
+  if(n.fin==='histoire'){ zone.innerHTML=`<button class="btn prim" id="go-fh">Fin</button>`; $('go-fh').onclick=()=>{ S.mode='finHistoire'; S.finNom=n.finNom; enregistrerFin(n.finNom); sauver(); afficher(); }; return; }
   if(n.combat){ zone.innerHTML=`<button class="btn prim" id="go-c">Combattre</button>`; $('go-c').onclick=()=>commencerCombat(n.combat); return; }
-  if(n.fin==='chapitre'){ zone.innerHTML=`<button class="btn prim" id="go-f">Fin du chapitre</button>`; $('go-f').onclick=()=>{ S.mode='finChapitre'; enregistrerFin(); sauver(); afficher(); }; return; }
+  if(n.fin==='chapitre'){ zone.innerHTML=`<button class="btn prim" id="go-f">Fin du chapitre</button>`; $('go-f').onclick=()=>{ S.mode='finChapitre'; enregistrerFin('Chapitre '+ch().numero+' : '+ch().titre); sauver(); afficher(); }; return; }
   const visibles=choixVisibles(n);
   zone.innerHTML = visibles.map((c,i)=>{
     const ok=verif(c.condition);
@@ -123,20 +127,21 @@ function roulerDes(ids, vals, fin){
 
 /* ---------- Combat ---------- */
 function commencerCombat(c){
-  const allie = c.allie && verif(c.allie.si) ? c.allie : null;
-  S.combat={ def:c, ev:c.ennemi.vigueur, evMax:c.ennemi.vigueur, tour:0, allie:!!allie, allieFait:false,
-    torche: !!(c.ennemi.bete && S.inventaire.includes('torche') && !c.malus), hist:[], journal: allie? allie.texte : 'Le combat commence.' };
-  if(allie){ S.combat.ev=Math.max(1,S.combat.ev-allie.degats); S.combat.journal=allie.texte+' (−'+allie.degats+')'; }
+  const allies=(c.allies||[c.allie]).filter(a=>a && verif(a.si));
+  const bonus=c.bonus && verif(c.bonus.si) ? c.bonus : null;
+  S.combat={ def:c, ev:c.ennemi.vigueur, evMax:c.ennemi.vigueur, tour:0, allies:allies.map(a=>a.silhouette||'hilde'), bonus:bonus?bonus.mod:0, bonusTxt:bonus?bonus.texte:'',
+    torche: !!(c.ennemi.bete && S.inventaire.includes('torche') && !c.malus), hist:[], journal:'Le combat commence.' };
+  if(allies.length){ const d=allies.reduce((a,x)=>a+x.degats,0); S.combat.ev=Math.max(1,S.combat.ev-d); S.combat.journal=allies.map(a=>a.texte).join(' ')+' (−'+d+')'; }
   S.mode='combat'; sauver(); afficher();
 }
 function afficherCombat(){
   vue('v-combat');
   bandeau('bandeau-c');
   const C=S.combat, E=C.def.ennemi, n=ch().noeuds[S.noeud];
-  $('arene').innerHTML = fond(n.scene, true) + (C.allie?`<div class="comb a">${silhouette('hilde')}</div>`:'') + `<div class="comb h" id="ch">${silhouette(S.heros)}</div><div class="comb e" id="ce">${silhouette(E.silhouette)}</div><div class="eclair" id="ecl"></div>`;
+  $('arene').innerHTML = fond(n.scene, true) + (C.allies||[]).slice(0,1).map(a=>`<div class="comb a">${silhouette(a)}</div>`).join('') + `<div class="comb h" id="ch">${silhouette(S.heros)}</div><div class="comb e" id="ce">${silhouette(E.silhouette)}</div><div class="eclair" id="ecl"></div>`;
   aide('combat', 'Le combat', 'À chaque échange, choisis une posture. Attaque bat Ruse, Ruse bat Défense, Défense bat Attaque : la posture gagnante donne +3 de Force. Une Défense qui bloque une Attaque riposte.<br><br>Lis le tempérament de l\'ennemi pour deviner son geste, mais ne répète pas toujours le même : il finit par te lire.');
   majBarres();
-  const mods=[]; if(C.def.malus) mods.push(`${C.def.malusRaison} : −${C.def.malus} de Force`); if(C.torche) mods.push('Torche contre une bête : +1 de Force');
+  const mods=[]; if(C.bonusTxt) mods.push(C.bonusTxt); if(C.def.malus) mods.push(`${C.def.malusRaison} : −${C.def.malus} de Force`); if(C.torche) mods.push('Torche contre une bête : +1 de Force');
   $('tempe').textContent = TEMPE[E.temperament].txt + (mods.length?' '+mods.join('. ')+'.':'');
   $('duel').innerHTML=`<div class="cote"><div class="post" id="pH">${esc(HEROS[S.heros].nom)}</div><div class="des"><div class="de" id="h1">${deHTML(1)}</div><div class="de" id="h2">${deHTML(1)}</div></div><div class="force" id="fH">·</div></div>
     <div class="vs">contre</div>
@@ -152,7 +157,7 @@ function afficherCombat(){
 function majBarres(){
   const C=S.combat, E=C.def.ennemi;
   $('barres').innerHTML=`<div class="barre"><div class="nm"><span>${esc(HEROS[S.heros].nom)}</span><span>${S.vig}/${S.vigMax}</span></div><div class="fond"><div class="val" style="transform:scaleX(${S.vig/S.vigMax})"></div></div></div>
-    <div class="barre e"><div class="nm"><span>${esc(E.nom.split(' ')[0])}</span><span>${C.ev}/${C.evMax}</span></div><div class="fond"><div class="val" style="transform:scaleX(${C.ev/C.evMax})"></div></div></div>`;
+    <div class="barre e"><div class="nm"><span class="nm-e">${esc(E.nom)}</span><span>${C.ev}/${C.evMax}</span></div><div class="fond"><div class="val" style="transform:scaleX(${C.ev/C.evMax})"></div></div></div>`;
 }
 let combatOccupe=false;
 function tourCombat(p){
@@ -161,7 +166,7 @@ function tourCombat(p){
   const C=S.combat, E=C.def.ennemi; C.hist=C.hist||[];
   const q=choixEnnemi(E, C.hist); C.hist.push(p);
   const des=[d6(),d6(),d6(),d6()];
-  const mod=(C.torche?1:0)-(C.def.malus||0);
+  const mod=(C.torche?1:0)-(C.def.malus||0)+(C.bonus||0);
   const r=resoudre(S.hab, E.habilete, p, q, des, mod);
   $('pH').textContent=NOMP[p]; $('pE').textContent='…';
   roulerDes(['h1','h2','e1','e2'],des,()=>{
@@ -228,22 +233,38 @@ function fuir(){
 }
 
 /* ---------- Écrans de fin ---------- */
-function enregistrerFin(){ const k='Chapitre 1 terminé'; if(!profil.fins.includes(k)) profil.fins.push(k); }
+function enregistrerFin(k){ if(k && !profil.fins.includes(k)) profil.fins.push(k); }
 function ecranFinChapitre(){
   vue('v-fin');
-  const c=ch(), nb=S.indices.length, tot=Object.keys(c.indices).length;
-  const comp=S.drapeaux.includes('compagnon_hilde')?'Hilde t\'accompagne':'Tu pars seul';
+  const c=ch(), nb=S.indices.filter(i=>c.indices && c.indices[i]).length, tot=Object.keys(c.indices||{}).length;
+  const suiv=c.suivant && CHAPITRES[c.suivant];
+  const comp=[S.drapeaux.includes('compagnon_hilde')?'Hilde':null, S.drapeaux.includes('compagnon_faelon')?'Faelon':null].filter(Boolean);
   $('v-fin').innerHTML=`<div class="gravure">${fond('aube')}</div>
     <div class="entete"><p class="coll fell">Fin du chapitre ${c.numero}</p><h2>${esc(c.titre)}</h2></div>
     <div class="bilan">
-      <div class="lig"><span>Indices trouvés</span><b>${nb} sur ${tot}</b></div>
-      <div class="lig"><span>Compagnon</span><span>${comp}</span></div>
+      ${tot?`<div class="lig"><span>Indices de ce chapitre</span><b>${nb} sur ${tot}</b></div>`:''}
+      <div class="lig"><span>Compagnons</span><span>${comp.length?esc(comp.join(' et ')):'Tu vas seul'}</span></div>
       <div class="lig"><span>Ombre</span><span>${S.ombre} sur 10</span></div>
       <div class="lig"><span>Vigueur</span><span>${S.vig} sur ${S.vigMax}</span></div>
     </div>
-    <p class="fins-liste">Le chapitre 2, <i>Les Villages du fleuve</i>, n'est pas encore écrit. Ta partie est gardée : tu le reprendras d'ici.</p>
-    <div class="choix"><button class="btn" id="rej">Rejouer le chapitre 1 avec un autre héros</button><button class="btn sec" id="acc">Retour à l'accueil</button></div>`;
-  $('rej').onclick=()=>{ if(!confirmer()) return; S=null; sauver(); try{localStorage.removeItem(CLE);}catch(e){} choixHeros(); };
+    ${suiv?'':'<p class="fins-liste">La suite n\'est pas encore écrite. Ta partie est gardée.</p>'}
+    <div class="choix">${suiv?`<button class="btn prim" id="suiv">Chapitre ${suiv.numero} : ${esc(suiv.titre)}</button>`:''}<button class="btn sec" id="acc">Retour à l'accueil</button></div>`;
+  if(suiv) $('suiv').onclick=()=>{ chapitreSuivant(); sauver(); vue('v-lecture'); afficher(); window.scrollTo({top:0}); };
+  $('acc').onclick=accueil;
+}
+function ecranFinHistoire(){
+  vue('v-fin');
+  const nbFins=['Vraie fin','Fin glorieuse','Fin amère','Fin sombre'].filter(f=>profil.fins.includes(f)).length;
+  $('v-fin').innerHTML=`<div class="gravure">${fond(S.finNom==='Fin sombre'?'lisiere':'aube_fin')}</div>
+    <div class="entete"><p class="coll fell">L'Ombre sous les Arbres</p><h2>${esc(S.finNom)}</h2></div>
+    <div class="bilan">
+      <div class="lig"><span>Héros</span><span>${esc(HEROS[S.heros].nom)}</span></div>
+      <div class="lig"><span>Indices trouvés</span><b>${S.indices.length} sur ${Object.keys(INDICES).length}</b></div>
+      <div class="lig"><span>Ombre</span><span>${S.ombre} sur 10</span></div>
+      <div class="lig"><span>Fins découvertes</span><b>${nbFins} sur 4</b></div>
+    </div>
+    <div class="choix"><button class="btn prim" id="rej">Recommencer avec un autre héros</button><button class="btn sec" id="acc">Retour à l'accueil</button></div>`;
+  $('rej').onclick=()=>{ S=null; try{localStorage.removeItem(CLE);}catch(e){} choixHeros(); };
   $('acc').onclick=accueil;
 }
 function ecranMort(){
@@ -327,10 +348,10 @@ function rendreTiroir(){
   }
   if(tiroirOnglet==='inventaire'){
     h=`<h3>Sac <span style="color:var(--dim);font-size:16px">${S.inventaire.length} sur 8</span></h3>` +
-      (S.inventaire.length? S.inventaire.map(o=>`<div class="obj"><b>${esc(c.items[o].nom)}</b><p>${esc(c.items[o].desc)}</p></div>`).join('') : '<p class="vide">Ton sac est vide, à part tes provisions.</p>');
+      (S.inventaire.length? S.inventaire.map(o=>`<div class="obj"><b>${esc(ITEMS[o].nom)}</b><p>${esc(ITEMS[o].desc)}</p></div>`).join('') : '<p class="vide">Ton sac est vide, à part tes provisions.</p>');
   }
   if(tiroirOnglet==='carnet'){
-    h=`<h3>Carnet d'enquête</h3><div class="carnet">`+(S.indices.length? S.indices.map(i=>`<div class="ind"><b>${esc(c.indices[i].nom)}</b><br>${esc(c.indices[i].desc)}</div>`).join('') : '<div class="ind">Rien encore. Ouvre l\'œil.</div>')+'</div>';
+    h=`<h3>Carnet d'enquête</h3><div class="carnet">`+(S.indices.length? S.indices.map(i=>`<div class="ind"><b>${esc(INDICES[i].nom)}</b><br>${esc(INDICES[i].desc)}</div>`).join('') : '<div class="ind">Rien encore. Ouvre l\'œil.</div>')+'</div>';
   }
   if(tiroirOnglet==='carte'){ h=`<h3>Le Rhovanion</h3>${carte()}`; }
   if(tiroirOnglet==='reglages'){
@@ -366,3 +387,5 @@ function aide(cle, titre, html){
 /* ---------- Démarrage ---------- */
 if('serviceWorker' in navigator && /github\.io$|^localhost$/.test(location.hostname)){ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} }
 accueil();
+// Accès pour les robots de test (aucun effet sur le jeu)
+window.__ombre = { get S(){ return S; }, set S(v){ S=v; }, partieNeuve, entrer, afficher };

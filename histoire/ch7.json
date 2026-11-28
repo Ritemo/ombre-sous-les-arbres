@@ -1,0 +1,898 @@
+{
+ "id": "ch7",
+ "numero": 7,
+ "titre": "Dol Guldur",
+ "debut": "c7_001",
+ "suivant": "ch8",
+ "items": {},
+ "indices": {},
+ "noeuds": {
+  "c7_001": {
+   "scene": "colline_sorcellerie",
+   "texte": [
+    "Tu attends la nuit au bord de la forêt, couché dans les fougères mortes, à observer la Colline. Les dormeurs remontent des fosses par une large rampe, vident leurs paniers, redescendent. Des orques les surveillent, le fouet à la ceinture. Ils ne s'en servent jamais : les dormeurs ne ralentissent pas.",
+    "À la tombée du jour, le chant enfle. Il monte de la terre même, des fosses, et il résonne dans ta poitrine comme dans un tambour.",
+    {
+     "si": {
+      "drapeau": "a_bu"
+     },
+     "t": "Il t'appelle. Par ton nom. Il te promet le repos."
+    },
+    {
+     "si": {
+      "drapeau": "convoi_avec_toi"
+     },
+     "t": "Derrière toi, les rescapés du convoi se bouchent les oreilles en gémissant. La meunière serre ses filles contre elle."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Résister à l'appel (test d'Espoir)",
+     "vers": "c7_002",
+     "montrer": {
+      "drapeau": "a_bu"
+     }
+    },
+    {
+     "t": "Préparer ton entrée",
+     "vers": "c7_010",
+     "montrer": {
+      "pasDrapeau": "a_bu"
+     }
+    }
+   ]
+  },
+  "c7_002": {
+   "scene": "colline_sorcellerie",
+   "texte": [
+    "Tu enfonces tes ongles dans la terre et tu fermes les yeux."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 0,
+    "reussite": "c7_010",
+    "echec": "c7_003"
+   }
+  },
+  "c7_003": {
+   "scene": "colline_sorcellerie",
+   "texte": [
+    "Tu te lèves. Tu marches. Les fougères s'écartent devant toi.",
+    {
+     "si": {
+      "un": [
+       {
+        "drapeau": "compagnon_hilde"
+       },
+       {
+        "drapeau": "compagnon_faelon"
+       }
+      ]
+     },
+     "t": "Quelqu'un te plaque au sol de tout son poids et te bâillonne de sa main jusqu'à ce que le chant décroisse. Quand tu reprends tes esprits, tu as de la terre plein la bouche et les larmes aux yeux."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "pasDrapeau": "compagnon_hilde"
+       },
+       {
+        "pasDrapeau": "compagnon_faelon"
+       }
+      ]
+     },
+     "t": "Une racine te fauche les jambes. Tu tombes dans un trou d'eau glacée, et le froid te rend à toi-même. Tu es à cent pas de la rampe, à découvert. Tu rampes jusqu'aux fougères, le cœur battant."
+    }
+   ],
+   "effets": [
+    {
+     "ombre": 1
+    },
+    {
+     "vigueur": -2
+    }
+   ],
+   "choix": [
+    {
+     "t": "Préparer ton entrée",
+     "vers": "c7_010"
+    }
+   ]
+  },
+  "c7_010": {
+   "scene": "colline_sorcellerie",
+   "titre": "Entrer",
+   "texte": [
+    "Il faut entrer dans les fosses. Tu vois trois façons d'y parvenir.",
+    "La rampe, par où passent les dormeurs, bien gardée mais où personne ne regarde vraiment les dormeurs eux-mêmes. Un puits d'aération, sur le flanc est, d'où s'échappe une fumée tiède. Et la grande porte de la forteresse, au sommet, par où entrent et sortent les orques.",
+    {
+     "si": {
+      "drapeau": "corne_revelee"
+     },
+     "t": "Mais la Colline sait que la corne a quitté son tertre. Il y a deux fois plus de gardes à la rampe qu'hier soir, et ils regardent chaque dormeur dans les yeux."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Te mêler aux dormeurs, pieds nus, le regard vide (test d'Espoir)",
+     "vers": "c7_011",
+     "montrer": {
+      "pasDrapeau": "corne_revelee"
+     }
+    },
+    {
+     "t": "Te mêler aux dormeurs malgré les gardes (test d'Espoir difficile)",
+     "vers": "c7_011b",
+     "montrer": {
+      "drapeau": "corne_revelee"
+     }
+    },
+    {
+     "t": "Descendre par le puits d'aération avec ta corde",
+     "vers": "c7_013",
+     "condition": {
+      "objet": "corde"
+     },
+     "raison": "Il te faudrait une corde"
+    },
+    {
+     "t": "Escalader le puits d'aération à mains nues (test d'Habileté)",
+     "vers": "c7_012"
+    }
+   ]
+  },
+  "c7_011": {
+   "scene": "colline_sorcellerie",
+   "texte": [
+    "Tu ôtes tes bottes, tu laisses tes bras pendre, et tu te glisses dans la file, les yeux fixés sur rien."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 1,
+    "reussite": "c7_020",
+    "echec": "c7_014"
+   }
+  },
+  "c7_011b": {
+   "scene": "colline_sorcellerie",
+   "texte": [
+    "Tu ôtes tes bottes, tu laisses tes bras pendre, et tu te glisses dans la file, les yeux fixés sur rien. Un orque se penche vers chaque visage."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": -2,
+    "reussite": "c7_020",
+    "echec": "c7_014"
+   }
+  },
+  "c7_012": {
+   "scene": "colline_sorcellerie",
+   "texte": [
+    "Tu te glisses dans le puits, le dos contre une paroi, les pieds contre l'autre, et tu descends dans la fumée tiède."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 0,
+    "reussite": "c7_020",
+    "echec": "c7_012b"
+   }
+  },
+  "c7_012b": {
+   "scene": "fosses",
+   "texte": [
+    "Tes pieds glissent sur la pierre humide. Tu tombes les dix dernières coudées et t'écrases sur un tas de déblais. Personne n'a entendu, dans le vacarme des pioches. Mais tu as mal partout."
+   ],
+   "effets": [
+    {
+     "vigueur": -3
+    }
+   ],
+   "choix": [
+    {
+     "t": "Te relever",
+     "vers": "c7_020"
+    }
+   ]
+  },
+  "c7_013": {
+   "scene": "fosses",
+   "texte": [
+    "Tu attaches ta corde à un rocher et descends le puits lentement, dans la fumée tiède, jusqu'à prendre pied sur un tas de déblais. Personne ne t'a vu."
+   ],
+   "choix": [
+    {
+     "t": "Avancer",
+     "vers": "c7_020"
+    }
+   ]
+  },
+  "c7_014": {
+   "scene": "colline_sorcellerie",
+   "texte": [
+    "Un orque t'attrape par le menton et te regarde dans les yeux. « Celui-là, il est réveillé. » Il tire son cimeterre."
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Garde de la rampe",
+     "vigueur": 11,
+     "habilete": 7,
+     "temperament": "agressif",
+     "silhouette": "orque",
+     "lit": 0.6
+    },
+    "allies": [
+     {
+      "si": {
+       "drapeau": "compagnon_hilde"
+      },
+      "nom": "Hilde",
+      "degats": 2,
+      "texte": "Une flèche de Hilde, tirée depuis les fougères.",
+      "silhouette": "hilde"
+     },
+     {
+      "si": {
+       "drapeau": "compagnon_faelon"
+      },
+      "nom": "Faelon",
+      "degats": 2,
+      "texte": "Faelon tire depuis la lisière.",
+      "silhouette": "elfe"
+     }
+    ],
+    "bonus": {
+     "si": {
+      "objet": "epee_roi"
+     },
+     "mod": 1,
+     "texte": "La lame du champion brille d'une lueur pâle : +1 de Force."
+    },
+    "victoire": "c7_015"
+   }
+  },
+  "c7_015": {
+   "scene": "fosses",
+   "texte": [
+    "Le garde s'effondre sans un cri. Tu traînes son corps derrière un tas de pierres et tu t'engouffres dans la rampe avant que l'alerte ne soit donnée."
+   ],
+   "choix": [
+    {
+     "t": "Descendre",
+     "vers": "c7_020"
+    }
+   ]
+  },
+  "c7_020": {
+   "scene": "fosses",
+   "titre": "Les fosses",
+   "texte": [
+    "Les fosses sont immenses. Des galeries descendent sous la Colline dans toutes les directions, éclairées de loin en loin par des braseros. Partout, des gens creusent. Hommes, femmes, enfants, vieillards, les yeux ouverts sur rien, les mains en sang. Ils creusent sans fin, comme on respire.",
+    "Dans les parois, enchâssées dans la roche, des centaines de pierres noires gravées en spirale. Ce sont elles qui chantent. Ici, le chant n'est plus une mélodie : c'est un grondement continu, qui fait vibrer tes dents.",
+    {
+     "si": {
+      "drapeau": "convoi_avec_toi"
+     },
+     "t": "Les rescapés du convoi se serrent derrière toi. Tu sens leur peur comme une chaleur."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Chercher ceux que tu es venu chercher",
+     "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_021": {
+   "scene": "fosses",
+   "texte": [
+    "Tu ne peux pas fouiller toutes les galeries. Il faudra faire vite, avant qu'on remarque ta présence."
+   ],
+   "choix": [
+    {
+     "t": "Chercher Ewald, le frère de Hilde",
+     "vers": "c7_022",
+     "montrer": {
+      "pasVisite": "c7_022"
+     }
+    },
+    {
+     "t": "Chercher la famille de Berengar",
+     "vers": "c7_025",
+     "montrer": {
+      "pasVisite": "c7_025"
+     }
+    },
+    {
+     "t": "Suivre le bruit de chaînes, dans la galerie la plus basse",
+     "vers": "c7_028",
+     "montrer": {
+      "tous": [
+       {
+        "pasVisite": "c7_028"
+       },
+       {
+        "drapeau": "waldhar_enfui"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Sonner la corne, maintenant",
+     "vers": "c7_040",
+     "condition": {
+      "objet": "corne"
+     },
+     "raison": "Il te faudrait la corne"
+    },
+    {
+     "t": "Fuir avec ceux que tu as trouvés, sans rien risquer de plus",
+     "vers": "c7_035",
+     "montrer": {
+      "un": [
+       {
+        "drapeau": "ewald_trouve"
+       },
+       {
+        "drapeau": "enfants_trouves"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c7_022": {
+   "scene": "fosses",
+   "texte": [
+    "Tu longes une galerie basse où une vingtaine de jeunes gens creusent côte à côte. Tu les regardes un par un, à la lueur des braseros. Seize ans. Il rit trop fort, il mange comme trois, disait Hilde.",
+    {
+     "si": {
+      "drapeau": "retard"
+     },
+     "t": "Il n'est pas là. Un vieil homme, qui creuse à côté, a peut-être vu passer un garçon blond qu'on emmenait plus bas, dans les galeries profondes, parce qu'il s'était effondré."
+    },
+    {
+     "si": {
+      "pasDrapeau": "retard"
+     },
+     "t": "Il est là. Un grand garçon blond, maigre à faire peur, les mains en sang sur le manche de sa pioche. Il a les yeux de Hilde."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Le prendre par le bras et l'entraîner avec toi",
+     "vers": "c7_023",
+     "montrer": {
+      "pasDrapeau": "retard"
+     }
+    },
+    {
+     "t": "Descendre dans les galeries profondes (test d'Habileté)",
+     "vers": "c7_024",
+     "montrer": {
+      "drapeau": "retard"
+     }
+    },
+    {
+     "t": "Renoncer et revenir",
+     "vers": "c7_021",
+     "montrer": {
+      "drapeau": "retard"
+     }
+    }
+   ]
+  },
+  "c7_024": {
+   "scene": "fosses",
+   "texte": [
+    "Tu te glisses dans un boyau étroit qui descend en spirale, entre les orques qui passent et repassent."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 0,
+    "reussite": "c7_024b",
+    "echec": "c7_024c"
+   }
+  },
+  "c7_024b": {
+   "scene": "fosses",
+   "texte": [
+    "Tout au fond, sur un tas de paille, un grand garçon blond est allongé, inconscient, maigre à faire peur. Il a les yeux de Hilde quand il les entrouvre. Tu le charges sur ton épaule et remontes."
+   ],
+   "effets": [
+    {
+     "drapeau": "ewald_trouve"
+    },
+    {
+     "vigueur": -2
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir dans la grande galerie",
+     "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_024c": {
+   "scene": "fosses",
+   "texte": [
+    "Un orque surgit d'une galerie latérale juste devant toi. Tu dois remonter en courant, sans avoir pu aller plus loin. Le garçon blond est quelque part, en bas. Tu n'y arriveras pas sans tout risquer."
+   ],
+   "effets": [
+    {
+     "vigueur": -1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir dans la grande galerie",
+     "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_023": {
+   "scene": "fosses",
+   "texte": [
+    "Tu lui prends le bras. Il se laisse emmener, docile, sa pioche à la main, comme il se laisserait emmener n'importe où. Il ne te reconnaît pas. Il ne reconnaît rien.",
+    "Mais il est vivant."
+   ],
+   "effets": [
+    {
+     "drapeau": "ewald_trouve"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir dans la grande galerie",
+     "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_025": {
+   "scene": "fosses",
+   "texte": [
+    "Dans une galerie plus large, des femmes et des enfants trient des pierres dans des paniers. Tu reconnais les enfants de Berengar avant de reconnaître leurs parents : deux petits blonds aux genoux écorchés.",
+    {
+     "si": {
+      "heros": [
+       "homme"
+      ]
+     },
+     "t": "Ton cousin Berengar est là aussi, une hotte de cailloux sur le dos. Il passe à côté de toi sans te voir."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Glisser le cheval de bois dans la main du plus jeune",
+     "vers": "c7_026",
+     "condition": {
+      "objet": "cheval_bois"
+     },
+     "raison": "Il te faudrait un objet qu'il reconnaisse"
+    },
+    {
+     "t": "Les prendre tous les quatre par la main et les emmener",
+     "vers": "c7_027"
+    }
+   ]
+  },
+  "c7_026": {
+   "scene": "fosses",
+   "texte": [
+    "Les petits doigts se referment sur le cheval de bois. Le garçon le regarde longtemps. Puis, lentement, comme on remonte du fond d'un lac, quelque chose revient dans ses yeux.",
+    "« Mon cheval », dit-il. Juste ça. C'est le premier mot que tu entends prononcer par un dormeur.",
+    "Tu emmènes la famille de Berengar avec toi."
+   ],
+   "effets": [
+    {
+     "drapeau": "enfants_trouves"
+    },
+    {
+     "retirerObjet": "cheval_bois"
+    },
+    {
+     "espoir": 2
+    },
+    {
+     "ombre": -1
+    },
+    {
+     "drapeau": "cheval_rendu"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir dans la grande galerie",
+     "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_027": {
+   "scene": "fosses",
+   "texte": [
+    "Ils se laissent emmener sans résister, sans comprendre, avec leurs paniers de pierres. Tu les places derrière toi."
+   ],
+   "effets": [
+    {
+     "drapeau": "enfants_trouves"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir dans la grande galerie",
+     "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_028": {
+   "scene": "fosses",
+   "texte": [
+    "Dans la galerie la plus basse, des hommes enchaînés à la paroi creusent la roche la plus dure. Ce ne sont pas des dormeurs : ce sont des prisonniers, éveillés, les yeux pleins de terreur.",
+    "Parmi eux, un vieil homme à la barbe grise, le visage tuméfié. Waldhar.",
+    "Il te voit et se met à rire, un rire terrible. « Il ne me rendra pas mon fils. Il a ri quand je le lui ai demandé. Il m'a mis aux fers avec les autres. » Ses yeux se remplissent de larmes. « Tu avais raison. Tu avais raison depuis le début. »"
+   ],
+   "choix": [
+    {
+     "t": "Lui parler d'Aldric, une dernière fois",
+     "vers": "c7_029",
+     "condition": {
+      "indice": "aldric"
+     },
+     "raison": "Il faudrait savoir qui était Aldric"
+    },
+    {
+     "t": "Le libérer sans un mot",
+     "vers": "c7_030"
+    },
+    {
+     "t": "Le laisser à ses chaînes",
+     "vers": "c7_031"
+    }
+   ]
+  },
+  "c7_029": {
+   "scene": "fosses",
+   "texte": [
+    "« Aldric n'aurait pas voulu revenir comme ça. Pas au prix de tous ces gens. Tu le sais. »",
+    "Le vieil homme baisse la tête. Quand il la relève, son regard a changé.",
+    "« Le Pâle dort au-dessus, dans la salle des pierres, au pied de la tour. C'est de là qu'il dirige le chant. Il a une seule faiblesse : la lumière et le son pur le font souffrir, comme le feu un homme. » Il tend ses poignets enchaînés. « Libère-moi. Je réveillerai ceux que je peux. Je leur dois au moins ça. »"
+   ],
+   "effets": [
+    {
+     "drapeau": "waldhar_rachete"
+    },
+    {
+     "drapeau": "waldhar_aide"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Briser ses chaînes",
+     "vers": "c7_030"
+    }
+   ]
+  },
+  "c7_030": {
+   "scene": "fosses",
+   "texte": [
+    "Tu brises la chaîne de Waldhar avec une pioche abandonnée. Le vieil homme se frotte les poignets, puis il commence à libérer les autres prisonniers, un par un."
+   ],
+   "effets": [
+    {
+     "drapeau": "prisonniers_liberes"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir dans la grande galerie",
+     "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_031": {
+   "scene": "fosses",
+   "texte": [
+    "Tu lui tournes le dos. Il ne t'appelle pas. Il a recommencé à creuser quand tu quittes la galerie."
+   ],
+   "effets": [
+    {
+     "ombre": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir dans la grande galerie",
+     "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_035": {
+   "scene": "fosses",
+   "texte": [
+    "Tu ne peux pas sauver tout le monde. Tu le sais. Tu prends ceux que tu as trouvés, et tu remontes par le chemin le plus court, en laissant derrière toi des centaines de gens qui creusent dans le noir.",
+    "Personne ne vous arrête. Personne ne remarque quelques dormeurs de moins. Au matin, tu es loin dans la forêt, et les fosses continuent de chanter."
+   ],
+   "effets": [
+    {
+     "drapeau": "fuite_discrete"
+    }
+   ],
+   "fin": "chapitre"
+  },
+  "c7_040": {
+   "scene": "fosses",
+   "titre": "La corne",
+   "texte": [
+    "Tu montes sur un tas de déblais, au milieu de la grande galerie, là où toutes les fosses se rejoignent. Tu sors la corne de Vidugavia de sous ton manteau.",
+    "Un orque te voit et pousse un cri. D'autres se retournent.",
+    "Tu prends une grande inspiration, et tu souffles."
+   ],
+   "choix": [
+    {
+     "t": "Souffler de toutes tes forces",
+     "vers": "c7_041"
+    }
+   ]
+  },
+  "c7_041": {
+   "scene": "fosses",
+   "texte": [
+    "La corne chante.",
+    "Ce n'est pas un son. C'est l'aube qui entre sous la terre. Il roule de galerie en galerie, il rebondit sur les parois, il grandit au lieu de décroître. Les pierres noires enchâssées dans la roche se fendent l'une après l'autre avec des cris aigus, et le grondement du chant se brise en mille morceaux.",
+    "Partout, des pioches tombent.",
+    "Des centaines de gens s'arrêtent de creuser en même temps, regardent leurs mains en sang, regardent les parois, regardent autour d'eux. Et la première voix qui s'élève est celle d'un enfant qui appelle sa mère.",
+    "Les orques se tordent au sol, les mains sur les oreilles."
+   ],
+   "effets": [
+    {
+     "drapeau": "corne_sonnee"
+    },
+    {
+     "espoir": 3
+    }
+   ],
+   "choix": [
+    {
+     "t": "Crier aux gens de fuir par la rampe",
+     "vers": "c7_042"
+    }
+   ]
+  },
+  "c7_042": {
+   "scene": "fosses",
+   "texte": [
+    "Tu cries, et d'autres cris reprennent les tiens. Une marée humaine se rue vers la rampe, vers la nuit, vers la forêt.",
+    {
+     "si": {
+      "drapeau": "waldhar_aide"
+     },
+     "t": "Waldhar est au milieu d'eux, un brandon à la main, qui guide les plus faibles et porte un enfant sur son dos."
+    },
+    {
+     "si": {
+      "drapeau": "ewald_trouve"
+     },
+     "t": "À côté de toi, le grand garçon blond a lâché sa pioche. Il te regarde, et pour la première fois il te voit. « Qui es-tu ? Où est ma sœur ? »"
+    },
+    "Puis le froid tombe sur la galerie. Un froid de tombeau. Les braseros pâlissent.",
+    "En haut de l'escalier taillé qui monte vers la forteresse, une haute forme pâle se tient immobile, enveloppée d'un manteau couleur de cendre. Le Gardien. Il descend vers toi, une épée longue à la main, et la foule s'écarte devant lui en hurlant."
+   ],
+   "effets": [
+    {
+     "si": {
+      "drapeau": "ewald_trouve"
+     },
+     "drapeau": "ewald_sauve"
+    },
+    {
+     "si": {
+      "drapeau": "enfants_trouves"
+     },
+     "drapeau": "enfants_sauves"
+    }
+   ],
+   "choix": [
+    {
+     "t": "L'affronter",
+     "vers": "c7_045",
+     "montrer": {
+      "ombreMax": 5
+     }
+    },
+    {
+     "t": "L'affronter",
+     "vers": "c7_043",
+     "montrer": {
+      "ombreMin": 6
+     }
+    }
+   ]
+  },
+  "c7_043": {
+   "scene": "donjon",
+   "texte": [
+    "Le Gardien s'arrête à trois pas de toi. Il ne lève pas son épée. Sa voix est un souffle de cave, et elle résonne à l'intérieur de ton crâne.",
+    "« Tu es plus proche de nous que d'eux. Je le sens. Tu as tué, tu as menti, tu as pris sans donner. Pourquoi mourir pour ces gens ? Pose cette corne. Mon maître sait récompenser. Il te rendra ce que tu as perdu. Il rend toujours ce qu'on a perdu. »",
+    "Tu sais qu'il ment. Tu sais aussi qu'une part de toi a envie de l'écouter."
+   ],
+   "choix": [
+    {
+     "t": "Refuser et lever ton arme",
+     "vers": "c7_044"
+    },
+    {
+     "t": "Baisser la corne",
+     "vers": "c7_046"
+    }
+   ]
+  },
+  "c7_044": {
+   "scene": "donjon",
+   "texte": [
+    "Tu craches à ses pieds. Il n'y a pas de colère sur son visage blême. Seulement une sorte de curiosité."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 0,
+    "reussite": "c7_045",
+    "echec": "c7_045b"
+   }
+  },
+  "c7_045b": {
+   "scene": "donjon",
+   "texte": [
+    "Ses paroles restent en toi comme une écharde. Tu te bats quand même, mais une part de toi a déjà baissé les bras."
+   ],
+   "effets": [
+    {
+     "ombre": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Te battre",
+     "vers": "c7_045"
+    }
+   ]
+  },
+  "c7_046": {
+   "scene": "donjon",
+   "texte": [
+    "Ta main retombe. La corne pend au bout de son lacet. Le Gardien sourit, et c'est la chose la plus horrible que tu aies jamais vue.",
+    "Puis un enfant, quelque part derrière toi, crie ton nom. Ou un nom qui ressemble au tien. Ça suffit. Tu relèves la tête. Mais l'Ombre a eu le temps de poser la main sur toi, et elle ne l'enlèvera plus tout à fait."
+   ],
+   "effets": [
+    {
+     "ombre": 2
+    },
+    {
+     "drapeau": "voix_ecoutee"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Te battre",
+     "vers": "c7_045"
+    }
+   ]
+  },
+  "c7_045": {
+   "scene": "donjon",
+   "texte": [
+    "Le Gardien pâle lève son épée, et tu lèves la tienne.",
+    {
+     "si": {
+      "objet": "torche"
+     },
+     "t": "Tu brandis ta torche de l'autre main. Il détourne son visage blême de la flamme avec un sifflement."
+    },
+    {
+     "si": {
+      "drapeau": "radagast_trouve"
+     },
+     "t": "Un battement d'ailes, immense, dans la galerie : des centaines d'oiseaux surgissent de la rampe et s'abattent sur le Gardien. Radagast a tenu parole."
+    }
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Le Gardien pâle",
+     "vigueur": 14,
+     "habilete": 8,
+     "temperament": "ruse",
+     "silhouette": "gardien",
+     "lit": 0.6
+    },
+    "allies": [
+     {
+      "si": {
+       "drapeau": "compagnon_hilde"
+      },
+      "nom": "Hilde",
+      "degats": 2,
+      "texte": "Hilde tire flèche sur flèche.",
+      "silhouette": "hilde"
+     },
+     {
+      "si": {
+       "drapeau": "compagnon_faelon"
+      },
+      "nom": "Faelon",
+      "degats": 2,
+      "texte": "Faelon a surgi de la rampe, l'arc à la main.",
+      "silhouette": "elfe"
+     },
+     {
+      "si": {
+       "drapeau": "radagast_trouve"
+      },
+      "nom": "Les oiseaux",
+      "degats": 2,
+      "texte": "Les oiseaux de Radagast lui lacèrent le visage."
+     }
+    ],
+    "bonus": {
+     "si": {
+      "un": [
+       {
+        "objet": "torche"
+       },
+       {
+        "objet": "epee_roi"
+       }
+      ]
+     },
+     "mod": 1,
+     "texte": "La flamme et la vieille lame le font reculer : +1 de Force."
+    },
+    "victoire": "c7_050"
+   }
+  },
+  "c7_050": {
+   "scene": "donjon",
+   "texte": [
+    "Ta lame le traverse. Le Gardien s'immobilise. Puis, lentement, son manteau s'affaisse, et ce qu'il y avait dessous tombe en poussière grise, comme un très vieux mort qu'on a trop longtemps empêché de dormir. Il ne reste sur les marches qu'une épée rouillée et un manteau vide.",
+    "Au même instant, la Colline tout entière tremble.",
+    "Ce n'est pas toi. Le tremblement vient d'en haut, du sommet de la tour, où une lumière blanche vient de s'allumer, si vive qu'elle traverse la pierre. Une voix immense, qui n'est pas pour toi, gronde de colère et de peur. Une autre voix lui répond, plus petite, plus claire, et la première recule.",
+    "Quelqu'un est entré dans Dol Guldur par la grande porte. Quelqu'un vêtu de gris."
+   ],
+   "effets": [
+    {
+     "drapeau": "gardien_vaincu"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Fuir avant que tout ne s'effondre",
+     "vers": "c7_051"
+    }
+   ]
+  },
+  "c7_051": {
+   "scene": "fosses",
+   "texte": [
+    "Des pans de galerie s'écroulent derrière toi. Tu remontes la rampe au milieu des derniers fuyards, en portant un enfant qui ne t'appartient pas, en poussant un vieil homme qui n'en peut plus.",
+    {
+     "si": {
+      "drapeau": "convoi_avec_toi"
+     },
+     "t": "Les rescapés du convoi, que tu avais emmenés jusqu'ici, sont restés groupés derrière toi tout du long. Le forgeron porte la plus petite des filles sur ses épaules."
+    },
+    "Dehors, l'aube se lève. Des centaines de gens titubent dans la forêt, se cherchent, s'appellent, pleurent. Les orques ont disparu. La fumée au sommet de la Colline s'est éteinte.",
+    "Et très loin, vers l'est, une ombre immense, sans forme, s'éloigne au-dessus des arbres comme un nuage d'orage que le vent pousse."
+   ],
+   "effets": [
+    {
+     "si": {
+      "drapeau": "convoi_avec_toi"
+     },
+     "drapeau": "convoi_sauf"
+    }
+   ],
+   "fin": "chapitre"
+  }
+ }
+}

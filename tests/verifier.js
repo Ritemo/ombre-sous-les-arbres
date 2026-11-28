@@ -5,16 +5,19 @@ const path = require('path');
 let total = 0;
 for (const nomF of fs.readdirSync(path.join(__dirname, '..', 'histoire')).filter(f => /^ch\d+\.json$/.test(f))) {
 const fichier = nomF;
-const ch = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'histoire', nomF), 'utf8'));
+const ch0 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'histoire', nomF), 'utf8'));
+const tousF = fs.readdirSync(path.join(__dirname, '..', 'histoire')).filter(f => /^ch\d+\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'histoire', f), 'utf8')));
+const ch = Object.assign({}, ch0, { items: Object.assign({}, ...tousF.map(c => c.items || {})), indices: Object.assign({}, ...tousF.map(c => c.indices || {})) });
 const noeuds = ch.noeuds;
 const erreurs = [];
 const avert = [];
 
-const COND = ['heros', 'drapeau', 'pasDrapeau', 'objet', 'pasObjet', 'indice', 'pasIndice', 'visite', 'pasVisite', 'visitesMin', 'carac', 'ombreMax', 'piecesMin'];
-const EFF = ['si', 'vigueur', 'habilete', 'espoir', 'ombre', 'pieces', 'objet', 'retirerObjet', 'indice', 'drapeau', 'retirerDrapeau', 'provisions', 'carte', 'soinComplet'];
+const COND = ['provisionsMin', 'ombreMin', 'indicesMin', 'tous', 'un', 'heros', 'drapeau', 'pasDrapeau', 'objet', 'pasObjet', 'indice', 'pasIndice', 'visite', 'pasVisite', 'visitesMin', 'carac', 'ombreMax', 'piecesMin'];
+const EFF = ['toutesPieces', 'si', 'vigueur', 'habilete', 'espoir', 'ombre', 'pieces', 'objet', 'retirerObjet', 'indice', 'drapeau', 'retirerDrapeau', 'provisions', 'carte', 'soinComplet'];
 
 function verifCond(c, ou) {
   if (!c) return;
+  (c.tous || []).concat(c.un || []).forEach(x => verifCond(x, ou));
   for (const k of Object.keys(c)) if (!COND.includes(k)) erreurs.push(`${ou} : condition inconnue « ${k} »`);
   if (c.objet && !ch.items[c.objet]) erreurs.push(`${ou} : objet inconnu ${c.objet}`);
   if (c.pasObjet && !ch.items[c.pasObjet]) erreurs.push(`${ou} : objet inconnu ${c.pasObjet}`);
@@ -34,6 +37,8 @@ function cibles(n) {
   for (const c of n.choix || []) t.push(c.vers);
   if (n.test) t.push(n.test.reussite, n.test.echec);
   if (n.combat) { t.push(n.combat.victoire); if (n.combat.fuite) t.push(n.combat.fuite); }
+  for (const h of n.hasard || []) t.push(h.vers);
+  for (const h of n.aiguillage || []) t.push(h.vers);
   return t;
 }
 
@@ -48,6 +53,9 @@ for (const [id, n] of Object.entries(noeuds)) {
     if (c.condition && !c.raison) avert.push(`${ou} : choix conditionnel sans raison « ${c.t} »`);
   }
   const sorties = cibles(n);
+  if (n.fin && !['chapitre', 'histoire'].includes(n.fin)) erreurs.push(`${ou} : fin inconnue ${n.fin}`);
+  if (n.fin === 'histoire' && !n.finNom) erreurs.push(`${ou} : fin sans nom`);
+  if (n.aiguillage && n.aiguillage[n.aiguillage.length - 1].si) erreurs.push(`${ou} : le dernier aiguillage doit être sans condition`);
   if (!sorties.length && !n.fin) erreurs.push(`${ou} : impasse (ni choix, ni test, ni combat, ni fin)`);
   for (const v of sorties) if (!noeuds[v]) erreurs.push(`${ou} : lien vers un nœud inexistant ${v}`);
   const json = JSON.stringify(n);
@@ -59,6 +67,7 @@ while (pile.length) { const id = pile.pop(); if (vus.has(id) || !noeuds[id]) con
 for (const id of Object.keys(noeuds)) if (!vus.has(id)) erreurs.push(`${id} : nœud orphelin, jamais atteint`);
 // Chaque héros a au moins un choix visible partout
 const HEROS = ['elfe', 'nain', 'homme', 'rodeur'];
+if (ch0.suivant && !tousF.some(c => c.id === ch0.suivant)) erreurs.push(`chapitre suivant inconnu ${ch0.suivant}`);
 for (const [id, n] of Object.entries(noeuds)) {
   if (!n.choix) continue;
   for (const h of HEROS) {

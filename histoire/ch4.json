@@ -1,0 +1,1000 @@
+{
+ "id": "ch4",
+ "numero": 4,
+ "titre": "Le Tertre de Vidugavia",
+ "debut": "c4_001",
+ "suivant": "ch5",
+ "items": {
+  "corne": {
+   "nom": "Corne de Vidugavia",
+   "desc": "Une corne d'aurochs cerclée d'argent terni, gravée de chevaux au galop. Elle est plus légère qu'elle n'en a l'air, et semble attendre."
+  },
+  "epee_roi": {
+   "nom": "Lame du champion",
+   "desc": "L'épée du champion de Vidugavia, droite et sobre. Le fil n'a pas pris une tache de rouille en mille ans. Elle te rend plus adroit."
+  }
+ },
+ "indices": {
+  "inscription": {
+   "nom": "Les mots du tertre",
+   "desc": "« Que celui qui entre vienne les mains ouvertes. Que celui qui prend laisse quelque chose en échange. »"
+  }
+ },
+ "noeuds": {
+  "c4_001": {
+   "scene": "route",
+   "texte": [
+    "La route du nord longe la forêt pendant deux jours. Tu croises la Vieille Route de la forêt, qui s'enfonce sous les arbres vers l'est, envahie de mousse et de ronces : plus personne ne l'emprunte depuis longtemps.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde s'arrête devant la Vieille Route. « Mon grand-père disait qu'autrefois on la prenait pour aller commercer avec les nains des Monts de Fer. À l'aller, on chantait. Au retour, on ne chantait plus. »"
+    },
+    "Au soir du deuxième jour, le ciel se charge vers l'ouest."
+   ],
+   "hasard": [
+    {
+     "vers": "c4_002",
+     "poids": 2
+    },
+    {
+     "vers": "c4_003",
+     "poids": 1
+    }
+   ]
+  },
+  "c4_002": {
+   "scene": "colline",
+   "texte": [
+    "L'orage éclate d'un coup, en pleine lande. Une pluie glacée, cinglante, et pas un abri à des lieues.",
+    {
+     "si": {
+      "objet": "cape_laine"
+     },
+     "t": "La cape de Hilde est lourde de pluie, mais la laine garde la chaleur. Tu passes la nuit sous un rocher, transi, mais entier."
+    },
+    {
+     "si": {
+      "pasObjet": "cape_laine"
+     },
+     "t": "Tu passes la nuit sous un rocher, trempé jusqu'aux os, à claquer des dents."
+    }
+   ],
+   "effets": [
+    {
+     "si": {
+      "pasObjet": "cape_laine"
+     },
+     "vigueur": -3
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir au matin",
+     "vers": "c4_010"
+    }
+   ]
+  },
+  "c4_003": {
+   "scene": "colline",
+   "texte": [
+    "Le soir, tu aperçois la fumée d'une meule de charbonniers à l'orée du bois. Une famille d'Hommes des bois y vit, rude et taiseuse, mais qui partage sa soupe sans poser de questions.",
+    "Le vieux charbonnier, quand tu lui parles du tertre, se signe d'un geste que tu ne connais pas. « Les morts du roi dorment là-haut. On n'y va pas. On n'y a jamais été. Mais on dit que ceux qui y vont poliment en reviennent. »"
+   ],
+   "effets": [
+    {
+     "soinComplet": true
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir au matin",
+     "vers": "c4_010"
+    }
+   ]
+  },
+  "c4_010": {
+   "scene": "tertre",
+   "titre": "Le tertre",
+   "texte": [
+    "La colline se dresse au milieu de la lande comme le dos d'une bête endormie. Rien n'y pousse que la bruyère, rousse et sèche. Au sommet, un cercle de pierres levées, penchées par les siècles, entoure un tertre herbeux plus haut qu'une maison.",
+    "Côté est, face au soleil levant, l'entrée : une dalle de pierre grise, haute comme deux hommes, couverte de signes gravés que le lichen a presque effacés.",
+    "Le vent se tait quand tu passes entre les pierres levées. Les oiseaux aussi."
+   ],
+   "effets": [
+    {
+     "carte": "tertre"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Lire les signes gravés sur la dalle",
+     "vers": "c4_011",
+     "montrer": {
+      "heros": [
+       "nain"
+      ]
+     }
+    },
+    {
+     "t": "Chercher dans le journal de Radagast s'il les a recopiés",
+     "vers": "c4_012",
+     "condition": {
+      "objet": "journal_radagast"
+     },
+     "raison": "Il te faudrait le journal du magicien",
+     "montrer": {
+      "heros": [
+       "elfe",
+       "homme",
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Essayer de déchiffrer les signes (test d'Espoir)",
+     "vers": "c4_013",
+     "montrer": {
+      "heros": [
+       "elfe",
+       "homme",
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Pousser la dalle de toutes tes forces",
+     "vers": "c4_015"
+    }
+   ]
+  },
+  "c4_011": {
+   "scene": "tertre",
+   "texte": [
+    "Ce sont des runes, les vieilles runes des Hommes du Nord, que les tiens leur ont enseignées jadis. Le temps les a usées, mais ta main les retrouve sous le lichen, une à une.",
+    "« Ici dort Vidugavia, roi du Rhovanion, avec ceux qui l'ont servi. Que celui qui entre vienne les mains ouvertes. Que celui qui prend laisse quelque chose en échange. »",
+    "Sous l'inscription, une dernière ligne, plus petite : « Dis mon nom, et la porte t'entendra. »"
+   ],
+   "effets": [
+    {
+     "indice": "inscription"
+    },
+    {
+     "drapeau": "mots_porte"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Prononcer le nom du roi",
+     "vers": "c4_014"
+    }
+   ]
+  },
+  "c4_012": {
+   "scene": "tertre",
+   "texte": [
+    "Tu feuillettes le journal du magicien. Vers la fin, entre un croquis de pic-vert et une recette de confiture, Radagast a recopié l'inscription et sa traduction, de son écriture penchée :",
+    "« Ici dort Vidugavia, roi du Rhovanion, avec ceux qui l'ont servi. Que celui qui entre vienne les mains ouvertes. Que celui qui prend laisse quelque chose en échange. Dis mon nom, et la porte t'entendra. »",
+    "En marge, il a ajouté : « Polis. Très polis. »"
+   ],
+   "effets": [
+    {
+     "indice": "inscription"
+    },
+    {
+     "drapeau": "mots_porte"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Prononcer le nom du roi",
+     "vers": "c4_014"
+    }
+   ]
+  },
+  "c4_013": {
+   "scene": "tertre",
+   "texte": [
+    "Tu passes les doigts sur les signes, lentement, en cherchant leur sens plus que leur forme."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": -1,
+    "reussite": "c4_013b",
+    "echec": "c4_015"
+   }
+  },
+  "c4_013b": {
+   "scene": "tertre",
+   "texte": [
+    "Tu ne sais pas lire ces runes. Mais l'une d'elles revient trois fois, au début, au milieu et à la fin, plus grande que les autres, entourée d'un cercle. Un nom, sans doute. Le nom de celui qui dort ici.",
+    "Et sous tes doigts, la pierre est tiède, comme si elle attendait qu'on lui parle."
+   ],
+   "effets": [
+    {
+     "drapeau": "mots_porte"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Prononcer à voix haute le nom du roi",
+     "vers": "c4_014"
+    }
+   ]
+  },
+  "c4_014": {
+   "scene": "tertre",
+   "texte": [
+    "« Vidugavia. »",
+    "Ta voix ne porte pas loin, sur la lande. Mais la dalle l'entend. Un grondement sourd monte de la colline, et la pierre pivote lentement sur elle-même, sans un bruit de frottement, comme une porte bien huilée.",
+    "Une odeur de terre sèche et de très vieille poussière s'échappe de l'ouverture. Un escalier descend dans le noir."
+   ],
+   "effets": [
+    {
+     "drapeau": "entre_poliment"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Descendre",
+     "vers": "c4_020"
+    }
+   ]
+  },
+  "c4_015": {
+   "scene": "tertre",
+   "texte": [
+    "Tu cales ton épaule contre la dalle, les pieds dans la bruyère, et tu pousses."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": -1,
+    "reussite": "c4_016",
+    "echec": "c4_017"
+   }
+  },
+  "c4_016": {
+   "scene": "tertre",
+   "texte": [
+    "La dalle cède d'un pouce, puis d'un autre, en grinçant comme une plainte. Assez pour te glisser dans l'ouverture.",
+    "Tu as le sentiment très net que, quelque part sous la colline, quelqu'un n'apprécie pas qu'on force sa porte."
+   ],
+   "effets": [
+    {
+     "drapeau": "porte_forcee"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Descendre",
+     "vers": "c4_020"
+    }
+   ]
+  },
+  "c4_017": {
+   "scene": "tertre",
+   "texte": [
+    "La dalle ne bouge pas d'un cheveu. Tu t'écorches les mains et te froisses l'épaule. Il doit y avoir un autre moyen."
+   ],
+   "effets": [
+    {
+     "vigueur": -2
+    }
+   ],
+   "choix": [
+    {
+     "t": "Chercher une faille sur le flanc de la colline",
+     "vers": "c4_018"
+    },
+    {
+     "t": "Retourner aux signes gravés",
+     "vers": "c4_013",
+     "montrer": {
+      "heros": [
+       "elfe",
+       "homme",
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Retourner aux signes gravés",
+     "vers": "c4_011",
+     "montrer": {
+      "heros": [
+       "nain"
+      ]
+     }
+    }
+   ]
+  },
+  "c4_018": {
+   "scene": "tertre",
+   "texte": [
+    "Sur le flanc nord, là où un pan de terre s'est effondré, une étroite cheminée s'enfonce dans le tertre. Trop raide pour descendre à mains nues."
+   ],
+   "choix": [
+    {
+     "t": "Descendre en t'aidant de ta corde",
+     "vers": "c4_019",
+     "condition": {
+      "objet": "corde"
+     },
+     "raison": "Il te faudrait une corde"
+    },
+    {
+     "t": "Te laisser glisser au jugé (test d'Habileté)",
+     "vers": "c4_018b"
+    }
+   ]
+  },
+  "c4_018b": {
+   "scene": "crypte",
+   "texte": [
+    "Tu t'engages dans la cheminée, les doigts crispés sur les racines."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 0,
+    "reussite": "c4_019",
+    "echec": "c4_018c"
+   }
+  },
+  "c4_018c": {
+   "scene": "crypte",
+   "texte": [
+    "Une racine cède. Tu dévales la cheminée sur le dos, dans une avalanche de terre et de cailloux, et atterris lourdement dans le noir."
+   ],
+   "effets": [
+    {
+     "vigueur": -3
+    },
+    {
+     "drapeau": "porte_forcee"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Te relever",
+     "vers": "c4_020"
+    }
+   ]
+  },
+  "c4_019": {
+   "scene": "crypte",
+   "texte": [
+    "Tu te laisses descendre lentement dans la cheminée et prends pied dans un couloir de pierres sèches. Tu n'es pas entré par la porte. Les morts le savent sûrement."
+   ],
+   "effets": [
+    {
+     "drapeau": "porte_forcee"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Avancer",
+     "vers": "c4_020"
+    }
+   ]
+  },
+  "c4_020": {
+   "scene": "crypte",
+   "titre": "Sous la colline",
+   "texte": [
+    "Le noir est total. Pas une lueur, pas un souffle d'air.",
+    {
+     "si": {
+      "heros": [
+       "elfe"
+      ]
+     },
+     "t": "Tes yeux s'habituent lentement. Tu distingues les murs de pierres sèches, le plafond bas, et au bout du couloir, une salle plus large."
+    },
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde respire vite derrière toi. « Je n'aime pas ça, souffle-t-elle. Je n'aime vraiment pas ça. »"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Avancer en te guidant de ta vue d'elfe",
+     "vers": "c4_030",
+     "montrer": {
+      "heros": [
+       "elfe"
+      ]
+     }
+    },
+    {
+     "t": "Allumer ta torche",
+     "vers": "c4_030",
+     "condition": {
+      "objet": "torche"
+     },
+     "raison": "Il te faudrait une torche",
+     "montrer": {
+      "heros": [
+       "nain",
+       "homme",
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Avancer à tâtons (test d'Habileté)",
+     "vers": "c4_021",
+     "montrer": {
+      "heros": [
+       "nain",
+       "homme",
+       "rodeur"
+      ]
+     }
+    }
+   ]
+  },
+  "c4_021": {
+   "scene": "crypte",
+   "texte": [
+    "Tu avances, une main contre le mur, l'autre tendue devant toi."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 0,
+    "reussite": "c4_030",
+    "echec": "c4_022"
+   }
+  },
+  "c4_022": {
+   "scene": "crypte",
+   "texte": [
+    "Ton pied ne trouve pas la marche suivante. Tu tombes, et ta tête heurte la pierre. Quand tu reprends conscience, une lueur bleue flotte dans la salle devant toi."
+   ],
+   "effets": [
+    {
+     "vigueur": -2
+    }
+   ],
+   "choix": [
+    {
+     "t": "Te relever",
+     "vers": "c4_030"
+    }
+   ]
+  },
+  "c4_030": {
+   "scene": "crypte",
+   "titre": "La salle du roi",
+   "texte": [
+    "La salle est ronde, voûtée de grandes pierres plates. Tout autour, assis contre les murs, une douzaine de guerriers en cotte de mailles rouillée, le casque sur les genoux. Il ne reste d'eux que les os et le métal.",
+    "Au centre, sur une dalle, repose le roi. Une couronne de bronze vert sur son crâne. Une épée droite le long de son flanc. Et sur sa poitrine, croisée sous ses mains d'os, une corne cerclée d'argent.",
+    "Une lueur bleue, froide, s'élève alors du guerrier assis le plus près du roi. Elle prend forme : un homme grand, en armure, au visage de brume. Ses yeux sont deux étoiles pâles.",
+    "« Qui trouble le sommeil de mon roi ? »"
+   ],
+   "choix": [
+    {
+     "t": "Dire la vérité : les gens du fleuve disparaissent, et seule la corne peut les réveiller",
+     "vers": "c4_031"
+    },
+    {
+     "t": "Mentir : le roi t'a envoyé chercher sa corne",
+     "vers": "c4_035",
+     "effets": [
+      {
+       "ombre": 1
+      }
+     ]
+    },
+    {
+     "t": "Ne rien dire et saisir la corne",
+     "vers": "c4_036"
+    }
+   ]
+  },
+  "c4_031": {
+   "scene": "crypte",
+   "texte": [
+    "Tu racontes tout. Les villages qui se vident, les pieds nus dans l'herbe, le chant, la Colline au sud. La forme bleue t'écoute sans bouger.",
+    {
+     "si": {
+      "heros": [
+       "homme"
+      ]
+     },
+     "t": "« Les gens du fleuve, dit-elle enfin. Les enfants des enfants de ceux qui chevauchaient avec nous. Je reconnais ta voix, fils du Nord. Tu parles comme parlaient mes frères. »"
+    },
+    {
+     "si": {
+      "drapeau": "entre_poliment"
+     },
+     "t": "« Tu es entré par la porte, et tu as dit son nom. Cela fait mille ans qu'on ne l'avait pas dit. »"
+    },
+    {
+     "si": {
+      "drapeau": "porte_forcee"
+     },
+     "t": "« Tu es entré comme un voleur, dit-elle. Et maintenant tu demandes comme un roi. »"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Le convaincre, en fils du Nord (test d'Espoir facile)",
+     "vers": "c4_032",
+     "montrer": {
+      "heros": [
+       "homme"
+      ]
+     }
+    },
+    {
+     "t": "Le convaincre (test d'Espoir)",
+     "vers": "c4_033",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "elfe",
+         "nain",
+         "rodeur"
+        ]
+       },
+       {
+        "drapeau": "entre_poliment"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Le convaincre (test d'Espoir difficile)",
+     "vers": "c4_034",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "elfe",
+         "nain",
+         "rodeur"
+        ]
+       },
+       {
+        "pasDrapeau": "entre_poliment"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c4_032": {
+   "scene": "crypte",
+   "texte": [
+    "Tu parles de ton père, de Bréholt, des fils d'Aldgyth, du fleuve qui ne chante plus."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 3,
+    "reussite": "c4_040",
+    "echec": "c4_037"
+   }
+  },
+  "c4_033": {
+   "scene": "crypte",
+   "texte": [
+    "Tu soutiens le regard des deux étoiles pâles, et tu attends."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 1,
+    "reussite": "c4_040",
+    "echec": "c4_037"
+   }
+  },
+  "c4_034": {
+   "scene": "crypte",
+   "texte": [
+    "Tu soutiens le regard des deux étoiles pâles, et tu attends. La forme bleue ne semble pas pressée."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": -1,
+    "reussite": "c4_040",
+    "echec": "c4_037"
+   }
+  },
+  "c4_035": {
+   "scene": "crypte",
+   "texte": [
+    "Les étoiles pâles s'embrasent. « Mon roi n'envoie personne. Mon roi est mort. Et toi, menteur, tu vas le rejoindre. » La forme tire une épée de brume."
+   ],
+   "choix": [
+    {
+     "t": "Te défendre",
+     "vers": "c4_038"
+    }
+   ]
+  },
+  "c4_036": {
+   "scene": "crypte",
+   "texte": [
+    "Ta main n'a pas fini de se tendre que la forme bleue est sur toi, une épée de brume à la main."
+   ],
+   "effets": [
+    {
+     "drapeau": "vol_corne"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Te défendre",
+     "vers": "c4_038"
+    }
+   ]
+  },
+  "c4_037": {
+   "scene": "crypte",
+   "texte": [
+    "La forme bleue secoue la tête. « Des mots. J'en ai entendu beaucoup, de mon vivant. Je ne les crois plus. Si tu veux la corne, prends-la-moi. » Elle tire une épée de brume et se met en garde, sans haine."
+   ],
+   "choix": [
+    {
+     "t": "Te battre contre le champion",
+     "vers": "c4_038"
+    }
+   ]
+  },
+  "c4_038": {
+   "scene": "crypte",
+   "texte": [
+    "Le champion du roi mort lève son épée de brume. Le froid qui en émane te brûle les doigts."
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Champion du roi",
+     "vigueur": 9,
+     "habilete": 7,
+     "temperament": "prudent",
+     "silhouette": "esprit",
+     "lit": 0.5
+    },
+    "allie": {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "nom": "Hilde",
+     "degats": 1,
+     "texte": "La flèche de Hilde traverse la forme de brume, qui vacille à peine."
+    },
+    "victoire": "c4_039"
+   }
+  },
+  "c4_039": {
+   "scene": "crypte",
+   "texte": [
+    "La forme bleue recule, s'effiloche, et s'assied de nouveau parmi les os de ses compagnons. Sa voix n'est plus qu'un murmure.",
+    "« Prends-la, puisque tu es le plus fort. Mais souviens-toi : ce que tu prends sans donner, l'Ombre le sait. »",
+    "La lueur s'éteint."
+   ],
+   "effets": [
+    {
+     "drapeau": "corne_prise_force"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Prendre la corne",
+     "vers": "c4_041"
+    }
+   ]
+  },
+  "c4_040": {
+   "scene": "crypte",
+   "texte": [
+    "La forme bleue se tait longtemps. Puis elle s'incline, très bas, devant le roi.",
+    "« Prends la corne. Elle a sonné la fin de bien des batailles. Qu'elle sonne la fin de celle-ci. »",
+    "Elle se tourne vers toi et tend la main vers l'épée droite posée le long du roi. « Et prends ceci, qui était à moi. Je n'en ai plus l'usage. Que le fil de cette lame ne serve qu'à rendre les gens à leurs maisons. »"
+   ],
+   "effets": [
+    {
+     "drapeau": "corne_donnee"
+    },
+    {
+     "objet": "epee_roi"
+    },
+    {
+     "habilete": 1
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Prendre la corne",
+     "vers": "c4_041"
+    }
+   ]
+  },
+  "c4_041": {
+   "scene": "crypte",
+   "texte": [
+    "Tu soulèves la corne des mains d'os du roi. Elle est plus légère qu'elle n'en a l'air, tiède comme une chose vivante. Des chevaux au galop sont gravés tout autour, sous l'argent terni.",
+    "Que celui qui prend laisse quelque chose en échange, disait l'inscription."
+   ],
+   "effets": [
+    {
+     "objet": "corne"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Laisser tes pièces sur la dalle du roi",
+     "vers": "c4_042",
+     "condition": {
+      "piecesMin": 1
+     },
+     "raison": "Tu n'as plus de pièces",
+     "effets": [
+      {
+       "toutesPieces": true
+      }
+     ]
+    },
+    {
+     "t": "Laisser le cheval de bois des enfants de Berengar",
+     "vers": "c4_042",
+     "condition": {
+      "objet": "cheval_bois"
+     },
+     "raison": "Il te faudrait un objet qui compte",
+     "effets": [
+      {
+       "retirerObjet": "cheval_bois"
+      }
+     ]
+    },
+    {
+     "t": "Laisser la cape de laine de Hilde",
+     "vers": "c4_042",
+     "condition": {
+      "objet": "cape_laine"
+     },
+     "raison": "Il te faudrait un objet qui compte",
+     "effets": [
+      {
+       "retirerObjet": "cape_laine"
+      }
+     ]
+    },
+    {
+     "t": "Ne rien laisser et sortir",
+     "vers": "c4_043"
+    }
+   ]
+  },
+  "c4_042": {
+   "scene": "crypte",
+   "texte": [
+    "Tu déposes ton offrande sur la dalle, près de la main d'os du roi. Il ne se passe rien. Rien du tout. Et pourtant, en remontant l'escalier, tu te sens léger, comme si quelqu'un, derrière toi, te souhaitait bonne route.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde ne dit rien, mais elle pose un instant la main sur ton épaule."
+    }
+   ],
+   "effets": [
+    {
+     "drapeau": "offrande"
+    },
+    {
+     "ombre": -1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Remonter à la lumière",
+     "vers": "c4_050"
+    }
+   ]
+  },
+  "c4_043": {
+   "scene": "crypte",
+   "texte": [
+    "Tu remontes l'escalier sans te retourner. Dans ton dos, dans le noir, il te semble qu'une douzaine de crânes se sont tournés vers toi. Ce n'est sans doute qu'une idée."
+   ],
+   "effets": [
+    {
+     "drapeau": "sans_offrande"
+    },
+    {
+     "ombre": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Remonter à la lumière",
+     "vers": "c4_050"
+    }
+   ]
+  },
+  "c4_050": {
+   "scene": "tertre",
+   "texte": [
+    "Le soir tombe sur la lande quand tu ressors du tertre. Le ciel est rouge à l'ouest, noir à l'est.",
+    "Au sud, très loin, au-dessus de la forêt, une fumée grise monte d'un point que tu ne vois pas. La Colline.",
+    "La corne pèse à ta ceinture. Tu as envie de la porter à tes lèvres, juste une fois, pour entendre sa voix."
+   ],
+   "choix": [
+    {
+     "t": "Souffler dans la corne, ici, sur la colline",
+     "vers": "c4_051"
+    },
+    {
+     "t": "Résister : sa voix servira le moment venu",
+     "vers": "c4_052"
+    }
+   ]
+  },
+  "c4_051": {
+   "scene": "tertre",
+   "texte": [
+    "Tu souffles. La corne répond.",
+    "Ce n'est pas un son, c'est une lumière qu'on entend. Claire, immense, elle roule sur la lande, rebondit sur les pierres levées, file vers le sud au-dessus des arbres. Les oiseaux s'envolent de la forêt par milliers.",
+    "Puis le silence revient. Et très loin, au sud, au-dessus de la fumée grise, il te semble que quelque chose a tourné la tête vers toi."
+   ],
+   "effets": [
+    {
+     "drapeau": "corne_revelee"
+    },
+    {
+     "espoir": 2
+    }
+   ],
+   "choix": [
+    {
+     "t": "Redescendre de la colline",
+     "vers": "c4_053"
+    }
+   ]
+  },
+  "c4_052": {
+   "scene": "tertre",
+   "texte": [
+    "Tu glisses la corne sous ton manteau. Personne, au sud, ne doit savoir qu'elle a quitté son tertre. Pas encore."
+   ],
+   "choix": [
+    {
+     "t": "Redescendre de la colline",
+     "vers": "c4_053"
+    }
+   ]
+  },
+  "c4_053": {
+   "scene": "colline",
+   "texte": [
+    "Tu prends le chemin du retour vers le fleuve, par la lande, à la lumière de la lune."
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
+     "vers": "c4_054",
+     "montrer": {
+      "un": [
+       {
+        "drapeau": "corne_revelee"
+       },
+       {
+        "drapeau": "vu_par_crebain"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Continuer",
+     "vers": "c4_060",
+     "montrer": {
+      "tous": [
+       {
+        "pasDrapeau": "corne_revelee"
+       },
+       {
+        "pasDrapeau": "vu_par_crebain"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c4_054": {
+   "scene": "lisiere",
+   "texte": [
+    "À mi-chemin du fleuve, à l'orée d'un bosquet, des ombres se lèvent devant toi. Des orques. Ils t'attendaient.",
+    "Leur chef porte le signe de l'Œil blanc sur son bouclier. « La corne, grogne-t-il en langue commune. Donne-la. Le Pâle la veut. »"
+   ],
+   "choix": [
+    {
+     "t": "« Viens la chercher. »",
+     "vers": "c4_055"
+    }
+   ]
+  },
+  "c4_055": {
+   "scene": "lisiere",
+   "texte": [
+    "Le chef orque se jette sur toi en hurlant, ses guerriers derrière lui."
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Chef de l'Œil blanc",
+     "vigueur": 10,
+     "habilete": 7,
+     "temperament": "agressif",
+     "silhouette": "orque",
+     "lit": 0.6
+    },
+    "allie": {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "nom": "Hilde",
+     "degats": 2,
+     "texte": "Hilde abat un orque de l'escorte, puis vise le chef."
+    },
+    "bonus": {
+     "si": {
+      "objet": "epee_roi"
+     },
+     "mod": 1,
+     "texte": "La lame du champion brille d'une lueur pâle : +1 de Force."
+    },
+    "victoire": "c4_056",
+    "fuite": "c4_057"
+   }
+  },
+  "c4_056": {
+   "scene": "lisiere",
+   "texte": [
+    "Le chef de l'Œil blanc tombe. Les autres s'enfuient vers le sud, vers la forêt, pour porter la nouvelle. Le Pâle saura que la corne a quitté le tertre. Mais il ne l'a pas."
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers le fleuve",
+     "vers": "c4_060"
+    }
+   ]
+  },
+  "c4_057": {
+   "scene": "lisiere",
+   "texte": [
+    "Tu romps le combat et t'enfonces dans la lande, sous la lune, en courant jusqu'à ce que tes poumons brûlent. Ils ne te suivent pas longtemps. Ils savent où tu vas."
+   ],
+   "effets": [
+    {
+     "drapeau": "poursuivi"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers le fleuve",
+     "vers": "c4_060"
+    }
+   ]
+  },
+  "c4_060": {
+   "scene": "aube",
+   "texte": [
+    "Trois jours plus tard, à l'aube, tu aperçois de nouveau la palissade de Haldsted.",
+    "Quelque chose ne va pas. La porte est ouverte. Des gens courent dans la rue. Et une fumée noire monte du côté de la petite porte sud.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde part en courant avant que tu aies pu dire un mot."
+    }
+   ],
+   "fin": "chapitre"
+  }
+ }
+}

@@ -1,0 +1,774 @@
+{
+ "id": "ch3",
+ "numero": 3,
+ "titre": "Rhosgobel",
+ "debut": "c3_001",
+ "suivant": "ch4",
+ "items": {
+  "journal_radagast": {
+   "nom": "Journal de Radagast",
+   "desc": "Un carnet couvert d'une écriture penchée, de croquis d'oiseaux et de taches de terre. Les dernières pages parlent des pierres qui chantent et d'une corne."
+  },
+  "plume_grive": {
+   "nom": "Plume de grive",
+   "desc": "Radagast te l'a donnée. « Si tu as besoin de moi, dis-le aux oiseaux. Ils me le répéteront. »"
+  }
+ },
+ "indices": {
+  "corne": {
+   "nom": "La Corne de Vidugavia",
+   "desc": "Seul un son pur et plus vieux que l'Ombre peut briser un chant pareil : la corne du roi Vidugavia, enterrée avec lui dans son tertre, au nord de la Vieille Route."
+  },
+  "breuvage": {
+   "nom": "Le breuvage",
+   "desc": "Le chant ne prend que ceux qui ont bu quelque chose qui leur ouvre l'oreille. Radagast le soupçonnait sans savoir qui le donnait."
+  }
+ },
+ "noeuds": {
+  "c3_001": {
+   "scene": "route",
+   "texte": [
+    "Le chemin de Rhosgobel longe la lisière vers le sud-est. La forêt est si proche, à certains endroits, que ses premières branches se penchent au-dessus de toi comme pour écouter.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde marche en silence, plus que d'habitude. Elle pense à son frère, tu le sais. Tu ne dis rien : il n'y a rien à dire."
+    },
+    "Vers midi, le ciel se couvre d'oiseaux noirs."
+   ],
+   "hasard": [
+    {
+     "vers": "c3_002",
+     "poids": 1
+    },
+    {
+     "vers": "c3_003",
+     "poids": 1
+    }
+   ]
+  },
+  "c3_002": {
+   "scene": "route",
+   "texte": [
+    "Des crébain. Une nuée de corbeaux noirs, plus gros que ceux des champs, qui tournoient au-dessus de toi en croassant, puis filent vers le sud, vers le cœur de la forêt.",
+    {
+     "si": {
+      "heros": [
+       "rodeur",
+       "elfe"
+      ]
+     },
+     "t": "Tu connais ces oiseaux-là. Ce sont des espions. Quelqu'un saura bientôt que tu es sur cette route."
+    },
+    "Tu presses le pas."
+   ],
+   "effets": [
+    {
+     "drapeau": "vu_par_crebain"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer vers Rhosgobel",
+     "vers": "c3_010"
+    }
+   ]
+  },
+  "c3_003": {
+   "scene": "route",
+   "texte": [
+    "Ce ne sont que des freux qui rentrent à leurs nids. Mais un peu plus loin, au bord du chemin, tu trouves les restes d'un campement : des cendres froides, une couverture déchirée, un arc brisé. Un chasseur a dormi là, il y a quelques jours. Ses sabots sont rangés près des cendres, côte à côte.",
+    "Dans les cendres, il reste une flasque de cuir encore pleine de bonne eau-de-vie de prune."
+   ],
+   "choix": [
+    {
+     "t": "Boire une gorgée pour te réchauffer",
+     "vers": "c3_010",
+     "effets": [
+      {
+       "vigueur": 2
+      }
+     ]
+    },
+    {
+     "t": "Laisser les affaires du disparu en paix",
+     "vers": "c3_010",
+     "effets": [
+      {
+       "espoir": 1
+      }
+     ]
+    }
+   ]
+  },
+  "c3_010": {
+   "scene": "rhosgobel",
+   "titre": "Rhosgobel",
+   "texte": [
+    "La clairière de Rhosgobel s'ouvre d'un coup entre les arbres : un pré d'herbes folles, une haie d'épines, et au milieu, une maison qui ne ressemble à aucune autre. Un grand chêne pousse à travers son toit de chaume, et ses racines ont soulevé le seuil.",
+    "Des oiseaux tournent au-dessus, des centaines, grives, mésanges, geais. Aucun ne se pose.",
+    "Devant la porte, un ours brun énorme fait les cent pas en grondant. Quand il te voit, il se dresse sur ses pattes arrière, plus haut qu'un homme à cheval, et pousse un rugissement qui fait trembler les feuilles."
+   ],
+   "effets": [
+    {
+     "carte": "rhosgobel"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Parler à l'ours, doucement, comme on parle aux bêtes du roi (test d'Espoir)",
+     "vers": "c3_011",
+     "montrer": {
+      "heros": [
+       "elfe"
+      ]
+     }
+    },
+    {
+     "t": "Lui montrer des mains vides et lui parler comme on te l'a appris dans le Nord (test d'Espoir)",
+     "vers": "c3_011",
+     "montrer": {
+      "heros": [
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Lui parler doucement (test d'Espoir difficile)",
+     "vers": "c3_012",
+     "montrer": {
+      "heros": [
+       "nain",
+       "homme"
+      ]
+     }
+    },
+    {
+     "t": "Lui lancer une provision et reculer",
+     "vers": "c3_014",
+     "condition": {
+      "provisionsMin": 1
+     },
+     "raison": "Il te faudrait une provision",
+     "effets": [
+      {
+       "provisions": -1
+      }
+     ]
+    },
+    {
+     "t": "Tirer ton arme",
+     "vers": "c3_015"
+    }
+   ]
+  },
+  "c3_011": {
+   "scene": "rhosgobel",
+   "texte": [
+    "Tu avances lentement, les mains ouvertes, et tu lui parles d'une voix basse et égale."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 2,
+    "reussite": "c3_013",
+    "echec": "c3_015"
+   }
+  },
+  "c3_012": {
+   "scene": "rhosgobel",
+   "texte": [
+    "Tu avances lentement, les mains ouvertes, en espérant que ta voix tremble moins que tes genoux."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": -1,
+    "reussite": "c3_013",
+    "echec": "c3_015"
+   }
+  },
+  "c3_013": {
+   "scene": "rhosgobel",
+   "texte": [
+    "L'ours retombe sur ses quatre pattes. Il souffle, renifle tes mains, puis pose son énorme tête contre ta poitrine, si lourde que tu manques de tomber.",
+    "Il tremble. Ce n'est pas de la colère : c'est de la peur. Il a peur pour son maître.",
+    "Il s'écarte de la porte et te laisse passer."
+   ],
+   "effets": [
+    {
+     "drapeau": "ours_ami"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Entrer dans la maison",
+     "vers": "c3_020"
+    }
+   ]
+  },
+  "c3_014": {
+   "scene": "rhosgobel",
+   "texte": [
+    "L'ours flaire la galette, l'engloutit, et te regarde. Puis il se remet à faire les cent pas, mais il ne t'empêche plus de passer. Il a faim depuis des jours : personne ne le nourrit plus."
+   ],
+   "effets": [
+    {
+     "drapeau": "ours_ami"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Entrer dans la maison",
+     "vers": "c3_020"
+    }
+   ]
+  },
+  "c3_015": {
+   "scene": "rhosgobel",
+   "texte": [
+    "L'ours charge."
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Ours de Rhosgobel",
+     "vigueur": 12,
+     "habilete": 7,
+     "temperament": "agressif",
+     "silhouette": "ours",
+     "bete": true,
+     "lit": 0.3
+    },
+    "allie": {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "nom": "Hilde",
+     "degats": 1,
+     "texte": "Hilde vise les pattes, pour ne pas tuer la bête du magicien."
+    },
+    "victoire": "c3_016",
+    "fuite": "c3_016"
+   }
+  },
+  "c3_016": {
+   "scene": "rhosgobel",
+   "texte": [
+    "L'ours finit par rompre, blessé, et s'enfuit sous les arbres en gémissant comme un enfant.",
+    "Tu restes un moment à reprendre ton souffle. Tu n'es pas fier de toi. C'était la bête du magicien, et elle ne faisait que garder sa maison."
+   ],
+   "effets": [
+    {
+     "ombre": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Entrer dans la maison",
+     "vers": "c3_020"
+    }
+   ]
+  },
+  "c3_020": {
+   "scene": "hutte",
+   "titre": "La maison du magicien",
+   "texte": [
+    "L'intérieur est un fouillis indescriptible : des herbes pendues partout, des nids dans les poutres, des pots de graines, des cartes clouées aux murs, des os d'animaux soigneusement étiquetés. Le tronc du chêne traverse la pièce comme une colonne.",
+    "Sur la table, un bocal de verre fermé par de la cire. À l'intérieur, une pierre noire gravée en spirale. Une étiquette d'une écriture penchée : « Ne pas toucher. Ne pas écouter. »",
+    "À côté, ouvert, un carnet couvert de la même écriture."
+   ],
+   "choix": [
+    {
+     "t": "Lire le carnet",
+     "vers": "c3_021"
+    },
+    {
+     "t": "Fouiller les étagères",
+     "vers": "c3_023"
+    }
+   ]
+  },
+  "c3_021": {
+   "scene": "hutte",
+   "texte": [
+    "Le journal de Radagast saute d'un sujet à l'autre : le vol des grues, une maladie des pins, une recette de cataplasme. Puis, sur les dernières pages, l'écriture devient plus serrée.",
+    "« Les pierres chantent. Pas pour tout le monde. Il faut une oreille ouverte, et rien n'ouvre l'oreille comme un breuvage bien préparé. Qui le prépare ? »",
+    "« Le chant vient du sud. De la Colline. Il ne s'adresse pas aux bêtes, mais les bêtes l'entendent, et elles en deviennent folles. »",
+    "« Seul un son pur, plus vieux que l'Ombre, briserait un chant pareil. La Corne de Vidugavia sonnait la fin des batailles, au temps où le Rhovanion avait un roi. On l'a enterrée avec lui, dans son tertre, aux confins nord de la forêt. Il faudrait que quelqu'un aille la chercher. Moi, je suis trop vieux pour les morts. »",
+    "La dernière ligne est griffonnée à la hâte : « Je vais voir moi-même. Les oiseaux me guideront. »"
+   ],
+   "effets": [
+    {
+     "indice": "corne"
+    },
+    {
+     "indice": "breuvage"
+    },
+    {
+     "carte": "tertre"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Emporter le journal",
+     "vers": "c3_022",
+     "effets": [
+      {
+       "objet": "journal_radagast"
+      }
+     ]
+    },
+    {
+     "t": "Le laisser à sa place",
+     "vers": "c3_022"
+    }
+   ]
+  },
+  "c3_022": {
+   "scene": "hutte",
+   "texte": [
+    "Dehors, les oiseaux ont changé de manège. Ils ne tournent plus au-dessus de la maison : ils filent tous dans la même direction, vers le sud, sous les arbres, puis reviennent, puis repartent. Comme s'ils voulaient qu'on les suive.",
+    {
+     "si": {
+      "drapeau": "ours_ami"
+     },
+     "t": "L'ours s'est assis devant la porte. Il regarde les oiseaux, puis toi, puis les oiseaux."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Fouiller les étagères avant de partir",
+     "vers": "c3_023",
+     "montrer": {
+      "pasVisite": "c3_023"
+     }
+    },
+    {
+     "t": "Suivre les oiseaux dans la forêt",
+     "vers": "c3_030"
+    },
+    {
+     "t": "Ne pas t'attarder : partir vers le tertre, au nord",
+     "vers": "c3_060"
+    }
+   ]
+  },
+  "c3_023": {
+   "scene": "hutte",
+   "texte": [
+    "Sur une étagère, entre des fioles d'huile et des pots de miel, une petite bouteille verte porte une étiquette : « Pour réveiller les dormeurs. Amer. Très amer. »",
+    {
+     "si": {
+      "drapeau": "a_bu"
+     },
+     "t": "Tu repenses à la tisane de Waldhar, à la note tenue que tu as cru entendre. Cette bouteille est peut-être faite pour toi."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Boire la potion",
+     "vers": "c3_024"
+    },
+    {
+     "t": "La laisser",
+     "vers": "c3_022"
+    }
+   ]
+  },
+  "c3_024": {
+   "scene": "hutte",
+   "texte": [
+    "C'est le liquide le plus amer que tu aies jamais avalé. Tu tousses, tu craches, les larmes te montent aux yeux. Puis un froid limpide te traverse le crâne, comme une eau de source.",
+    {
+     "si": {
+      "drapeau": "a_bu"
+     },
+     "t": "Quelque chose se défait en toi. La note tenue, que tu entendais sans le savoir au fond de ton oreille depuis Haldsted, s'éteint. Tu ne l'avais jamais remarquée avant qu'elle se taise."
+    }
+   ],
+   "effets": [
+    {
+     "retirerDrapeau": "a_bu"
+    },
+    {
+     "ombre": -1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Ressortir",
+     "vers": "c3_022"
+    }
+   ]
+  },
+  "c3_030": {
+   "scene": "dedale",
+   "titre": "Le dédale",
+   "texte": [
+    "Les oiseaux t'entraînent sous les arbres, de branche en branche, jusqu'à un endroit où la forêt change. Les troncs sont plus serrés, plus noirs, couverts d'une mousse grise qui étouffe les bruits. Les sentiers se ressemblent tous.",
+    "Au bout d'une heure, tu repasses devant le même arbre fendu par la foudre. Puis une troisième fois.",
+    "Les oiseaux se sont tus. Quelque chose, ici, égare ceux qui entrent."
+   ],
+   "choix": [
+    {
+     "t": "Chercher le vrai chemin à travers les illusions (test d'Espoir)",
+     "vers": "c3_031",
+     "montrer": {
+      "heros": [
+       "homme",
+       "nain"
+      ]
+     }
+    },
+    {
+     "t": "Voir à travers les illusions, comme on voit dans le noir",
+     "vers": "c3_034",
+     "montrer": {
+      "heros": [
+       "elfe"
+      ]
+     }
+    },
+    {
+     "t": "Lire les traces : les vraies traces ne mentent pas",
+     "vers": "c3_034",
+     "montrer": {
+      "heros": [
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Siffler pour rappeler les oiseaux",
+     "vers": "c3_034",
+     "condition": {
+      "objet": "sifflet_os"
+     },
+     "raison": "Il te faudrait de quoi faire un son clair"
+    },
+    {
+     "t": "Renoncer et revenir sur tes pas",
+     "vers": "c3_033"
+    }
+   ]
+  },
+  "c3_031": {
+   "scene": "dedale",
+   "texte": [
+    "Tu fermes les yeux, tu respires, et tu essaies de sentir la forêt plutôt que de la voir."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 0,
+    "reussite": "c3_034",
+    "echec": "c3_032"
+   }
+  },
+  "c3_032": {
+   "scene": "dedale",
+   "texte": [
+    "Des voix t'appellent entre les arbres. Des voix que tu connais.",
+    {
+     "si": {
+      "heros": [
+       "homme"
+      ]
+     },
+     "t": "La voix de Berengar, ton cousin. Les rires de ses enfants."
+    },
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde se fige. « Ewald ? » Elle crie son nom et s'élance. Tu la rattrapes de justesse par le bras."
+    },
+    "Elles se taisent quand tu t'arrêtes. Elles reprennent quand tu avances. Tu tournes en rond pendant des heures, et quand enfin tu retrouves la clairière de Rhosgobel, la nuit tombe et tu as le cœur lourd comme une pierre."
+   ],
+   "effets": [
+    {
+     "ombre": 1
+    },
+    {
+     "vigueur": -2
+    }
+   ],
+   "choix": [
+    {
+     "t": "Partir vers le tertre, au nord",
+     "vers": "c3_060"
+    }
+   ]
+  },
+  "c3_033": {
+   "scene": "rhosgobel",
+   "texte": [
+    "Tu reviens sur tes pas. Il te faut longtemps pour retrouver la clairière, mais tu la retrouves. Le magicien est quelque part là-dedans. Ce ne sera pas toi qui le trouveras, pas aujourd'hui."
+   ],
+   "choix": [
+    {
+     "t": "Partir vers le tertre, au nord",
+     "vers": "c3_060"
+    }
+   ]
+  },
+  "c3_034": {
+   "scene": "dedale",
+   "texte": [
+    "Les sentiers se démêlent un à un. Tu comprends qu'ils ne bougent pas : ce sont tes yeux qu'on trompe. Tu avances sans regarder les arbres fendus, en suivant le seul fil qui ne ment pas.",
+    "Au fond du dédale, sous un chêne immense dont les racines forment une grotte, des bêtes montent la garde : un blaireau, deux renards, un cerf aux bois brisés. Ils te laissent passer.",
+    "Sous les racines, un vieil homme est étendu sur un lit de feuilles. Une robe brune tachée de boue, une barbe pleine de brindilles, un chapeau cabossé posé sur la poitrine. Une flèche noire lui a traversé l'épaule."
+   ],
+   "choix": [
+    {
+     "t": "T'agenouiller près de lui",
+     "vers": "c3_035"
+    }
+   ]
+  },
+  "c3_035": {
+   "scene": "dedale",
+   "texte": [
+    "Il respire à peine. La plaie est noire sur les bords, et une odeur douceâtre en monte : la flèche était empoisonnée.",
+    "Il ouvre un œil, d'un brun très doux, et te regarde sans surprise. « Ah. Enfin quelqu'un avec des mains. » Sa voix n'est qu'un souffle. « Les oiseaux sont gentils, mais ils ne savent pas retirer une flèche. »"
+   ],
+   "choix": [
+    {
+     "t": "Soigner la plaie avec de l'athelas",
+     "vers": "c3_036",
+     "montrer": {
+      "heros": [
+       "rodeur"
+      ]
+     }
+    },
+    {
+     "t": "Retirer la flèche et nettoyer la plaie (test d'Habileté)",
+     "vers": "c3_037"
+    }
+   ]
+  },
+  "c3_036": {
+   "scene": "dedale",
+   "texte": [
+    "Tu froisses une feuille d'athelas entre tes paumes et la jettes dans un peu d'eau chaude. Une odeur fraîche emplit la grotte de racines, l'odeur d'un matin de printemps après la pluie.",
+    "Le vieil homme sourit les yeux fermés. « Les rois de l'Ouest ont toujours eu des mains de guérisseur. Ou leurs héritiers. » La noirceur recule autour de la plaie."
+   ],
+   "effets": [
+    {
+     "drapeau": "athelas_radagast"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Retirer la flèche",
+     "vers": "c3_038"
+    }
+   ]
+  },
+  "c3_037": {
+   "scene": "dedale",
+   "texte": [
+    "Tu brises la hampe, poses la main à plat sur son épaule et tires d'un coup sec."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 0,
+    "reussite": "c3_038",
+    "echec": "c3_039"
+   }
+  },
+  "c3_039": {
+   "scene": "dedale",
+   "texte": [
+    "La pointe se brise dans la plaie. Le vieil homme gémit et perd connaissance. Il te faut une heure de patience et toute ton adresse pour retirer l'éclat. Quand c'est fait, tu es épuisé, et lui à peine vivant."
+   ],
+   "effets": [
+    {
+     "vigueur": -2
+    }
+   ],
+   "choix": [
+    {
+     "t": "Veiller sur lui",
+     "vers": "c3_040"
+    }
+   ]
+  },
+  "c3_038": {
+   "scene": "dedale",
+   "texte": [
+    "La flèche sort proprement. Tu bandes l'épaule avec une bande de ton manteau. Le vieil homme pousse un long soupir, et ses couleurs reviennent un peu."
+   ],
+   "choix": [
+    {
+     "t": "Veiller sur lui",
+     "vers": "c3_040"
+    }
+   ]
+  },
+  "c3_040": {
+   "scene": "dedale",
+   "texte": [
+    "Radagast le Brun dort jusqu'au soir. Quand il se réveille, il réclame de l'eau, puis des noisettes, puis il t'attrape le poignet avec une force surprenante.",
+    "« Écoute bien, car je ne répéterai pas, je suis trop fatigué. Celui qui mène les dormeurs, je l'ai vu. Un homme de jadis, tiré d'un tombeau du Sud par celui qui habite la Colline. Il ne craint pas l'acier. Il craint la lumière, et les sons purs. »",
+    "« La Corne de Vidugavia. Va la chercher. Son tertre est au nord, au-delà de la Vieille Route, sur une colline où rien ne pousse que la bruyère. Les morts y gardent ce qui leur appartient. Sois poli avec eux. »",
+    "Il ferme les yeux. « Et celui qui enterre les pierres a bu une promesse de l'Ombre. Ces promesses-là sont toujours des mensonges. Ne le tue pas, si tu peux le sauver. »"
+   ],
+   "effets": [
+    {
+     "indice": "corne"
+    },
+    {
+     "drapeau": "radagast_trouve"
+    },
+    {
+     "carte": "tertre"
+    },
+    {
+     "soinComplet": true
+    }
+   ],
+   "choix": [
+    {
+     "t": "Lui demander de venir avec toi",
+     "vers": "c3_041"
+    }
+   ]
+  },
+  "c3_041": {
+   "scene": "dedale",
+   "texte": [
+    "Radagast rit doucement. « Avec cette épaule ? Je ralentirais un hérisson. Non. Je rentre chez moi, je soigne mon ours, et je préviens qui doit l'être. Il y a dans l'Ouest un vieil ami qui s'intéresse beaucoup à la Colline, ces temps-ci. Un ami gris, qui fume trop. »",
+    "Il tire de sa barbe une petite plume de grive et te la tend. « Si tu as besoin de moi, dis-le aux oiseaux. Ils me le répéteront. Je ne promets pas d'arriver à l'heure. »",
+    "Les bêtes te raccompagnent jusqu'à l'orée du dédale. Le chemin, maintenant, est droit comme une flèche."
+   ],
+   "effets": [
+    {
+     "objet": "plume_grive"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Sortir du dédale",
+     "vers": "c3_050"
+    }
+   ]
+  },
+  "c3_050": {
+   "scene": "rhosgobel",
+   "texte": [
+    "À l'orée du dédale, tu tombes nez à nez avec un orque, accroupi sur la piste, le nez au ras du sol comme un chien de chasse. Un arc noir dans le dos. Des flèches noires dans le carquois.",
+    "C'est lui qui a tiré sur le magicien, et il cherche encore sa trace."
+   ],
+   "choix": [
+    {
+     "t": "L'attaquer avant qu'il ne donne l'alerte",
+     "vers": "c3_051"
+    },
+    {
+     "t": "Le laisser passer en restant caché (test d'Habileté)",
+     "vers": "c3_052"
+    }
+   ]
+  },
+  "c3_051": {
+   "scene": "rhosgobel",
+   "texte": [
+    "Tu bondis hors des fougères."
+   ],
+   "combat": {
+    "ennemi": {
+     "nom": "Orque traqueur",
+     "vigueur": 9,
+     "habilete": 8,
+     "temperament": "ruse",
+     "silhouette": "orque",
+     "lit": 0.6
+    },
+    "allie": {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "nom": "Hilde",
+     "degats": 2,
+     "texte": "Hilde tire en même temps que tu bondis."
+    },
+    "victoire": "c3_053"
+   }
+  },
+  "c3_052": {
+   "scene": "rhosgobel",
+   "texte": [
+    "Tu te plaques contre un tronc, immobile, et tu attends."
+   ],
+   "test": {
+    "carac": "habilete",
+    "mod": 0,
+    "reussite": "c3_054",
+    "echec": "c3_051"
+   }
+  },
+  "c3_053": {
+   "scene": "rhosgobel",
+   "texte": [
+    "L'orque traqueur ne retrouvera plus personne. Tu brises son arc noir sur ton genou et jettes les morceaux dans les fougères. Le magicien sera en paix, au moins pour quelque temps."
+   ],
+   "effets": [
+    {
+     "drapeau": "traqueur_tue"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Partir vers le tertre, au nord",
+     "vers": "c3_060"
+    }
+   ]
+  },
+  "c3_054": {
+   "scene": "rhosgobel",
+   "texte": [
+    "L'orque passe à trois pas de toi, renifle, hésite, puis s'enfonce dans le dédale. Les illusions l'égareront peut-être, ou peut-être pas. Tu préfères ne pas rester pour le savoir."
+   ],
+   "choix": [
+    {
+     "t": "Partir vers le tertre, au nord",
+     "vers": "c3_060"
+    }
+   ]
+  },
+  "c3_060": {
+   "scene": "aube",
+   "texte": [
+    "Tu dors quelques heures à l'abri de la haie d'épines de Rhosgobel, puis tu prends la route du nord à l'aube.",
+    {
+     "si": {
+      "drapeau": "radagast_trouve"
+     },
+     "t": "Derrière toi, au seuil de sa maison, Radagast agite son chapeau cabossé. L'ours est couché à ses pieds."
+    },
+    {
+     "si": {
+      "pasDrapeau": "radagast_trouve"
+     },
+     "t": "Derrière toi, les oiseaux tournent toujours au-dessus de la maison vide."
+    },
+    {
+     "si": {
+      "pasIndice": "corne"
+     },
+     "t": "Tu n'as pas trouvé grand-chose à Rhosgobel. Mais une carte clouée au mur montrait un tertre, au nord, marqué d'une corne dessinée à l'encre rouge."
+    },
+    "Le tertre de Vidugavia t'attend, au nord de la Vieille Route, sur une colline où ne pousse que la bruyère."
+   ],
+   "effets": [
+    {
+     "carte": "tertre"
+    }
+   ],
+   "fin": "chapitre"
+  }
+ }
+}

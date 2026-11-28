@@ -19,6 +19,23 @@ DECORS = {
     'lisiere':          (['Caspar David Friedrich Chasseur in the Forest', 'Friedrich Der Chasseur im Walde'], 'Caspar David Friedrich', 'nuit'),
     'bergerie':         ('Jean-François Millet Sheepfold Moonlight', 'Jean-François Millet', 'nuit'),
     'aube':             ('Caspar David Friedrich Morning mist in the mountains', 'Caspar David Friedrich', 'aube'),
+    # Chapitres 2 à 8
+    'route':            (['Levitan Vladimirka', 'Isaac Levitan Vladimirka road'], 'Isaac Levitan', 'soir'),
+    'gue':              (['Kuindzhi Dnieper in the morning', 'Kuindzhi Dnieper morning 1881'], 'Arkhip Kouïndji', 'aube'),
+    'village_gris':     (['Kuindzhi Forgotten Village', 'Kuindzhi forgotten village 1874'], 'Arkhip Kouïndji', 'aube'),
+    'marais':           (['Levitan Spring high water', 'Levitan Spring flood 1897'], 'Isaac Levitan', 'soir'),
+    'rhosgobel':        (['Shishkin Morning in a Pine Forest', 'Shishkin Savitsky Morning in a pine forest'], 'Ivan Chichkine', 'aube'),
+    'dedale':           ([('Gustave Doré Dante Alighieri Inferno Plate', '(Canto XIII'), 'Gustave Doré Inferno Canto XIII wood of suicides'], 'Gustave Doré', 'nuit'),
+    'tertre':           (['Caspar David Friedrich Dolmen in the Snow', 'Friedrich Hünengrab im Schnee'], 'Caspar David Friedrich', 'aube'),
+    'crypte':           ([('Piranesi Carceri d Invenzione', 'Well'), ('Piranesi Carceri', 'Well'), 'Piranesi Carceri plate XIII'], 'Giovanni Battista Piranesi', 'feu'),
+    'sentier':          (['Jacob van Ruisdael Forest Marsh', 'Ruisdael The Forest Marsh'], 'Jacob van Ruisdael', 'nuit'),
+    'toiles':           (['Caspar David Friedrich Oak Tree in the Snow', 'Friedrich Eiche im Schnee'], 'Caspar David Friedrich', 'nuit'),
+    'ruisseau':         (['Shishkin Brook in a birch forest', 'Iwan Iwanowitsch Schischkin 001'], 'Ivan Chichkine', 'nuit'),
+    'camp_elfe':        (['Shishkin Oak Grove 1887', 'Ivan Shishkin Oak grove'], 'Ivan Chichkine', 'aube'),
+    'colline_sorcellerie': ([('Gustave Doré Dante Alighieri Inferno Plate', '(Canto VIII'), 'Gustave Doré Inferno City of Dis'], 'Gustave Doré', 'nuit'),
+    'fosses':           ([('Piranesi Carceri d Invenzione', 'Drawbridge'), ('Piranesi Carceri', 'Drawbridge'), 'Piranesi Carceri plate VII'], 'Giovanni Battista Piranesi', 'feu'),
+    'donjon':           ([('Piranesi Carceri d Invenzione', 'Gothic Arch'), ('Piranesi Carceri', 'Gothic Arch'), 'Piranesi Carceri plate XIV'], 'Giovanni Battista Piranesi', 'nuit'),
+    'aube_fin':         (['Caspar David Friedrich Woman before the Rising Sun', 'Friedrich Frau vor der untergehenden Sonne'], 'Caspar David Friedrich', 'aube'),
 }
 # Scènes qui reprennent l'image d'une autre, avec une autre lumière
 COPIES = {'palissade': ('porte', 'soir'), 'hutte_nuit': ('hutte', 'nuit')}
