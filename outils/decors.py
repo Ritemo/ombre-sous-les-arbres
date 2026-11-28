@@ -6,7 +6,7 @@ from PIL import Image, ImageOps, ImageEnhance
 
 # cle de scène : (recherche sur Commons, auteur, ambiance)
 DECORS = {
-    'accueil':          (['Gustave Doré Dante Alighieri Inferno Plate 1 Canto I', 'Gustave Doré Inferno Plate 1 Abandoned'], 'Gustave Doré', 'nuit'),
+    'accueil':          (['intitle:"Inferno - Plate 1 (Canto I"', 'intitle:"Inferno - Plate 2 (Canto I"', 'Gustave Doré Inferno Canto I dark wood'], 'Gustave Doré', 'nuit'),
     'route_crepuscule': ('Caspar David Friedrich Two Men Contemplating the Moon', 'Caspar David Friedrich', 'soir'),
     'colline':          ('Caspar David Friedrich Hill and Ploughed Field near Dresden', 'Caspar David Friedrich', 'soir'),
     'porte':            ('Nicholas Roerich Building the city 1902', 'Nicolas Roerich', 'soir'),
