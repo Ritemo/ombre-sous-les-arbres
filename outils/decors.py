@@ -25,7 +25,7 @@ DECORS = {
     'village_gris':     (['Kuindzhi Forgotten Village', 'Kuindzhi forgotten village 1874'], 'Arkhip Kouïndji', 'aube'),
     'marais':           (['Levitan Spring high water', 'Levitan Spring flood 1897'], 'Isaac Levitan', 'soir'),
     'rhosgobel':        (['Shishkin Morning in a Pine Forest', 'Shishkin Savitsky Morning in a pine forest'], 'Ivan Chichkine', 'aube'),
-    'dedale':           (['Ivan Shishkin Forest wilderness 1872', 'Shishkin forest wilderness', 'Shishkin Windfall'], 'Ivan Chichkine', 'nuit'),
+    'dedale':           (['Ivan Shishkin Mast Tree Grove', 'Shishkin Ship Grove 1898', 'Ivan Shishkin forest'], 'Ivan Chichkine', 'nuit'),
     'tertre':           (['Caspar David Friedrich Dolmen in the Snow', 'Friedrich Hünengrab im Schnee'], 'Caspar David Friedrich', 'aube'),
     'crypte':           ([('Piranesi Carceri d Invenzione', 'Well'), ('Piranesi Carceri', 'Well'), 'Piranesi Carceri plate XIII'], 'Giovanni Battista Piranesi', 'feu'),
     'sentier':          (['Jacob van Ruisdael Forest Marsh', 'Ruisdael The Forest Marsh'], 'Jacob van Ruisdael', 'nuit'),

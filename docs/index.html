@@ -550,8 +550,11 @@ function scene(cle, arene){
   return s;
 }
 // Fond d'une scène : la gravure du domaine public si le robot Décors l'a téléchargée, sinon le dessin
+// Lieux qui empruntent la gravure d'un autre si la leur manque
+const PROCHE={dedale:'sentier', toiles:'sentier', ruisseau:'sentier', camp_elfe:'rhosgobel', donjon:'fosses', crypte:'fosses', aube_fin:'aube', route:'route_crepuscule', gue:'place', village_gris:'place', marais:'place'};
 function fond(cle, arene){
-  const d=DECORS[cle] || (cle==='accueil' ? null : null);
+  if(!DECORS[cle] && PROCHE[cle] && DECORS[PROCHE[cle]]) cle=PROCHE[cle];
+  const d=DECORS[cle];
   if(!d) return scene(cle==='accueil'?'route_crepuscule':cle, arene);
   return `<div class="decor ${arene?'arene-fond':''}" data-cle="${cle}"><img src="art/decor/${cle}.jpg" alt="" decoding="async"><svg viewBox="0 0 400 240" preserveAspectRatio="none"><defs><radialGradient id="vg-${cle}" cx=".5" cy=".45" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient></defs><rect width="400" height="240" fill="url(#vg-${cle})"/></svg></div>`;
 }
