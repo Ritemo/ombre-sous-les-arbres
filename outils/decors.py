@@ -6,7 +6,7 @@ from PIL import Image, ImageOps, ImageEnhance
 
 # cle de scène : (recherche sur Commons, auteur, ambiance)
 DECORS = {
-    'accueil':          (['intitle:"Inferno - Plate 1 (Canto I"', 'intitle:"Inferno - Plate 2 (Canto I"', 'Gustave Doré Inferno Canto I dark wood'], 'Gustave Doré', 'nuit'),
+    'accueil':          ([('Gustave Doré Dante Alighieri Inferno Plate Canto I', 'Plate 1 ('), ('Gustave Doré Dante Alighieri Inferno Plate Canto I', 'Plate 2 ('), 'Caspar David Friedrich Chasseur in the Forest'], 'Gustave Doré', 'nuit'),
     'route_crepuscule': ('Caspar David Friedrich Two Men Contemplating the Moon', 'Caspar David Friedrich', 'soir'),
     'colline':          ('Caspar David Friedrich Hill and Ploughed Field near Dresden', 'Caspar David Friedrich', 'soir'),
     'porte':            ('Nicholas Roerich Building the city 1902', 'Nicolas Roerich', 'soir'),
@@ -39,8 +39,11 @@ def chercher(q):
             try: return chercher(x)
             except Exception: pass
         raise Exception('rien trouvé')
-    r = api({'action': 'query', 'list': 'search', 'srnamespace': 6, 'srlimit': 8, 'srsearch': q + ' filetype:bitmap'})
+    contient = None
+    if isinstance(q, tuple): q, contient = q          # (recherche, morceau de titre exigé)
+    r = api({'action': 'query', 'list': 'search', 'srnamespace': 6, 'srlimit': 50 if contient else 8, 'srsearch': q + ' filetype:bitmap'})
     res = [x['title'] for x in r['query']['search'] if x['title'].lower().endswith(('.jpg', '.jpeg', '.png', '.tif', '.tiff'))]
+    if contient: res = [t for t in res if contient in t]
     if not res: raise Exception('rien trouvé')
     return res[0]
 def telecharger(titre):
