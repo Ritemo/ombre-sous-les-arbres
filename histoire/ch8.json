@@ -83,14 +83,19 @@
       ]
      },
      "t": "Les enfants de Berengar trottent à côté de leurs parents, et le plus jeune a déjà demandé qu'on lui taille un nouveau cheval de bois."
-    },
-    "Waldhar marche le dernier, un enfant endormi dans les bras. Quand il arrive à la porte, personne ne lui crache dessus. Il passera le reste de sa vie à soigner les gens du fleuve sans rien demander, et chaque année, au jour de la mort de son fils, il ira seul à la lisière déposer des fleurs, là où il enterrait autrefois des pierres.",
-    "Trois jours plus tard, un vieil homme en robe brune arrive à Haldsted sur une charrette tirée par un ours. Il est accompagné d'un autre vieil homme, vêtu de gris, avec un grand chapeau pointu et une pipe qui fume. Ils restent une soirée. Le vieil homme en gris te pose beaucoup de questions, et écoute tes réponses avec une attention qui te met mal à l'aise.",
-    "« Le Nécromancien a fui vers l'Est, dit-il enfin. Il reviendra, un jour. Ils reviennent toujours. Mais pas avant longtemps. » Il souffle un rond de fumée qui prend la forme d'un cheval au galop. « Et ce jour-là, il y aura peut-être encore quelqu'un comme toi pour lui barrer la route. »",
-    "Il ne reviendra pas avant près de quatre siècles. Les sages appelleront ces années la Paix Vigilante. Les gens du fleuve, eux, se souviendront d'un nom, et le donneront à leurs fils pendant des générations."
+    }
    ],
-   "fin": "histoire",
-   "finNom": "Vraie fin"
+   "effets": [
+    {
+     "drapeau": "fin_vraie"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Ce qu'ils devinrent",
+     "vers": "c8_20"
+    }
+   ]
   },
   "c8_glorieuse": {
    "scene": "aube_fin",
@@ -104,52 +109,23 @@
     },
     {
      "si": {
-      "pasDrapeau": "ewald_sauve"
-     },
-     "t": "Hilde cherche son frère dans la file, visage après visage, jusqu'au dernier. On le retrouvera trois jours plus tard, errant seul à la lisière, amaigri, muet, mais vivant. Il lui faudra un an pour recommencer à rire trop fort."
-    },
-    {
-     "si": {
       "drapeau": "enfants_sauves"
      },
      "t": "Les enfants de Berengar trottent à côté de leurs parents."
     },
-    {
-     "si": {
-      "drapeau": "waldhar_mort"
-     },
-     "t": "Personne ne parle de Waldhar. Sa maison reste fermée. Au printemps, on la brûle."
-    },
-    {
-     "si": {
-      "drapeau": "waldhar_livre"
-     },
-     "t": "Waldhar est jugé au printemps, par les chefs des villages du fleuve. On l'exile vers le nord. Personne ne sait ce qu'il est devenu."
-    },
-    {
-     "si": {
-      "tous": [
-       {
-        "drapeau": "waldhar_enfui"
-       },
-       {
-        "pasDrapeau": "waldhar_rachete"
-       }
-      ]
-     },
-     "t": "On ne revoit jamais Waldhar. Certains disent qu'il est mort dans les fosses, d'autres qu'il marche encore dans la forêt en appelant son fils."
-    },
-    {
-     "si": {
-      "drapeau": "convoi_seul"
-     },
-     "t": "Des rescapés du convoi que tu avais renvoyés seuls vers le nord, quatre seulement ont revu Haldsted. Tu ne demandes pas ce qui est arrivé aux autres."
-    },
-    "Quelques semaines plus tard, des marchands venus du sud racontent que la Colline est vide, que la tour s'est à moitié effondrée, et qu'un vieil homme en gris a été vu en sortir, seul, l'air satisfait.",
-    "L'Ombre a fui vers l'Est. Elle ne reviendra pas avant près de quatre siècles. Les sages appelleront ces années la Paix Vigilante. Les gens du fleuve, eux, les appelleront d'un autre nom : le tien."
+    "Ce soir-là, on allume des feux sur toutes les collines du fleuve, de Haldsted jusqu'à Saulnaie. On ne les a pas allumés depuis le temps des rois."
    ],
-   "fin": "histoire",
-   "finNom": "Fin glorieuse"
+   "effets": [
+    {
+     "drapeau": "fin_glorieuse"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Ce qu'ils devinrent",
+     "vers": "c8_20"
+    }
+   ]
   },
   "c8_amere": {
    "scene": "aube",
@@ -168,11 +144,19 @@
      "t": "La famille de Berengar est parmi eux. Ils réapprennent lentement à parler, à manger, à dormir sans rêver."
     },
     "Mais des centaines d'autres creusent encore sous la Colline.",
-    "Quand, quelques semaines plus tard, un vieil homme vêtu de gris entre dans Dol Guldur et en chasse le Nécromancien, les fosses sont vides. Les dormeurs ont été emmenés vers l'Est, dans la nuit, en longues files silencieuses. On ne les reverra jamais.",
-    "L'Ombre a fui. Elle ne reviendra pas avant près de quatre siècles. Mais à Haldsted, à Bréholt, à Langgué et à Saulnaie, il reste des maisons vides, avec des sabots rangés près des portes, côte à côte, qui attendent."
+    "Quand, quelques semaines plus tard, un vieil homme vêtu de gris entre dans Dol Guldur et en chasse le Nécromancien, les fosses sont vides. Les dormeurs ont été emmenés vers l'Est, dans la nuit, en longues files silencieuses. On ne les reverra jamais."
    ],
-   "fin": "histoire",
-   "finNom": "Fin amère"
+   "effets": [
+    {
+     "drapeau": "fin_amere"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Ce qu'ils devinrent",
+     "vers": "c8_20"
+    }
+   ]
   },
   "c8_sombre": {
    "scene": "lisiere",
@@ -181,8 +165,422 @@
     "Tu ne dors pas.",
     "La nuit, quand tout se tait, tu l'entends. Pas le chant : une voix, juste une, tout au fond de ta tête, patiente, qui t'appelle par ton nom. Elle ne promet rien. Elle attend.",
     "Un matin d'hiver, on retrouve ta porte ouverte, et tes bottes rangées près du seuil, côte à côte.",
-    "Des traces de pieds nus partent dans la neige, vers la forêt, vers le sud, vers l'Est. Personne n'a le courage de les suivre.",
-    "L'Ombre a fui Dol Guldur. Elle ne reviendra pas avant près de quatre siècles. Mais elle n'est pas partie seule."
+    "Des traces de pieds nus partent dans la neige, vers la forêt, vers le sud, vers l'Est. Personne n'a le courage de les suivre."
+   ],
+   "effets": [
+    {
+     "drapeau": "fin_sombre"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Ce qu'ils devinrent",
+     "vers": "c8_20"
+    }
+   ]
+  },
+  "c8_20": {
+   "scene": "aube",
+   "titre": "Hilde et Ewald",
+   "texte": [
+    {
+     "si": {
+      "drapeau": "ewald_sauve"
+     },
+     "t": "Ewald met tout l'hiver à redevenir lui-même. Il dort beaucoup, mange comme trois, et un matin de février, Hilde l'entend rire trop fort dans la cour. Elle doit sortir pour qu'il ne la voie pas pleurer."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "ewald_trouve"
+       },
+       {
+        "pasDrapeau": "ewald_sauve"
+       }
+      ]
+     },
+     "t": "Ewald est revenu, mais une part de lui est restée dans les fosses. Il ne parle presque plus. Hilde ne le quitte pas d'une semelle, et le soir, elle lui raconte des histoires de chasse, comme leur père le faisait, jusqu'à ce qu'il s'endorme."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "pasDrapeau": "ewald_trouve"
+       },
+       {
+        "drapeau": "corne_sonnee"
+       }
+      ]
+     },
+     "t": "On retrouve Ewald trois jours après les autres, errant seul à la lisière, amaigri, muet, mais vivant. Il lui faudra un an pour recommencer à rire trop fort."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "pasDrapeau": "ewald_trouve"
+       },
+       {
+        "pasDrapeau": "corne_sonnee"
+       }
+      ]
+     },
+     "t": "Ewald n'est jamais revenu. Hilde reste longtemps sur la palissade, le soir, à regarder vers le sud. Puis un jour, elle n'y monte plus. Elle part chasser seule, de plus en plus loin, de plus en plus longtemps."
+    },
+    {
+     "si": {
+      "drapeau": "promesse_ewald"
+     },
+     "t": "Tu lui avais promis de ramener son frère. Elle ne l'a jamais oublié, dans un sens ou dans l'autre."
+    },
+    {
+     "si": {
+      "drapeau": "hilde_escorte"
+     },
+     "t": "Les rescapés du convoi qu'elle a ramenés à Haldsted, à travers la forêt, sans perdre personne, la regardent désormais comme une cheffe. Au printemps, quand Oswin passe la main, c'est elle que le village choisit."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
+     "vers": "c8_21"
+    }
+   ]
+  },
+  "c8_21": {
+   "scene": "hutte",
+   "titre": "Waldhar",
+   "texte": [
+    {
+     "si": {
+      "drapeau": "waldhar_rachete"
+     },
+     "t": "Waldhar ne demande pas pardon. Il passe le reste de sa vie à soigner les gens du fleuve sans jamais rien prendre, et à préparer sa contre-tisane pour tous ceux qui avaient bu. Chaque année, au jour de la mort de son fils, il va seul à la lisière déposer des fleurs, là où il enterrait autrefois des pierres. Les enfants l'appellent le vieux Waldhar, et n'ont pas peur de lui."
+    },
+    {
+     "si": {
+      "drapeau": "waldhar_mort"
+     },
+     "t": "On n'a jamais parlé de Waldhar. Sa maison est restée fermée tout l'hiver, puis on l'a brûlée au printemps. Ceux qui avaient bu sa tisane ont continué de faire de mauvais rêves pendant des années."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "waldhar_livre"
+       },
+       {
+        "pasDrapeau": "waldhar_rachete"
+       }
+      ]
+     },
+     "t": "Waldhar a été jugé au printemps par les chefs des villages du fleuve. On l'a exilé vers le nord, au-delà des Monts Gris. Personne ne sait ce qu'il est devenu."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "waldhar_enfui"
+       },
+       {
+        "pasDrapeau": "waldhar_rachete"
+       }
+      ]
+     },
+     "t": "On n'a jamais revu Waldhar. Certains disent qu'il est mort dans les fosses, d'autres qu'il marche encore dans la forêt en appelant son fils."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "pasDrapeau": "waldhar_rachete"
+       },
+       {
+        "pasDrapeau": "waldhar_mort"
+       },
+       {
+        "pasDrapeau": "waldhar_livre"
+       },
+       {
+        "pasDrapeau": "waldhar_enfui"
+       }
+      ]
+     },
+     "t": "Waldhar est resté à Haldsted, à soigner les blessés comme si de rien n'était. Personne n'a jamais su. Et quand, des années plus tard, on l'a retrouvé mort dans son lit, un sourire aux lèvres, une lettre adressée à son fils à la main, tout le village a pleuré le bon guérisseur."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
+     "vers": "c8_22"
+    }
+   ]
+  },
+  "c8_22": {
+   "scene": "route",
+   "titre": "Les villages du fleuve",
+   "texte": [
+    {
+     "si": {
+      "drapeau": "corne_sonnee"
+     },
+     "t": "Les fils d'Aldgyth reviennent à Bréholt au début de l'hiver. La tisserande se remet à tisser le jour même, et ne s'arrête plus de toute une semaine."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "garcon_sauve"
+       }
+      ]
+     },
+     "t": "À Saulnaie, le fils de Hereswith raconte à qui veut l'entendre comment on l'a tiré du marais au son d'un sifflet. Il en a fait un lui-même, et il siffle si souvent que tout le village rêve de le noyer."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "garcon_perdu"
+       },
+       {
+        "drapeau": "corne_sonnee"
+       }
+      ]
+     },
+     "t": "À Saulnaie, le fils de Hereswith revient avec les autres. Sa mère le reconnaît de loin, à sa démarche, et court sur la digue à lui en perdre le souffle."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "garcon_perdu"
+       },
+       {
+        "pasDrapeau": "corne_sonnee"
+       }
+      ]
+     },
+     "t": "À Saulnaie, Hereswith attend toujours son fils. Elle a laissé une barque amarrée au bout de la digue, au cas où."
+    },
+    {
+     "si": {
+      "drapeau": "convoi_sauf"
+     },
+     "t": "Tous les rescapés du convoi ont revu leur maison. La meunière de Haldsted a donné à sa quatrième fille, née l'été suivant, un nom qui ressemble au tien."
+    },
+    {
+     "si": {
+      "drapeau": "convoi_seul"
+     },
+     "t": "Des rescapés du convoi que tu avais renvoyés seuls vers le nord, quatre seulement ont revu Haldsted. Le forgeron en faisait partie. Il ne parle jamais du voyage."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "convoi_perdu"
+       },
+       {
+        "drapeau": "corne_sonnee"
+       }
+      ]
+     },
+     "t": "La meunière et ses filles, que tu avais laissées passer sur la piste, sont sorties des fosses avec les autres. Elles ne savent pas que tu étais là, ce jour-là, dans les fougères. Tu ne le leur dis pas."
+    },
+    "Oswin garde sa jambe raide jusqu'à la fin de ses jours. Il dit que c'est la plus belle blessure de sa vie, parce qu'elle lui rappelle la seule fois où il n'a pas eu peur."
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
+     "vers": "c8_23"
+    }
+   ]
+  },
+  "c8_23": {
+   "scene": "camp_elfe",
+   "titre": "Les compagnons et les sages",
+   "texte": [
+    {
+     "si": {
+      "un": [
+       {
+        "drapeau": "compagnon_faelon"
+       },
+       {
+        "drapeau": "faelon_escorte"
+       }
+      ]
+     },
+     "t": "Faelon retourne au royaume du nord de la forêt. Il raconte au roi ce qu'il a vu dans les fosses, et le roi, pour la première fois depuis des années, fait doubler la garde du sud. Chaque printemps, une flèche à l'empennage vert est plantée dans la porte de Haldsted. Personne ne voit jamais qui l'y met."
+    },
+    {
+     "si": {
+      "drapeau": "radagast_trouve"
+     },
+     "t": "Radagast rentre à Rhosgobel sur une charrette tirée par son ours. Il soigne son épaule, et ses grives, et il recommence à oublier de manger. Il passe au village de temps en temps, pour les bêtes malades, et chaque fois il demande de tes nouvelles."
+    },
+    {
+     "si": {
+      "pasDrapeau": "radagast_trouve"
+     },
+     "t": "On ne revoit pas Radagast avant longtemps. Les oiseaux tournent encore au-dessus de sa maison vide tout l'hiver. Puis, au printemps, il y a de nouveau de la fumée à Rhosgobel, et personne ne sait d'où il revient."
+    },
+    {
+     "si": {
+      "drapeau": "gardien_vaincu"
+     },
+     "t": "Un soir de l'hiver, un vieil homme en gris, avec un grand chapeau pointu, s'arrête une nuit à Haldsted. Il te pose beaucoup de questions, et écoute tes réponses avec une attention qui te met mal à l'aise. « Le Nécromancien a fui vers l'Est, dit-il enfin. Il reviendra. Ils reviennent toujours. Mais pas avant longtemps. » Il souffle un rond de fumée qui prend la forme d'un cheval au galop, et il repart avant l'aube."
+    },
+    {
+     "si": {
+      "pasDrapeau": "gardien_vaincu"
+     },
+     "t": "On raconte qu'un vieil homme en gris est entré seul dans Dol Guldur, quelques semaines plus tard, et que le Nécromancien a fui devant lui vers l'Est. Tu ne l'as jamais rencontré."
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
+     "vers": "c8_24"
+    }
+   ]
+  },
+  "c8_24": {
+   "scene": "aube_fin",
+   "titre": "Et toi",
+   "texte": [
+    {
+     "si": {
+      "tous": [
+       {
+        "heros": [
+         "elfe"
+        ]
+       },
+       {
+        "pasDrapeau": "fin_sombre"
+       }
+      ]
+     },
+     "t": "Tu retournes auprès du roi, sous les grands hêtres du nord. Tu lui racontes tout, et il t'écoute sans t'interrompre, ce qui est rare. Mais quelque chose a changé en toi : tu as vu de près la mort des Hommes, leur courage si bref, et tu ne regardes plus jamais l'orée occidentale de la même façon. Tu y retournes souvent. Tu y as des amis, maintenant."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "heros": [
+         "nain"
+        ]
+       },
+       {
+        "pasDrapeau": "fin_sombre"
+       }
+      ]
+     },
+     "t": "Tu remontes enfin vers Erebor, avec ta charge d'outils jamais vendus. Dans les salles de la Montagne, on écoute ton récit, et un vieux maître des runes le grave sur une dalle, entre deux histoires de dragons. Tu as gardé un éclat de pierre noire, réduite en gravier. Les jeunes nains viennent le regarder, en frissonnant, quand ils croient que personne ne les voit."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "heros": [
+         "homme"
+        ]
+       },
+       {
+        "pasDrapeau": "fin_sombre"
+       }
+      ]
+     },
+     "t": "Tu rentres à Bréholt, chez ton père. Eadwin ne te pose pas de questions. Il te sert du pain et du lard, comme le premier soir, et il reste assis à côté de toi pendant que tu manges. Au printemps, les gens du fleuve viennent te demander conseil pour tout et n'importe quoi. Tu n'as jamais voulu être chef. Ils ne t'ont pas demandé ton avis."
+    },
+    {
+     "si": {
+      "tous": [
+       {
+        "heros": [
+         "rodeur"
+        ]
+       },
+       {
+        "pasDrapeau": "fin_sombre"
+       }
+      ]
+     },
+     "t": "Tu ne restes pas. Les tiens ne restent jamais. Un matin de printemps, tu reprends la route de l'Ouest, avec une feuille d'athelas séchée dans un carnet et le nom de chaque village du fleuve dans ta mémoire. Personne ne te remerciera jamais là où tu vas, et personne ne saura ce que tu as fait. C'est ainsi que vivent les rôdeurs. C'est ainsi que tu as choisi de vivre."
+    },
+    {
+     "si": {
+      "drapeau": "fin_sombre"
+     },
+     "t": "Et toi, tu n'es plus là pour le savoir. Tes bottes sont toujours rangées près d'une porte de Haldsted, côte à côte. Personne n'ose les déplacer."
+    },
+    {
+     "si": {
+      "pasDrapeau": "fin_sombre"
+     },
+     "t": "L'Ombre a fui Dol Guldur. Elle ne reviendra pas avant près de quatre siècles. Les sages appelleront ces années la Paix Vigilante. Les gens du fleuve, eux, ont une autre façon de s'en souvenir."
+    },
+    {
+     "si": {
+      "drapeau": "fin_sombre"
+     },
+     "t": "L'Ombre a fui Dol Guldur. Elle ne reviendra pas avant près de quatre siècles. Mais elle n'est pas partie seule."
+    }
+   ],
+   "aiguillage": [
+    {
+     "si": {
+      "drapeau": "fin_vraie"
+     },
+     "vers": "c8_f_vraie"
+    },
+    {
+     "si": {
+      "drapeau": "fin_glorieuse"
+     },
+     "vers": "c8_f_glorieuse"
+    },
+    {
+     "si": {
+      "drapeau": "fin_sombre"
+     },
+     "vers": "c8_f_sombre"
+    },
+    {
+     "vers": "c8_f_amere"
+    }
+   ]
+  },
+  "c8_f_vraie": {
+   "scene": "aube_fin",
+   "texte": [
+    "Ils donnent ton nom à leurs fils pendant des générations."
+   ],
+   "fin": "histoire",
+   "finNom": "Vraie fin"
+  },
+  "c8_f_glorieuse": {
+   "scene": "aube_fin",
+   "texte": [
+    "Ils t'appellent celui qui a ramené les dormeurs."
+   ],
+   "fin": "histoire",
+   "finNom": "Fin glorieuse"
+  },
+  "c8_f_amere": {
+   "scene": "aube_fin",
+   "texte": [
+    "Ils se souviennent surtout des sabots rangés près des portes qui attendent encore."
+   ],
+   "fin": "histoire",
+   "finNom": "Fin amère"
+  },
+  "c8_f_sombre": {
+   "scene": "lisiere",
+   "texte": [
+    "Ils parlent de toi tout bas, et jamais la nuit."
    ],
    "fin": "histoire",
    "finNom": "Fin sombre"
