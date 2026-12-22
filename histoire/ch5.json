@@ -230,11 +230,27 @@
    "texte": [
     "Un jeune garçon, le bras en écharpe, te raconte la nuit d'une voix hachée. Le chant. Les dormeurs qui sortent. Les orques derrière la palissade, qui attendaient.",
     "« Et la petite porte sud était ouverte, dit-il. Quelqu'un avait levé la barre avant même que le chant commence. Je l'ai vu de la tour. Quelqu'un avec un panier. »",
-    "Il ne sait pas qui. Il faisait trop sombre."
+    "Il ne sait pas qui. Il faisait trop sombre.",
+    {
+     "si": {
+      "heros": [
+       "homme"
+      ]
+     },
+     "t": "Puis il hésite, baisse la voix. « À toi, je peux le dire. Le panier, il était tressé en osier rouge. Il n'y a qu'un homme au village qui a un panier comme ça. » Il ne dit pas le nom. Il n'a pas besoin."
+    }
    ],
    "effets": [
     {
      "drapeau": "temoin_panier"
+    },
+    {
+     "si": {
+      "heros": [
+       "homme"
+      ]
+     },
+     "indice": "visites_waldhar"
     }
    ],
    "choix": [
@@ -249,7 +265,15 @@
    "titre": "Chez Waldhar",
    "texte": [
     "La maison du guérisseur est vide, et la marmite froide. Les bottes d'herbes pendent toujours au plafond.",
-    "Tu fouilles vite. Sous le lit, un coffre de bois clair, fermé par un simple loquet. Sur l'étagère du fond, des bocaux d'herbes sèches, dont un, plus grand que les autres, plein d'une plante grise aux petites fleurs violettes."
+    "Tu fouilles vite. Sous le lit, un coffre de bois clair, fermé par un simple loquet. Sur l'étagère du fond, des bocaux d'herbes sèches, dont un, plus grand que les autres, plein d'une plante grise aux petites fleurs violettes.",
+    {
+     "si": {
+      "heros": [
+       "elfe"
+      ]
+     },
+     "t": "L'odeur te prend à la gorge dès le seuil : la même plante amère que dans les bols de Berengar. Elle n'a rien à faire dans une maison de guérisseur."
+    }
    ],
    "choix": [
     {
@@ -268,7 +292,15 @@
     "Dans le coffre, soigneusement pliés, des vêtements d'enfant. Une paire de petits souliers. Une mèche de cheveux clairs nouée d'un fil rouge. Et une liasse de lettres, toutes de l'écriture de Waldhar, toutes commençant par les mêmes mots : « Mon fils ».",
     "Tu en lis une, la plus récente.",
     "« Mon fils, mon Aldric. Il m'a parlé encore cette nuit, dans le rêve. Il dit que c'est bientôt. Encore quelques-uns, et il te rendra à moi. Je sais ce que je fais. Je sais ce que ça coûte. Je le ferais mille fois. »",
-    "Au fond du coffre, sous les lettres, une carte du fleuve couverte de petits points noirs."
+    "Au fond du coffre, sous les lettres, une carte du fleuve couverte de petits points noirs.",
+    {
+     "si": {
+      "heros": [
+       "nain"
+      ]
+     },
+     "t": "Sous le coffre, ta main rencontre un sac de toile lourd. Des pierres noires, une dizaine, gravées en spirale. Tu reconnaîtrais ces runes tordues entre mille."
+    }
    ],
    "effets": [
     {
@@ -276,6 +308,14 @@
     },
     {
      "objet": "lettres_aldric"
+    },
+    {
+     "si": {
+      "heros": [
+       "nain"
+      ]
+     },
+     "indice": "pierre_noire"
     }
    ],
    "choix": [

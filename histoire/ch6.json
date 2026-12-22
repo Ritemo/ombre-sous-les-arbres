@@ -299,7 +299,7 @@
    "choix": [
     {
      "t": "Traverser enfin et repartir",
-     "vers": "c6_040"
+     "vers": "c6_035"
     }
    ]
   },
@@ -346,7 +346,7 @@
    "choix": [
     {
      "t": "Repartir",
-     "vers": "c6_040"
+     "vers": "c6_035"
     }
    ]
   },
@@ -358,7 +358,7 @@
    "choix": [
     {
      "t": "Repartir",
-     "vers": "c6_040"
+     "vers": "c6_035"
     }
    ]
   },
@@ -965,6 +965,281 @@
     {
      "t": "Continuer",
      "vers": "c6_023"
+    }
+   ]
+  },
+  "c6_035": {
+   "scene": "sentier",
+   "titre": "Le bivouac",
+   "texte": [
+    "La nuit tombe d'un coup sous les arbres. Tu allumes un feu minuscule au creux d'un rocher, là où on ne le verra pas de loin. Autour, la forêt craque, respire, chuchote.",
+    {
+     "si": {
+      "drapeau": "compagnon_hilde"
+     },
+     "t": "Hilde s'assoit en face de toi, les genoux sous le menton, et regarde les flammes."
+    },
+    "Tu as le temps de faire une chose ou deux avant de dormir."
+   ],
+   "choix": [
+    {
+     "t": "Parler avec Hilde",
+     "vers": "c6_036",
+     "montrer": {
+      "tous": [
+       {
+        "drapeau": "compagnon_hilde"
+       },
+       {
+        "pasVisite": "c6_036"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Écouter ce que disent les arbres",
+     "vers": "c6_037",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "elfe"
+        ]
+       },
+       {
+        "pasVisite": "c6_037"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Examiner la vieille borne de pierre à moitié enterrée près du feu",
+     "vers": "c6_038",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "nain"
+        ]
+       },
+       {
+        "pasVisite": "c6_038"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Faire le tour du bivouac et lire les traces",
+     "vers": "c6_039",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "rodeur"
+        ]
+       },
+       {
+        "pasVisite": "c6_039"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Fouiller la cabane de trappeur aperçue avant la nuit",
+     "vers": "c6_039b",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "homme"
+        ]
+       },
+       {
+        "pasVisite": "c6_039b"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Monter la garde toute la nuit",
+     "vers": "c6_039c",
+     "montrer": {
+      "pasVisite": "c6_039c"
+     }
+    },
+    {
+     "t": "Dormir",
+     "vers": "c6_040"
+    }
+   ]
+  },
+  "c6_036": {
+   "scene": "sentier",
+   "texte": [
+    "Hilde parle longtemps, cette nuit-là, plus qu'elle n'a parlé depuis Haldsted. De son père, emporté par un sanglier quand elle avait douze ans. De la façon dont elle a appris à tirer seule, pour nourrir Ewald. De la peur qu'elle a, tout le temps, et qu'elle cache derrière son arc.",
+    "« Si on ne le retrouve pas, dit-elle enfin, je ne sais pas ce que je ferai. » Elle te regarde. « Mais je suis contente de ne pas être seule ici. »",
+    "Elle s'endort avant toi, la main sur son arc."
+   ],
+   "effets": [
+    {
+     "drapeau": "lien_hilde"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir près du feu",
+     "vers": "c6_035"
+    }
+   ]
+  },
+  "c6_037": {
+   "scene": "sentier",
+   "texte": [
+    "Tu poses la main sur le tronc d'un vieux chêne et tu attends que la sève te parle. Les arbres du sud sont malades, et leurs voix sont lentes, pleines de colère.",
+    "Ils parlent d'un marcheur pâle qui ne laisse pas de traces, qui ne mange pas et ne dort pas, et devant qui même les araignées se cachent. Ils disent qu'il se tient toujours dos à la lumière, et qu'il frémit quand le vent porte le cri des oiseaux.",
+    "Tu retiens chaque mot."
+   ],
+   "effets": [
+    {
+     "drapeau": "info_gardien"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir près du feu",
+     "vers": "c6_035"
+    }
+   ]
+  },
+  "c6_038": {
+   "scene": "sentier",
+   "texte": [
+    "La borne est taillée dans un granit que tu reconnais : celui des Monts de Fer. Des runes de ton peuple y sont gravées, usées par les siècles. « Route des marchands d'Erebor. Cache à trois pas vers le levant. »",
+    "À trois pas vers le levant, sous une dalle couverte de mousse, tu trouves un coffret de fer rouillé. À l'intérieur, enveloppées dans de la toile cirée, des galettes de voyage naines, dures comme la pierre et toujours mangeables, et une corde de chanvre en parfait état.",
+    "Quelqu'un de chez toi est passé par ici, il y a très longtemps, et a pensé à ceux qui viendraient après."
+   ],
+   "effets": [
+    {
+     "provisions": 2
+    },
+    {
+     "objet": "corde"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir près du feu",
+     "vers": "c6_035"
+    }
+   ]
+  },
+  "c6_039": {
+   "scene": "sentier",
+   "texte": [
+    "Autour du bivouac, la mousse raconte des histoires. Des pas d'orques, beaucoup, tous dans le même sens. Et au milieu, des traces de pieds nus, si nombreuses qu'elles ont creusé un sentier.",
+    "Tu remarques autre chose : les orques font une halte à moins d'une lieue d'ici, chaque nuit, au même endroit, pour laisser souffler les dormeurs. Si tu pars avant l'aube, tu peux arriver avant eux."
+   ],
+   "effets": [
+    {
+     "drapeau": "avance"
+    },
+    {
+     "retirerDrapeau": "retard"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir près du feu",
+     "vers": "c6_035"
+    }
+   ]
+  },
+  "c6_039b": {
+   "scene": "hutte_nuit",
+   "texte": [
+    "La cabane est celle d'un trappeur de Bréholt : tu reconnais la marque du clan de ton père gravée au-dessus de la porte. Elle est vide depuis des semaines, mais le toit tient, et il reste du bois sec près de l'âtre.",
+    "Tu y dors au chaud, pour la première fois depuis Haldsted, sous des peaux qui sentent le chez-toi."
+   ],
+   "effets": [
+    {
+     "soinComplet": true
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir près du feu",
+     "vers": "c6_035"
+    }
+   ]
+  },
+  "c6_039c": {
+   "scene": "sentier",
+   "texte": [
+    "Tu restes éveillé toute la nuit, adossé au rocher, ta lame sur les genoux.",
+    "Vers le milieu de la nuit, une voix murmure ton nom, tout près, dans les fougères. Il n'y a personne. Elle recommence, plus douce. Elle te dit que tu es fatigué, que tu pourrais poser ton arme, que tout serait plus simple."
+   ],
+   "choix": [
+    {
+     "t": "Ne pas l'écouter (test d'Espoir)",
+     "vers": "c6_039d"
+    }
+   ]
+  },
+  "c6_039d": {
+   "scene": "sentier",
+   "texte": [
+    "Tu serres les dents et fixes les braises."
+   ],
+   "test": {
+    "carac": "espoir",
+    "mod": 0,
+    "reussite": "c6_039e",
+    "echec": "c6_039f"
+   }
+  },
+  "c6_039e": {
+   "scene": "sentier",
+   "texte": [
+    "La voix finit par se taire, à l'aube, comme déçue. Tu as tenu. Tu te sens plus solide, et étrangement léger, comme après une fièvre."
+   ],
+   "effets": [
+    {
+     "ombre": -1
+    },
+    {
+     "vigueur": -1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir au matin",
+     "vers": "c6_040"
+    }
+   ]
+  },
+  "c6_039f": {
+   "scene": "sentier",
+   "texte": [
+    "Tu ne sais plus quand tu as cessé de lutter. Tu te réveilles à l'aube, ta lame tombée dans la mousse, avec le sentiment très net que quelqu'un a fouillé dans tes pensées pendant que tu dormais."
+   ],
+   "effets": [
+    {
+     "ombre": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Repartir au matin",
+     "vers": "c6_040"
     }
    ]
   }

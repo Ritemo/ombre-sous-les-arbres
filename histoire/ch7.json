@@ -291,6 +291,70 @@
    ],
    "choix": [
     {
+     "t": "Observer la ronde des gardes dans la pénombre",
+     "vers": "c7_020a",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "elfe"
+        ]
+       },
+       {
+        "pasVisite": "c7_020a"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Lire les marques des mineurs sur les parois",
+     "vers": "c7_020b",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "nain"
+        ]
+       },
+       {
+        "pasVisite": "c7_020b"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Suivre les traces des orques jusqu'à la source du chant",
+     "vers": "c7_020c",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "rodeur"
+        ]
+       },
+       {
+        "pasVisite": "c7_020c"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Écouter les dormeurs : certains parlent dans leur sommeil",
+     "vers": "c7_020d",
+     "montrer": {
+      "tous": [
+       {
+        "heros": [
+         "homme"
+        ]
+       },
+       {
+        "pasVisite": "c7_020d"
+       }
+      ]
+     }
+    },
+    {
      "t": "Chercher ceux que tu es venu chercher",
      "vers": "c7_021"
     }
@@ -381,6 +445,20 @@
      "raison": "Ton cœur est trop assombri",
      "montrer": {
       "drapeau": "retard"
+     }
+    },
+    {
+     "t": "Prendre le puits des anciens mineurs pour descendre",
+     "vers": "c7_024b",
+     "montrer": {
+      "tous": [
+       {
+        "drapeau": "retard"
+       },
+       {
+        "drapeau": "raccourci"
+       }
+      ]
      }
     },
     {
@@ -660,7 +738,18 @@
    "titre": "La corne",
    "texte": [
     "Tu montes sur un tas de déblais, au milieu de la grande galerie, là où toutes les fosses se rejoignent. Tu sors la corne de Vidugavia de sous ton manteau.",
-    "Un orque te voit et pousse un cri. D'autres se retournent.",
+    {
+     "si": {
+      "drapeau": "rondes_connues"
+     },
+     "t": "Tu as attendu le moment exact où personne ne regardait la galerie centrale. Personne ne t'arrêtera avant que tu aies soufflé."
+    },
+    {
+     "si": {
+      "pasDrapeau": "rondes_connues"
+     },
+     "t": "Un orque te voit et pousse un cri. D'autres se retournent."
+    },
     "Tu prends une grande inspiration, et tu souffles."
    ],
    "choix": [
@@ -875,11 +964,17 @@
        },
        {
         "objet": "epee_roi"
+       },
+       {
+        "drapeau": "info_gardien"
+       },
+       {
+        "drapeau": "pierre_maitresse_brisee"
        }
       ]
      },
      "mod": 1,
-     "texte": "La flamme et la vieille lame le font reculer : +1 de Force."
+     "texte": "Tu connais sa faiblesse, et il le sent : +1 de Force."
     },
     "victoire": "c7_050"
    }
@@ -976,6 +1071,85 @@
    "choix": [
     {
      "t": "Descendre",
+     "vers": "c7_020"
+    }
+   ]
+  },
+  "c7_020a": {
+   "scene": "fosses",
+   "texte": [
+    "Dans le noir, tes yeux voient ce que les orques croient caché. Les gardes tournent en rond, toujours dans le même ordre, et il y a, à chaque tour, un long moment où la galerie centrale n'est surveillée par personne.",
+    "C'est là qu'il faudra sonner la corne. Au moment où ils ne regardent pas."
+   ],
+   "effets": [
+    {
+     "drapeau": "rondes_connues"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
+     "vers": "c7_020"
+    }
+   ]
+  },
+  "c7_020b": {
+   "scene": "fosses",
+   "texte": [
+    "Les orques ne savent pas creuser. Ce sont des dormeurs qui ont percé ces galeries, au hasard, et la roche s'en plaint : tu entends ses craquements, tu lis ses fissures.",
+    "Mais il y a aussi, ici et là, de vieilles marques. Des marques de mineurs, très anciennes, faites par les tiens avant que la Colline ne devienne mauvaise. Elles indiquent un puits de descente, dissimulé derrière un éboulis, qui mène droit aux galeries profondes."
+   ],
+   "effets": [
+    {
+     "drapeau": "raccourci"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
+     "vers": "c7_020"
+    }
+   ]
+  },
+  "c7_020c": {
+   "scene": "donjon",
+   "texte": [
+    "Les traces des orques mènent à une salle ronde, creusée sous la tour. Au centre, sur un socle, une pierre noire grosse comme un tonneau, gravée de spirales qui semblent tourner. C'est d'elle que part le chant ; les autres ne font que répéter.",
+    "Deux orques la gardent, assoupis. Tu te glisses derrière eux, tu poses les deux mains sur la pierre glacée et tu pousses de toutes tes forces. Elle bascule de son socle et se fend en deux sur le sol avec un cri qui te vrille les tympans.",
+    "Les orques se réveillent trop tard. Tu es déjà reparti dans l'ombre. Le chant, partout dans les fosses, a faibli d'un coup, comme une bougie dans un courant d'air."
+   ],
+   "effets": [
+    {
+     "drapeau": "pierre_maitresse_brisee"
+    },
+    {
+     "ombre": -1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
+     "vers": "c7_020"
+    }
+   ]
+  },
+  "c7_020d": {
+   "scene": "fosses",
+   "texte": [
+    "Tu te glisses parmi les dormeurs, l'oreille tendue. La plupart creusent en silence. Mais certains murmurent, des mots sans suite, des noms. Un vieil homme répète sans arrêt : « en bas, en bas, le garçon blond, en bas ». Une femme chante, tout bas, une berceuse du fleuve.",
+    "Et soudain, une voix que tu connais. Ton cousin Berengar, une hotte sur le dos, qui passe à côté de toi en murmurant ton nom, encore et encore, comme s'il t'attendait."
+   ],
+   "effets": [
+    {
+     "drapeau": "indices_fosses"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
      "vers": "c7_020"
     }
    ]
