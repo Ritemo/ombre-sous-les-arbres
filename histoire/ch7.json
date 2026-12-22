@@ -129,6 +129,19 @@
      }
     },
     {
+     "t": "Montrer de l'argent à un orque isolé, au bas de la rampe",
+     "vers": "c7_010b",
+     "condition": {
+      "piecesMin": 4
+     },
+     "raison": "Il te faudrait au moins 4 pièces",
+     "effets": [
+      {
+       "toutesPieces": true
+      }
+     ]
+    },
+    {
      "t": "Descendre par le puits d'aération avec ta corde",
      "vers": "c7_013",
      "condition": {
@@ -951,6 +964,19 @@
     {
      "t": "Revenir dans la grande galerie",
      "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_010b": {
+   "scene": "colline_sorcellerie",
+   "texte": [
+    "Un orque monte la garde seul au bas de la rampe, loin des autres. Tu fais tinter ta bourse dans l'ombre. Il tourne la tête, hésite, regarde autour de lui.",
+    "« Personne ne paie, ici, grogne-t-il en empochant tout. Personne. » Il se retourne vers la forêt, ostensiblement, pendant que tu te glisses derrière lui dans la rampe."
+   ],
+   "choix": [
+    {
+     "t": "Descendre",
+     "vers": "c7_020"
     }
    ]
   }

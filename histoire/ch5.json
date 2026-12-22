@@ -125,40 +125,80 @@
      }
     },
     {
+     "t": "Relier les indices dans ton carnet",
+     "vers": "c5_012",
+     "condition": {
+      "indicesMin": {
+       "liste": [
+        "pieds_nus",
+        "bols",
+        "chant",
+        "visites_waldhar",
+        "pierre_noire",
+        "orques",
+        "son_pur",
+        "silhouette_pale",
+        "breuvage",
+        "aldric",
+        "carte_points"
+       ],
+       "n": 3
+      }
+     },
+     "raison": "Il te faudrait au moins trois indices",
+     "montrer": {
+      "pasVisite": "c5_012"
+     }
+    },
+    {
+     "t": "Passer chez Bertha, la vieille herboriste",
+     "vers": "c5_011",
+     "montrer": {
+      "pasVisite": "c5_011"
+     }
+    },
+    {
      "t": "Confronter Waldhar devant tout le monde",
      "vers": "c5_030",
      "condition": {
-      "tous": [
+      "un": [
        {
-        "indicesMin": {
-         "liste": [
-          "visites_waldhar",
-          "pierre_noire",
-          "bols",
-          "breuvage",
-          "aldric",
-          "carte_points",
-          "chant"
-         ],
-         "n": 4
-        }
-       },
-       {
-        "un": [
+        "tous": [
          {
-          "indice": "visites_waldhar"
+          "indicesMin": {
+           "liste": [
+            "visites_waldhar",
+            "pierre_noire",
+            "bols",
+            "breuvage",
+            "aldric",
+            "carte_points",
+            "chant"
+           ],
+           "n": 4
+          }
          },
          {
-          "indice": "carte_points"
-         },
-         {
-          "drapeau": "preuve_waldhar"
+          "un": [
+           {
+            "indice": "visites_waldhar"
+           },
+           {
+            "indice": "carte_points"
+           },
+           {
+            "drapeau": "preuve_waldhar"
+           }
+          ]
          }
         ]
+       },
+       {
+        "drapeau": "deduction_faite"
        }
       ]
      },
-     "raison": "Il te faudrait plus de preuves contre lui"
+     "raison": "Il te faudrait plus de preuves, ou relier tes indices"
     },
     {
      "t": "Te préparer à partir sur les traces des disparus",
@@ -380,6 +420,14 @@
       "drapeau": "waldhar_enfouit"
      },
      "raison": "Il faudrait l'avoir vu de tes yeux"
+    },
+    {
+     "t": "Lui dérouler ce que tu as compris, pièce par pièce",
+     "vers": "c5_031",
+     "condition": {
+      "drapeau": "deduction_faite"
+     },
+     "raison": "Il faudrait avoir relié tes indices"
     },
     {
      "t": "Insister sans preuve",
@@ -785,7 +833,7 @@
    "titre": "Le départ",
    "texte": [
     "À l'aube, Oswin te fait appeler. Il tient debout, appuyé sur une canne.",
-    "« Ce que tu as fait ici, aucun de nous n'aurait su le faire. Maintenant, va les chercher. » Il te remet un sac de provisions, et une torche neuve.",
+    "« Ce que tu as fait ici, aucun de nous n'aurait su le faire. Maintenant, va les chercher. » Il te remet un sac de provisions, une torche neuve, et une bourse : « Tu en auras besoin plus que nous. »",
     {
      "si": {
       "drapeau": "waldhar_rachete"
@@ -799,6 +847,9 @@
     },
     {
      "objet": "torche"
+    },
+    {
+     "pieces": 4
     }
    ],
    "choix": [
@@ -871,6 +922,290 @@
     "Quelque part devant, à des jours de marche, la Colline de la Sorcellerie t'attend."
    ],
    "fin": "chapitre"
+  },
+  "c5_011": {
+   "scene": "hutte",
+   "titre": "Bertha",
+   "texte": [
+    "Bertha l'herboriste vit à l'autre bout du village, dans une maison qui sent le thym et la fumée. Elle n'a jamais aimé Waldhar, dit-elle. « Trop gentil. Les gens trop gentils, il faut toujours se demander ce qu'ils cachent. »",
+    "Elle vend ce qu'elle a, et elle ne fait pas crédit."
+   ],
+   "choix": [
+    {
+     "t": "Une fiole d'éveil, qui défait les tisanes qui endorment (3 pièces)",
+     "vers": "c5_011",
+     "condition": {
+      "piecesMin": 3
+     },
+     "raison": "Il te faudrait 3 pièces",
+     "effets": [
+      {
+       "pieces": -3
+      },
+      {
+       "retirerDrapeau": "a_bu"
+      },
+      {
+       "ombre": -1
+      },
+      {
+       "drapeau": "achat_fiole"
+      }
+     ],
+     "montrer": {
+      "pasDrapeau": "achat_fiole"
+     }
+    },
+    {
+     "t": "Deux provisions (1 pièce)",
+     "vers": "c5_011",
+     "condition": {
+      "piecesMin": 1
+     },
+     "raison": "Il te faudrait 1 pièce",
+     "effets": [
+      {
+       "pieces": -1
+      },
+      {
+       "provisions": 2
+      },
+      {
+       "drapeau": "achat_c5"
+      }
+     ],
+     "montrer": {
+      "pasDrapeau": "achat_c5"
+     }
+    },
+    {
+     "t": "Une corde (2 pièces)",
+     "vers": "c5_011",
+     "condition": {
+      "piecesMin": 2
+     },
+     "raison": "Il te faudrait 2 pièces",
+     "effets": [
+      {
+       "pieces": -2
+      },
+      {
+       "objet": "corde"
+      }
+     ],
+     "montrer": {
+      "pasObjet": "corde"
+     }
+    },
+    {
+     "t": "La remercier et repartir",
+     "vers": "c5_010"
+    }
+   ]
+  },
+  "c5_012": {
+   "scene": "halle",
+   "titre": "Le carnet",
+   "texte": [
+    "Tu t'assieds dans un coin de la halle, ton carnet ouvert sur les genoux, et tu relis tout depuis le début. Les pieds nus. Les bols. Le chant. Les pierres. Il faut que ça tienne ensemble.",
+    "Si tu te trompes, tu accuseras un innocent. Si tu as raison, tu sauras exactement quoi dire."
+   ],
+   "choix": [
+    {
+     "t": "Commencer",
+     "vers": "c5_012a"
+    }
+   ]
+  },
+  "c5_012a": {
+   "scene": "halle",
+   "titre": "Le carnet",
+   "texte": [
+    "Première question : qu'avaient en commun tous ceux qui sont partis ?"
+   ],
+   "choix": [
+    {
+     "t": "Ils habitaient tous près de la forêt",
+     "vers": "c5_012b",
+     "effets": []
+    },
+    {
+     "t": "Ils avaient tous bu le même breuvage, les jours d'avant",
+     "vers": "c5_012b",
+     "effets": [
+      {
+       "drapeau": "ok_c5_012a"
+      }
+     ]
+    },
+    {
+     "t": "Ils étaient tous jeunes et forts",
+     "vers": "c5_012b",
+     "effets": []
+    }
+   ]
+  },
+  "c5_012b": {
+   "scene": "halle",
+   "titre": "Le carnet",
+   "texte": [
+    "Deuxième question : qui leur donnait ce breuvage ?"
+   ],
+   "choix": [
+    {
+     "t": "Les orques, qui rôdaient la nuit",
+     "vers": "c5_012c",
+     "effets": []
+    },
+    {
+     "t": "Bertha, l'herboriste",
+     "vers": "c5_012c",
+     "effets": []
+    },
+    {
+     "t": "Waldhar, le guérisseur",
+     "vers": "c5_012c",
+     "effets": [
+      {
+       "drapeau": "ok_c5_012b"
+      }
+     ]
+    }
+   ]
+  },
+  "c5_012c": {
+   "scene": "halle",
+   "titre": "Le carnet",
+   "texte": [
+    "Troisième question : comment le chant trouve-t-il ceux qui ont bu ?"
+   ],
+   "choix": [
+    {
+     "t": "Par les pierres noires enterrées près des villages",
+     "vers": "c5_012d",
+     "effets": [
+      {
+       "drapeau": "ok_c5_012c"
+      }
+     ]
+    },
+    {
+     "t": "Par la voix d'un sorcier caché dans les roseaux",
+     "vers": "c5_012d",
+     "effets": []
+    },
+    {
+     "t": "Par la pleine lune",
+     "vers": "c5_012d",
+     "effets": []
+    }
+   ]
+  },
+  "c5_012d": {
+   "scene": "halle",
+   "titre": "Le carnet",
+   "texte": [
+    "Dernière question : pourquoi un homme si bon ferait-il une chose pareille ?"
+   ],
+   "choix": [
+    {
+     "t": "Pour qu'on lui rende son fils mort",
+     "vers": "c5_013",
+     "effets": [
+      {
+       "drapeau": "ok_c5_012d"
+      }
+     ],
+     "montrer": {
+      "indice": "aldric"
+     }
+    },
+    {
+     "t": "Pour l'or des orques",
+     "vers": "c5_013",
+     "effets": []
+    },
+    {
+     "t": "Par folie pure",
+     "vers": "c5_013",
+     "effets": []
+    },
+    {
+     "t": "Tu ne le sais pas encore",
+     "vers": "c5_013",
+     "effets": [],
+     "montrer": {
+      "pasIndice": "aldric"
+     }
+    }
+   ]
+  },
+  "c5_013": {
+   "scene": "halle",
+   "texte": [
+    "Tu refermes le carnet."
+   ],
+   "aiguillage": [
+    {
+     "si": {
+      "tous": [
+       {
+        "drapeau": "ok_c5_012a"
+       },
+       {
+        "drapeau": "ok_c5_012b"
+       },
+       {
+        "drapeau": "ok_c5_012c"
+       }
+      ]
+     },
+     "vers": "c5_014"
+    },
+    {
+     "vers": "c5_014b"
+    }
+   ]
+  },
+  "c5_014": {
+   "scene": "halle",
+   "texte": [
+    "Tout se tient. Le breuvage qui ouvre l'oreille, les pierres qui chantent, l'homme qui va de maison en maison, son panier au bras, trois jours avant. Tu n'as plus besoin d'autres preuves : tu sais.",
+    {
+     "si": {
+      "indice": "aldric"
+     },
+     "t": "Et tu sais pourquoi. C'est peut-être le plus terrible."
+    },
+    "Quand tu relèves la tête, Waldhar te regarde depuis l'autre bout de la halle. Il a compris que tu as compris."
+   ],
+   "effets": [
+    {
+     "drapeau": "deduction_faite"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir à tes réflexions",
+     "vers": "c5_010"
+    }
+   ]
+  },
+  "c5_014b": {
+   "scene": "halle",
+   "texte": [
+    "Quelque chose ne colle pas. Tu relis, tu ratures, tu recommences, et plus tu cherches, plus les pièces refusent de s'emboîter. Tu as peut-être fait fausse route quelque part.",
+    "Il te faudra des preuves, de vraies preuves, avant d'accuser qui que ce soit."
+   ],
+   "choix": [
+    {
+     "t": "Revenir à tes réflexions",
+     "vers": "c5_010"
+    }
+   ]
   }
  }
 }

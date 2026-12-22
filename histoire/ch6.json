@@ -164,6 +164,19 @@
      "vers": "c6_021"
     },
     {
+     "t": "Leur jeter ta bourse sur le chemin et disparaître pendant qu'ils se battent pour les pièces",
+     "vers": "c6_020b",
+     "condition": {
+      "piecesMin": 3
+     },
+     "raison": "Il te faudrait au moins 3 pièces",
+     "effets": [
+      {
+       "toutesPieces": true
+      }
+     ]
+    },
+    {
      "t": "Leur tendre une embuscade",
      "vers": "c6_022"
     }
@@ -626,6 +639,11 @@
      "t": "Les secouer un par un, les appeler par leur nom",
      "vers": "c6_054"
     }
+   ],
+   "effets": [
+    {
+     "pieces": 3
+    }
    ]
   },
   "c6_053": {
@@ -936,6 +954,19 @@
     }
    ],
    "fin": "chapitre"
+  },
+  "c6_020b": {
+   "scene": "sentier",
+   "texte": [
+    "La bourse tombe au milieu de la piste avec un tintement. Les orques s'arrêtent net. Puis ils se jettent dessus tous en même temps, en se griffant et en s'insultant dans leur langue de rouille.",
+    "Le temps qu'ils se mettent d'accord sur le partage, tu es loin."
+   ],
+   "choix": [
+    {
+     "t": "Continuer",
+     "vers": "c6_023"
+    }
+   ]
   }
  }
 }

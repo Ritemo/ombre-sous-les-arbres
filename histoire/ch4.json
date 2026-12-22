@@ -72,7 +72,7 @@
    "choix": [
     {
      "t": "Repartir au matin",
-     "vers": "c4_010"
+     "vers": "c4_005"
     }
    ]
   },
@@ -90,7 +90,7 @@
    "choix": [
     {
      "t": "Repartir au matin",
-     "vers": "c4_010"
+     "vers": "c4_005"
     }
    ]
   },
@@ -966,12 +966,17 @@
   "c4_056": {
    "scene": "lisiere",
    "texte": [
-    "Le chef de l'Œil blanc tombe. Les autres s'enfuient vers le sud, vers la forêt, pour porter la nouvelle. Le Pâle saura que la corne a quitté le tertre. Mais il ne l'a pas."
+    "Le chef de l'Œil blanc tombe. Les autres s'enfuient vers le sud, vers la forêt, pour porter la nouvelle. Le Pâle saura que la corne a quitté le tertre. Mais il ne l'a pas. Dans la bourse du chef, trois pièces d'argent."
    ],
    "choix": [
     {
      "t": "Continuer vers le fleuve",
      "vers": "c4_060"
+    }
+   ],
+   "effets": [
+    {
+     "pieces": 3
     }
    ]
   },
@@ -1017,6 +1022,97 @@
     {
      "t": "Lui dire la vérité",
      "vers": "c4_040"
+    }
+   ]
+  },
+  "c4_005": {
+   "scene": "route",
+   "titre": "Le chaudronnier",
+   "texte": [
+    "Au matin, sur le chemin de la lande, tu croises un nain chaudronnier qui pousse une brouette chargée de casseroles, de cordes et de lanternes. Il remonte vers les Monts de Fer, et il n'a pas l'air de craindre grand-chose.",
+    {
+     "si": {
+      "heros": [
+       "nain"
+      ]
+     },
+     "t": "Il te salue dans votre langue, ravi. « Un cousin ! Pour toi, je fais un prix. Enfin, presque. »"
+    },
+    {
+     "si": {
+      "heros": [
+       "elfe",
+       "homme",
+       "rodeur"
+      ]
+     },
+     "t": "« Tout se vend, tout s'achète, grogne-t-il. Même au bout du monde. »"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Acheter une corde (2 pièces)",
+     "vers": "c4_005",
+     "condition": {
+      "piecesMin": 2
+     },
+     "raison": "Il te faudrait 2 pièces",
+     "effets": [
+      {
+       "pieces": -2
+      },
+      {
+       "objet": "corde"
+      }
+     ],
+     "montrer": {
+      "pasObjet": "corde"
+     }
+    },
+    {
+     "t": "Acheter une torche (1 pièce)",
+     "vers": "c4_005",
+     "condition": {
+      "piecesMin": 1
+     },
+     "raison": "Il te faudrait 1 pièce",
+     "effets": [
+      {
+       "pieces": -1
+      },
+      {
+       "objet": "torche"
+      }
+     ],
+     "montrer": {
+      "pasObjet": "torche"
+     }
+    },
+    {
+     "t": "Acheter deux provisions (1 pièce)",
+     "vers": "c4_005",
+     "condition": {
+      "piecesMin": 1
+     },
+     "raison": "Il te faudrait 1 pièce",
+     "effets": [
+      {
+       "pieces": -1
+      },
+      {
+       "provisions": 2
+      },
+      {
+       "drapeau": "achat_c4"
+      }
+     ],
+     "montrer": {
+      "pasDrapeau": "achat_c4"
+     }
+    },
+    {
+     "t": "Le saluer et reprendre la route",
+     "vers": "c4_010"
     }
    ]
   }

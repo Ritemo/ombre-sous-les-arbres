@@ -162,6 +162,26 @@
      }
     },
     {
+     "t": "Glisser deux pièces au plus vieux des gardes",
+     "vers": "c2_021",
+     "condition": {
+      "piecesMin": 2
+     },
+     "raison": "Il te faudrait 2 pièces",
+     "effets": [
+      {
+       "pieces": -2
+      }
+     ],
+     "montrer": {
+      "heros": [
+       "elfe",
+       "nain",
+       "rodeur"
+      ]
+     }
+    },
+    {
      "t": "Les convaincre de te laisser entrer (test d'Espoir)",
      "vers": "c2_020b",
      "montrer": {
@@ -499,11 +519,14 @@
    "scene": "route",
    "texte": [
     "Le grand orque s'effondre dans la boue. Les autres hésitent, puis s'enfuient dans la brume en hurlant.",
-    "Sur le bouclier du mort, un œil sans paupière, peint en blanc sur fond noir. Dans sa bourse, rien qu'une lanière de cuir et quelques dents. Ils ne pillent pas. Ils ne volent rien. Alors que font-ils là ?"
+    "Sur le bouclier du mort, un œil sans paupière, peint en blanc sur fond noir. Dans sa bourse, une lanière de cuir, quelques dents et deux pièces d'argent volées on ne sait où. Ils ne pillent pas. Ils ne volent rien. Alors que font-ils là ?"
    ],
    "effets": [
     {
      "indice": "orques"
+    },
+    {
+     "pieces": 2
     }
    ],
    "choix": [
@@ -1331,6 +1354,12 @@
       "drapeau": "garcon_sauve"
      },
      "soinComplet": true
+    },
+    {
+     "si": {
+      "drapeau": "garcon_sauve"
+     },
+     "pieces": 3
     }
    ],
    "choix": [
