@@ -132,48 +132,57 @@ function changerGravure(box, cle){
 // Personnages en ombres chinoises, avec un liseré de lumière lunaire. Un viewBox haut pour les gens, large pour les bêtes.
 const SIL={
   elfe:{vb:'0 0 120 200', d:`
-    <path d="M50 28 l-8 -6 l7 10z"/>
-    <path d="M51 22 q8 -12 17 -1 q3 16 -2 30 q8 22 2 44 l-6 -2 q2 -24 -6 -40 q-6 -14 -5 -31z"/>
-    <ellipse cx="58" cy="30" rx="8" ry="9.5"/>
-    <path d="M52 39 q6 3 12 0 l6 6 q4 20 1 38 l-4 18 l-20 0 l-2 -18 q-3 -22 1 -38z"/>
-    <path d="M51 43 q-16 34 -20 100 q12 9 24 4 l2 -66z"/>
-    <path d="M65 40 l8 -2 l7 40 l-7 2z"/><path d="M70 36 l2 -10 l3 9z M74 37 l3 -9 l2 9z"/>
-    <path d="M49 100 l-5 92 h10 l7 -68 l5 68 h10 l-5 -92z"/>
-    <path d="M66 47 q14 10 20 26 l-5 3 q-8 -14 -18 -22z"/>
-    <path d="M87 20 q24 56 0 132" fill="none" stroke="#06070a" stroke-width="3.6"/>
-    <line x1="87" y1="20" x2="87" y2="152" stroke="rgba(232,224,203,.5)" stroke-width=".7"/>`},
+    <path d="M57 40 l-7 -3 l-7 36 l7 3z"/><path d="M50 37 l-1 -9 l3 8z M45 39 l-3 -8 l5 7z"/>
+    <path d="M60 22 q-7 5 -9 17 q-2 14 -11 27 q9 -2 15 -13 q4 -11 5 -24z"/>
+    <path d="M58 44 q-15 40 -23 104 q11 7 25 2 q-2 -40 4 -80z"/>
+    <ellipse cx="66" cy="30" rx="7" ry="8.5"/><path d="M71 27 l7 -5 l-5 8z"/>
+    <path d="M63 37 h6 v7 h-6z"/>
+    <path d="M58 43 q8 -4 16 0 l4 22 q-2 14 -4 26 l-16 0 q-3 -14 -3 -26z"/>
+    <path d="M60 90 l-7 50 l-5 52 h9 l6 -50 l5 -52z"/><path d="M70 90 l7 48 l9 54 h-9 l-9 -52 l-5 -48z"/>
+    <path d="M72 47 l27 -4 l1 5 l-27 6z"/><circle cx="101" cy="45.5" r="3.2"/>
+    <path d="M71 50 l-8 -8 l4 -4 l8 9z"/>
+    <path d="M101 12 q15 34 0 68" fill="none" stroke="#06070a" stroke-width="3.4"/>
+    <path d="M101 12 L65 44 L101 80" fill="none" stroke="rgba(232,224,203,.55)" stroke-width=".7"/>
+    <path d="M63 44 L110 46" fill="none" stroke="#06070a" stroke-width="1.5"/><path d="M110 46 l-6 -3 v6z"/>`},
   nain:{vb:'0 0 120 200', d:`
-    <path d="M44 86 q14 -22 30 0 l1 5 h-32z"/><rect x="57" y="88" width="3" height="12"/>
-    <circle cx="59" cy="96" r="11"/>
-    <path d="M46 98 q13 5 26 0 q4 26 -13 46 q-16 -20 -13 -46z"/>
-    <path d="M32 110 q27 -14 54 0 l7 54 q-17 9 -34 9 q-17 0 -34 -9z"/>
-    <path d="M38 168 l-3 26 h16 l6 -22 l6 22 h16 l-3 -26z"/>
-    <path d="M86 116 q12 14 8 36 l-7 0 q1 -18 -7 -28z"/>
-    <path d="M80 160 L100 64" stroke="#06070a" stroke-width="5" stroke-linecap="round"/>
-    <path d="M93 60 q24 -8 26 16 q-14 2 -24 -4z M98 66 q-12 -6 -14 6 q8 0 14 -2z"/>`},
+    <circle cx="34" cy="126" r="17"/>
+    <path d="M60 160 L104 62" stroke="#06070a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M97 56 q24 -10 27 13 q-15 3 -25 -4z M104 66 q-15 -8 -19 6 q11 2 19 -2z"/>
+    <path d="M47 86 q13 -18 28 0 v5 h-28z"/><path d="M59 70 l2 -6 l2 6z"/><rect x="59.5" y="88" width="3" height="11"/>
+    <circle cx="61" cy="96" r="11"/>
+    <path d="M48 99 q13 5 26 0 q3 30 -13 50 q-16 -20 -13 -50z"/>
+    <path d="M33 106 q28 -13 56 0 l6 40 q-2 18 -10 22 h-48 q-8 -4 -10 -22z"/>
+    <path d="M36 166 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 v-4 h-60z"/>
+    <path d="M42 170 l-4 22 h17 l4 -18 l4 18 h17 l-4 -22z"/>
+    <path d="M86 110 q11 -6 15 -24 l6 2 q-2 22 -15 32z"/>`},
   homme:{vb:'0 0 120 200', d:`
-    <path d="M46 30 q12 -18 26 0 v4 h-26z"/>
-    <circle cx="59" cy="38" r="10.5"/>
-    <path d="M44 50 q15 -7 30 0 l9 52 l-7 4 l-3 40 l7 46 h-12 l-9 -44 l-7 44 h-12 l5 -46 l-4 -40 l-6 -4z"/>
-    <path d="M45 52 q-12 40 -6 86 l10 2 l2 -70z"/>
-    <path d="M88 4 l-5 16 h10z"/><path d="M88 18 L79 194" stroke="#06070a" stroke-width="4"/>
-    <path d="M74 56 q10 8 12 22 l-6 2 q-2 -12 -9 -18z"/>
-    <ellipse cx="34" cy="100" rx="20" ry="24"/><circle cx="34" cy="100" r="4.5" fill="rgba(232,224,203,.35)" stroke="none"/>
-    <path d="M18 92 q16 -6 32 0" fill="none" stroke="rgba(232,224,203,.25)" stroke-width="1"/>`},
+    <path d="M28 190 L104 8" stroke="#06070a" stroke-width="3.6"/><path d="M105 2 l-7 15 l9 3z"/>
+    <path d="M47 52 q-11 40 -5 92 l9 2 l4 -72z"/>
+    <path d="M52 31 q8 -15 16 0 v6 h-16z"/><rect x="58.8" y="33" width="2.4" height="10"/>
+    <circle cx="60" cy="39" r="9"/>
+    <path d="M46 51 q14 -6 28 0 l8 46 l-8 4 l-2 38 l7 53 h-11 l-9 -49 l-6 49 h-11 l4 -53 l-3 -38 l-6 -4z"/>
+    <path d="M74 56 q12 6 18 18 l-6 3 q-5 -10 -14 -15z"/>
+    <ellipse cx="40" cy="97" rx="22" ry="24"/><circle cx="40" cy="97" r="4.5" fill="rgba(232,224,203,.35)" stroke="none"/>
+    <path d="M22 86 q18 -9 36 0" fill="none" stroke="rgba(232,224,203,.3)" stroke-width="1.2"/>`},
   rodeur:{vb:'0 0 120 200', d:`
-    <path d="M42 30 q16 -22 32 0 l3 22 q-19 9 -36 0z"/>
-    <path d="M36 52 q22 -10 42 0 l16 96 q-12 12 -26 8 l-3 -22 l7 58 h-13 l-11 -52 l-6 52 h-13 l4 -58 l-5 22 q-14 4 -22 -8z"/>
-    <path d="M78 74 l30 -38" stroke="#06070a" stroke-width="4" stroke-linecap="round"/>
-    <path d="M73 82 l12 -10" stroke="#06070a" stroke-width="8" stroke-linecap="round"/>
-    <line x1="80" y1="70" x2="108" y2="36" stroke="rgba(232,224,203,.6)" stroke-width=".8"/>`},
+    <path d="M47 28 q15 -23 31 -2 l2 21 q-17 8 -33 0z"/>
+    <path d="M42 49 q20 -10 40 0 q11 40 19 96 q-11 12 -25 8 l-4 -20 l6 59 h-12 l-10 -53 l-6 53 h-12 l4 -59 l-6 20 q-14 4 -22 -8 q8 -50 18 -96z"/>
+    <path d="M80 70 q11 8 13 21 l-5 2 q-4 -11 -11 -17z"/>
+    <path d="M91 94 L114 152" stroke="#06070a" stroke-width="3.2" stroke-linecap="round"/><path d="M86 96 l11 -4" stroke="#06070a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M92 97 L114 152" stroke="rgba(232,224,203,.6)" stroke-width=".7"/>
+    <path d="M55 36 q8 4 16 0" fill="none" stroke="rgba(232,224,203,.25)" stroke-width="1"/>`},
   hilde:{vb:'0 0 120 200', d:`
-    <circle cx="58" cy="40" r="9.5"/>
-    <path d="M50 36 q-8 12 -6 34 q3 6 6 0 q-2 -16 3 -26z"/>
-    <path d="M52 50 q7 -4 13 0 l6 44 l-4 6 l-1 40 l5 52 h-10 l-6 -48 l-5 48 h-10 l3 -52 l-2 -40 l-4 -6z"/>
-    <path d="M64 56 l34 -8 l1 5 l-34 9z"/><path d="M54 56 l-22 -6 l-1 5 l22 6z"/>
-    <path d="M30 14 q-14 38 0 76" fill="none" stroke="#06070a" stroke-width="3.2"/>
-    <line x1="30" y1="14" x2="64" y2="56" stroke="rgba(232,224,203,.5)" stroke-width=".7"/><line x1="30" y1="90" x2="64" y2="56" stroke="rgba(232,224,203,.5)" stroke-width=".7"/>
-    <line x1="22" y1="56" x2="100" y2="50" stroke="#06070a" stroke-width="1.6"/>`},
+    <path d="M58 26 q-6 4 -6 14 q-2 12 -6 26 l4 1 q4 -12 6 -26z"/>
+    <path d="M57 44 q-12 34 -16 92 q9 5 20 2 q-1 -36 3 -72z"/>
+    <ellipse cx="65" cy="31" rx="7" ry="8.5"/>
+    <path d="M62 38 h6 v6 h-6z"/>
+    <path d="M57 44 q8 -4 16 0 l5 26 q-1 12 -3 22 l-17 0 q-4 -12 -4 -24z"/>
+    <path d="M58 91 l-6 50 l-4 51 h9 l5 -50 l5 -51z"/><path d="M69 91 l6 48 l8 53 h-9 l-8 -51 l-5 -50z"/>
+    <path d="M72 48 l26 -4 l1 5 l-26 6z"/><circle cx="100" cy="46.5" r="3"/>
+    <path d="M70 51 l-8 -8 l4 -4 l8 9z"/>
+    <path d="M100 16 q13 31 0 62" fill="none" stroke="#06070a" stroke-width="3.2"/>
+    <path d="M100 16 L64 45 L100 78" fill="none" stroke="rgba(232,224,203,.55)" stroke-width=".7"/>
+    <path d="M62 45 L108 47" fill="none" stroke="#06070a" stroke-width="1.5"/>`},
   orque:{vb:'0 0 120 200', d:`
     <path d="M44 62 q14 -16 30 -2 l2 8 q-16 -6 -32 0z"/>
     <ellipse cx="60" cy="72" rx="12" ry="11"/>
@@ -214,7 +223,12 @@ function silhouette(k){
   const S_=SIL[k]; if(!S_) return '';
   const ink=S_.teinte||'#06070a', rim=S_.teinte?'rgba(255,255,255,.85)':'rgba(232,224,203,.55)';
   const sol = S_.bete ? `<ellipse cx="100" cy="146" rx="80" ry="5" fill="#000" opacity=".5"/>` : `<ellipse cx="60" cy="196" rx="44" ry="5" fill="#000" opacity=".5"/>`;
-  return `<svg viewBox="${S_.vb}" preserveAspectRatio="xMidYMax meet">${sol}<g class="corps${S_.teinte?' spectre':''}" fill="${ink}" stroke="${rim}" stroke-width=".9" stroke-linejoin="round">${S_.d}</g></svg>`;
+  const id='s'+(++uid);
+  const hach = S_.teinte ? '' : `<g fill="url(#h${id})" stroke="none">${S_.d}</g><g fill="url(#l${id})" stroke="none">${S_.d}</g>`;
+  return `<svg viewBox="${S_.vb}" preserveAspectRatio="xMidYMax meet"><defs>
+    <pattern id="h${id}" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="3.4" stroke="rgba(232,224,203,.13)" stroke-width=".8"/></pattern>
+    <linearGradient id="l${id}" x1="1" y1="0" x2="0" y2=".3"><stop offset="0" stop-color="rgba(232,224,203,.22)"/><stop offset=".35" stop-color="rgba(232,224,203,0)"/></linearGradient>
+    </defs>${sol}<g class="corps${S_.teinte?' spectre':''}"><g fill="${ink}" stroke="${rim}" stroke-width=".9" stroke-linejoin="round">${S_.d}</g>${hach}</g></svg>`;
 }
 function portrait(k){
   const id=++uid;
