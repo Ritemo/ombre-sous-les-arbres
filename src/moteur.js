@@ -137,5 +137,67 @@ function resoudre(hab, ehab, p, q, des, mod){
   return r;
 }
 
-if(typeof module!=='undefined') module.exports={ HEROS, CHAPITRES, ITEMS, INDICES, ORDRE, tirer, aiguiller, chapitreSuivant, BAT, CONTRE, BASE, TEMPE, choixEnnemi, resoudre, partieNeuve, verif, appliquer, entrer, choixVisibles, texteDe,
+/* ---------- Capacités des ennemis et objets de combat ---------- */
+const CAPACITES={
+  venin:   'Venimeuse : chacune de ses morsures coûte 1 Vigueur de plus.',
+  spectre: "Spectre : l'acier le traverse mal, ton Attaque fait 1 dégât de moins. La Ruse le touche pleinement.",
+  renforts:"Chef : à mi-vie, un de ses guerriers vient le soutenir.",
+  mue:     'Changeant : à mi-vie, il change de garde et de tempérament.',
+  charge:  'Charge : au premier échange, il frappe avec +2 de Force.',
+  fuyard:  "Lâche : quand il est en mauvaise posture, il s'enfuit."
+};
+// Préparer un combat (état propre au combat, sauvegardé avec la partie)
+function preparerCombat(c){
+  const allies=(c.allies||[c.allie]).filter(a=>a && verif(a.si));
+  const bonus=c.bonus && verif(c.bonus.si) ? c.bonus : null;
+  const C={ def:c, ev:c.ennemi.vigueur, evMax:c.ennemi.vigueur, tour:0, hist:[], temper:c.ennemi.temperament,
+    allies:allies.map(a=>a.silhouette||'hilde'), bonus:bonus?bonus.mod:0, bonusTxt:bonus?bonus.texte:'',
+    torche: !!(c.ennemi.bete && S.inventaire.includes('torche') && !c.malus), objetUtilise:false, etourdi:false, etat:{}, journal:'Le combat commence.' };
+  if(allies.length){ const d=allies.reduce((a,x)=>a+x.degats,0); C.ev=Math.max(1,C.ev-d); C.journal=allies.map(a=>a.texte).join(' ')+' (−'+d+')'; }
+  return C;
+}
+// Un échange complet, capacités comprises. Renvoie ce qui s'est passé, pour l'affichage.
+function echange(C, p, des, alea=Math.random){
+  const E=C.def.ennemi, cap=E.capacite, notes=[];
+  const Ecur=Object.assign({}, E, {temperament:C.temper});
+  let q = C.etourdi ? null : choixEnnemi(Ecur, C.hist, alea);
+  if(C.etourdi){ q=['attaque','ruse','defense'][Math.floor(alea()*3)]; }
+  C.hist.push(p);
+  let mod=(C.torche?1:0)-(C.def.malus||0)+(C.bonus||0);
+  let ehab=E.habilete - (C.etourdi?2:0) + (cap==='charge' && C.tour===0 ? 2 : 0) + (C.etat.renfort?1:0);
+  C.etourdi=false;
+  const r=resoudre(S.hab, ehab, p, q, des, mod);
+  if(r.versEnnemi && cap==='spectre' && p==='attaque'){ r.versEnnemi=Math.max(1,r.versEnnemi-1); notes.push("L'acier le traverse mal."); }
+  if(r.versHeros && cap==='venin'){ r.versHeros+=1; notes.push('Le venin brûle (+1).'); }
+  C.ev=Math.max(0,C.ev-r.versEnnemi); S.vig=Math.max(0,S.vig-r.versHeros);
+  C.tour++;
+  if(C.ev>0 && C.ev<=C.evMax/2){
+    if(cap==='renforts' && !C.etat.renfort){ C.etat.renfort=true; C.ev+=3; C.evMax+=3; notes.push('Un guerrier vient le soutenir : +3 Vigueur, +1 de Force.'); }
+    if(cap==='mue' && !C.etat.mue){ C.etat.mue=true; C.temper = C.temper==='agressif' ? 'ruse' : 'agressif'; notes.push('Il change de garde : le voilà '+(C.temper==='agressif'?'agressif':'rusé')+'.'); }
+  }
+  if(cap==='fuyard' && C.ev>0 && C.ev<=3){ C.ev=0; C.etat.fui=true; notes.push("Il jette son arme et s'enfuit."); }
+  return { q, r, notes, cap };
+}
+// Objets utilisables en combat (un seul par combat)
+function objetsCombat(C){
+  const E=C.def.ennemi, l=[];
+  if(C.objetUtilise) return l;
+  if(S.provisions>0) l.push({id:'provision', nom:'Manger une provision', aide:'+3 Vigueur'});
+  if(S.inventaire.includes('lembas')) l.push({id:'lembas', nom:'Pain des elfes', aide:'+5 Vigueur'});
+  if(S.heros==='rodeur' && !S.athelas) l.push({id:'athelas', nom:'Athelas', aide:'+6 Vigueur'});
+  if(S.inventaire.includes('sifflet_os') && E.bete) l.push({id:'sifflet', nom:"Sifflet d'os", aide:'étourdit la bête'});
+  if(S.inventaire.includes('torche') && (E.bete || E.capacite==='mue' || E.capacite==='spectre')) l.push({id:'torche', nom:'Lancer la torche', aide:'3 dégâts, perdue'});
+  return l;
+}
+function utiliserObjet(C, id){
+  C.objetUtilise=true; let t='';
+  if(id==='provision'){ S.provisions--; const g=Math.min(3,S.vigMax-S.vig); S.vig+=g; t=`Tu avales une galette : +${g} Vigueur.`; }
+  if(id==='lembas'){ S.inventaire=S.inventaire.filter(o=>o!=='lembas'); const g=Math.min(5,S.vigMax-S.vig); S.vig+=g; t=`Le pain des elfes te rend des forces : +${g} Vigueur.`; }
+  if(id==='athelas'){ S.athelas=true; const g=Math.min(6,S.vigMax-S.vig); S.vig+=g; t=`L'athelas embaume : +${g} Vigueur.`; }
+  if(id==='sifflet'){ C.etourdi=true; t="Le cri du sifflet lui vrille les oreilles : la bête est étourdie pour le prochain échange."; }
+  if(id==='torche'){ S.inventaire=S.inventaire.filter(o=>o!=='torche'); C.torche=false; C.ev=Math.max(0,C.ev-3); t='La torche le frappe en plein visage : −3.'; }
+  C.journal=t; return t;
+}
+
+if(typeof module!=='undefined') module.exports={ CAPACITES, preparerCombat, echange, objetsCombat, utiliserObjet, HEROS, CHAPITRES, ITEMS, INDICES, ORDRE, tirer, aiguiller, chapitreSuivant, BAT, CONTRE, BASE, TEMPE, choixEnnemi, resoudre, partieNeuve, verif, appliquer, entrer, choixVisibles, texteDe,
   get S(){return S;}, set S(v){S=v;} };

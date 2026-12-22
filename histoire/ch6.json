@@ -105,7 +105,8 @@
      "temperament": "ruse",
      "silhouette": "araignee",
      "bete": true,
-     "lit": 0.5
+     "lit": 0.5,
+     "capacite": "venin"
     },
     "allie": {
      "si": {
@@ -573,7 +574,8 @@
      "habilete": 8,
      "temperament": "agressif",
      "silhouette": "orque",
-     "lit": 0.6
+     "lit": 0.6,
+     "capacite": "renforts"
     },
     "allies": [
      {
@@ -865,7 +867,8 @@
      "habilete": 7,
      "temperament": "prudent",
      "silhouette": "orque",
-     "lit": 0.5
+     "lit": 0.5,
+     "capacite": "fuyard"
     },
     "allies": [
      {

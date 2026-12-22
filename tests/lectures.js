@@ -6,15 +6,14 @@ const N=+process.argv[2]||1000, pb=[];
 const d6=()=>1+Math.floor(Math.random()*6);
 const clone=o=>JSON.parse(JSON.stringify(o));
 function combat(S, c){
-  const E=c.ennemi; let ev=E.vigueur; const hist=[];
-  if(c.allie && M.verif(c.allie.si)) ev=Math.max(1,ev-c.allie.degats);
-  const mod=(E.bete && S.inventaire.includes('torche') && !c.malus ?1:0)-(c.malus||0)+(c.bonus&&M.verif(c.bonus.si)?c.bonus.mod:0);
+  const C=M.preparerCombat(c), E=c.ennemi;
   const fav=Object.entries(M.TEMPE[E.temperament]).filter(([k])=>k!=='txt').sort((a,b)=>b[1]-a[1])[0][0];
-  while(ev>0 && S.vig>0){
-    // joueur moyen : lit le tempérament une fois sur deux, sinon joue au hasard
+  let n=0;
+  while(C.ev>0 && S.vig>0 && n++<200){
+    // joueur moyen : utilise un objet quand il est en danger, lit le tempérament une fois sur deux
+    if(S.vig<=7){ const o=M.objetsCombat(C); if(o.length) M.utiliserObjet(C,o[0].id); if(C.ev<=0) break; }
     const p = Math.random()<.5 ? M.CONTRE[fav] : ['attaque','ruse','defense'][Math.floor(Math.random()*3)];
-    const q=M.choixEnnemi(E,hist); hist.push(p);
-    const r=M.resoudre(S.hab,E.habilete,p,q,[d6(),d6(),d6(),d6()],mod); ev-=r.versEnnemi; S.vig=Math.max(0,S.vig-r.versHeros);
+    M.echange(C,p,[d6(),d6(),d6(),d6()]);
   }
   return S.vig>0;
 }

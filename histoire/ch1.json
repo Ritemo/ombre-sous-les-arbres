@@ -963,7 +963,8 @@
      "habilete": 7,
      "temperament": "agressif",
      "silhouette": "loup",
-     "bete": true
+     "bete": true,
+     "capacite": "charge"
     },
     "malus": 1,
     "malusRaison": "Sans arme, en chemise",

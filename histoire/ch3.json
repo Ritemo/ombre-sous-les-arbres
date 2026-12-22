@@ -247,7 +247,8 @@
      "temperament": "agressif",
      "silhouette": "ours",
      "bete": true,
-     "lit": 0.3
+     "lit": 0.3,
+     "capacite": "charge"
     },
     "allie": {
      "si": {
@@ -693,7 +694,8 @@
      "habilete": 8,
      "temperament": "ruse",
      "silhouette": "orque",
-     "lit": 0.6
+     "lit": 0.6,
+     "capacite": "fuyard"
     },
     "allie": {
      "si": {

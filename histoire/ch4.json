@@ -664,7 +664,8 @@
      "habilete": 7,
      "temperament": "prudent",
      "silhouette": "esprit",
-     "lit": 0.5
+     "lit": 0.5,
+     "capacite": "spectre"
     },
     "allie": {
      "si": {
@@ -940,7 +941,8 @@
      "habilete": 7,
      "temperament": "agressif",
      "silhouette": "orque",
-     "lit": 0.6
+     "lit": 0.6,
+     "capacite": "renforts"
     },
     "allie": {
      "si": {

@@ -1216,7 +1216,8 @@
      "habilete": 8,
      "temperament": "agressif",
      "silhouette": "orque",
-     "lit": 0.6
+     "lit": 0.6,
+     "capacite": "charge"
     },
     "allie": {
      "si": {

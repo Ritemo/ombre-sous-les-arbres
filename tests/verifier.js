@@ -36,6 +36,7 @@ function cibles(n) {
   const t = [];
   for (const c of n.choix || []) t.push(c.vers);
   if (n.test) t.push(n.test.reussite, n.test.echec);
+  if (n.combat && n.combat.ennemi.capacite && !['venin','spectre','renforts','mue','charge','fuyard'].includes(n.combat.ennemi.capacite)) erreurs.push(`${n.combat.ennemi.nom} : capacité inconnue`);
   if (n.combat) { t.push(n.combat.victoire); if (n.combat.fuite) t.push(n.combat.fuite); }
   for (const h of n.hasard || []) t.push(h.vers);
   for (const h of n.aiguillage || []) t.push(h.vers);

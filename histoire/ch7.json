@@ -823,7 +823,8 @@
      "habilete": 8,
      "temperament": "ruse",
      "silhouette": "gardien",
-     "lit": 0.6
+     "lit": 0.6,
+     "capacite": "mue"
     },
     "allies": [
      {

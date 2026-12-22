@@ -126,14 +126,7 @@ function roulerDes(ids, vals, fin){
 }
 
 /* ---------- Combat ---------- */
-function commencerCombat(c){
-  const allies=(c.allies||[c.allie]).filter(a=>a && verif(a.si));
-  const bonus=c.bonus && verif(c.bonus.si) ? c.bonus : null;
-  S.combat={ def:c, ev:c.ennemi.vigueur, evMax:c.ennemi.vigueur, tour:0, allies:allies.map(a=>a.silhouette||'hilde'), bonus:bonus?bonus.mod:0, bonusTxt:bonus?bonus.texte:'',
-    torche: !!(c.ennemi.bete && S.inventaire.includes('torche') && !c.malus), hist:[], journal:'Le combat commence.' };
-  if(allies.length){ const d=allies.reduce((a,x)=>a+x.degats,0); S.combat.ev=Math.max(1,S.combat.ev-d); S.combat.journal=allies.map(a=>a.texte).join(' ')+' (−'+d+')'; }
-  S.mode='combat'; sauver(); afficher();
-}
+function commencerCombat(c){ S.combat=preparerCombat(c); S.mode='combat'; sauver(); afficher(); }
 function afficherCombat(){
   vue('v-combat');
   bandeau('bandeau-c');
@@ -142,7 +135,7 @@ function afficherCombat(){
   aide('combat', 'Le combat', 'À chaque échange, choisis une posture. Attaque bat Ruse, Ruse bat Défense, Défense bat Attaque : la posture gagnante donne +3 de Force. Une Défense qui bloque une Attaque riposte.<br><br>Lis le tempérament de l\'ennemi pour deviner son geste, mais ne répète pas toujours le même : il finit par te lire.');
   majBarres();
   const mods=[]; if(C.bonusTxt) mods.push(C.bonusTxt); if(C.def.malus) mods.push(`${C.def.malusRaison} : −${C.def.malus} de Force`); if(C.torche) mods.push('Torche contre une bête : +1 de Force');
-  $('tempe').textContent = TEMPE[E.temperament].txt + (mods.length?' '+mods.join('. ')+'.':'');
+  $('tempe').textContent = TEMPE[C.temper||E.temperament].txt + (E.capacite?' '+CAPACITES[E.capacite]:'') + (mods.length?' '+mods.join('. ')+'.':'');
   $('duel').innerHTML=`<div class="cote"><div class="post" id="pH">${esc(HEROS[S.heros].nom)}</div><div class="des"><div class="de" id="h1">${deHTML(1)}</div><div class="de" id="h2">${deHTML(1)}</div></div><div class="force" id="fH">·</div></div>
     <div class="vs">contre</div>
     <div class="cote"><div class="post" id="pE">${esc(E.nom)}</div><div class="des"><div class="de" id="e1">${deHTML(1)}</div><div class="de" id="e2">${deHTML(1)}</div></div><div class="force" id="fE">·</div></div>`;
@@ -151,7 +144,11 @@ function afficherCombat(){
   const aideP={attaque:'3 dégâts', ruse:'2 dégâts', defense:'riposte 3 contre une attaque'};
   $('postures').innerHTML=['attaque','ruse','defense'].map(p=>`<button class="btn" data-p="${p}"><svg viewBox="0 0 24 24">${icones[p]}</svg><span>${NOMP[p]}</span><small>${aideP[p]}</small></button>`).join('');
   $('postures').querySelectorAll('.btn').forEach(b=>b.onclick=()=>tourCombat(b.dataset.p));
-  $('combat-extra').innerHTML = C.def.fuite ? `<button class="btn sec" id="fuir">Fuir (test d'Habileté, 2 dégâts si échec)</button>` : '';
+  const objs=objetsCombat(C);
+  $('combat-extra').innerHTML = (objs.length?`<div class="objets">${objs.map(o=>`<button class="btn obj-c" data-o="${o.id}"><span>${esc(o.nom)}</span><small>${esc(o.aide)}</small></button>`).join('')}</div>`:'') + (C.def.fuite ? `<button class="btn sec" id="fuir">Fuir (test d'Habileté, 2 dégâts si échec)</button>` : '');
+  $('combat-extra').querySelectorAll('.obj-c').forEach(b=>b.onclick=()=>{ if(combatOccupe) return; const t=utiliserObjet(C,b.dataset.o); haptique(8); sauver();
+    if(C.ev<=0){ const v=C.def.victoire; S.combat=null; S.mode='lecture'; vue('v-lecture'); return allerA(v, []); }
+    afficherCombat(); $('journal').textContent=t; });
   if(C.def.fuite) $('fuir').onclick=fuir;
 }
 function majBarres(){
@@ -163,11 +160,12 @@ let combatOccupe=false;
 function tourCombat(p){
   if(combatOccupe) return; combatOccupe=true;
   document.querySelectorAll('#postures .btn').forEach(b=>b.classList.toggle('lock', b.dataset.p!==p));
-  const C=S.combat, E=C.def.ennemi; C.hist=C.hist||[];
-  const q=choixEnnemi(E, C.hist); C.hist.push(p);
+  const C=S.combat, E=C.def.ennemi; C.hist=C.hist||[]; C.etat=C.etat||{}; C.temper=C.temper||E.temperament;
   const des=[d6(),d6(),d6(),d6()];
-  const mod=(C.torche?1:0)-(C.def.malus||0)+(C.bonus||0);
-  const r=resoudre(S.hab, E.habilete, p, q, des, mod);
+  const evAv=C.ev, vigAv=S.vig;
+  const {q, r, notes}=echange(C, p, des);
+  C.ev=evAv; S.vig=vigAv;   // on rejoue les pertes à l'écran au bon moment
+  const evApres=evAv-r.versEnnemi, renfort=notes.some(n=>/soutenir/.test(n));
   $('pH').textContent=NOMP[p]; $('pE').textContent='…';
   roulerDes(['h1','h2','e1','e2'],des,()=>{
     $('pE').textContent=NOMP[q]+(BAT[q]===p?' (+3)':'');
@@ -175,7 +173,7 @@ function tourCombat(p){
     $('fH').textContent=r.fH; $('fE').textContent=r.fE;
     let txt, final=false;
     if(r.versEnnemi){
-      C.ev=Math.max(0,C.ev-r.versEnnemi); final=C.ev<=0;
+      C.ev=Math.max(0,C.ev-r.versEnnemi); if(renfort) C.ev+=3; if(C.etat.fui) C.ev=0; final=C.ev<=0;
       txt=(r.riposte?'Tu pares et ripostes : ':r.decisif?'Coup décisif : ':'Tu touches : ')+`−${r.versEnnemi} pour ${E.nom.toLowerCase()}.`;
       coup('ch','ce','frappe-h',r.versEnnemi,{decisif:r.decisif||r.riposte, final});
     } else if(r.versHeros){
@@ -183,7 +181,8 @@ function tourCombat(p){
       txt=(r.riposte?'Il pare et riposte : ':'Tu es touché : ')+`−${r.versHeros} Vigueur.`;
       coup('ce','ch','frappe-e',r.versHeros,{final}); haptique(12);
     } else txt='Vos coups se croisent sans effet.';
-    C.journal=txt; C.tour++;
+    if(notes.length) txt+=' '+notes.join(' ');
+    C.journal=txt;
     const pause = final && !reduit.matches ? 1500 : 600;
     setTimeout(()=>{
       $('journal').textContent=txt; majBarres(); bandeau('bandeau-c'); sauver();
