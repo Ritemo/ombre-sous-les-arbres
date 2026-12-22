@@ -360,6 +360,17 @@
    ],
    "choix": [
     {
+     "t": "Appeler Ewald par son nom, de toute ton âme",
+     "vers": "c7_022b",
+     "condition": {
+      "coeurClair": true
+     },
+     "raison": "Ton cœur est trop assombri",
+     "montrer": {
+      "drapeau": "retard"
+     }
+    },
+    {
      "t": "Le prendre par le bras et l'entraîner avec toi",
      "vers": "c7_023",
      "montrer": {
@@ -470,6 +481,14 @@
       "objet": "cheval_bois"
      },
      "raison": "Il te faudrait un objet qu'il reconnaisse"
+    },
+    {
+     "t": "Fredonner aux enfants une berceuse du fleuve",
+     "vers": "c7_025b",
+     "condition": {
+      "coeurClair": true
+     },
+     "raison": "Ton cœur est trop assombri"
     },
     {
      "t": "Les prendre tous les quatre par la main et les emmener",
@@ -893,6 +912,46 @@
     }
    ],
    "fin": "chapitre"
+  },
+  "c7_022b": {
+   "scene": "fosses",
+   "texte": [
+    "Tu cries son nom dans la galerie. « Ewald ! » Les dormeurs continuent de creuser. Mais tout au fond, dans un boyau qui descend, quelque chose remue.",
+    "Un grand garçon blond sort de l'ombre en titubant, maigre à faire peur. Il ne te voit pas vraiment. Mais il a entendu son nom, et quelque chose en lui a répondu. Tu le prends par le bras avant qu'il ne retombe."
+   ],
+   "effets": [
+    {
+     "drapeau": "ewald_trouve"
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir dans la grande galerie",
+     "vers": "c7_021"
+    }
+   ]
+  },
+  "c7_025b": {
+   "scene": "fosses",
+   "texte": [
+    "Tu t'accroupis devant les deux petits et tu fredonnes, tout bas, une berceuse que chantent toutes les mères du fleuve. Ta voix tremble au début, puis plus du tout.",
+    "Le grondement des pierres noires semble reculer d'un pas. La petite fille cligne des yeux, et ses lèvres se mettent à bouger avec les tiennes, sans un son. Elle connaît la chanson.",
+    "Tu emmènes la famille de Berengar avec toi, et la petite fredonne encore."
+   ],
+   "effets": [
+    {
+     "drapeau": "enfants_trouves"
+    },
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Revenir dans la grande galerie",
+     "vers": "c7_021"
+    }
+   ]
   }
  }
 }

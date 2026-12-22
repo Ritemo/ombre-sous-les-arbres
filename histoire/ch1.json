@@ -1121,6 +1121,14 @@
    ],
    "choix": [
     {
+     "t": "Avancer seul vers la bergerie, sans arme et sans peur",
+     "vers": "c1_092c",
+     "condition": {
+      "coeurClair": true
+     },
+     "raison": "Ton cœur est trop assombri"
+    },
+    {
      "t": "Courir à la bergerie, torche en main",
      "vers": "c1_093",
      "condition": {
@@ -1282,6 +1290,25 @@
     }
    ],
    "fin": "chapitre"
+  },
+  "c1_092c": {
+   "scene": "bergerie",
+   "texte": [
+    "Tu entres dans la bergerie les mains vides. Le loup lève la tête, l'agneau sous ses pattes, et gronde. Tu ne recules pas. Tu lui parles, d'une voix basse et égale, comme on parle à un chien perdu.",
+    "Le grondement faiblit. La bête te regarde longtemps, de ses yeux jaunes. Puis elle lâche l'agneau, recule, et file par la petite porte vers la forêt, sans un bruit.",
+    "Derrière toi, Hilde baisse lentement son arc. « Je n'avais jamais vu ça. »"
+   ],
+   "effets": [
+    {
+     "espoir": 1
+    }
+   ],
+   "choix": [
+    {
+     "t": "Refermer la petite porte",
+     "vers": "c1_094"
+    }
+   ]
   }
  },
  "suivant": "ch2"

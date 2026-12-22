@@ -265,6 +265,21 @@
    ],
    "choix": [
     {
+     "t": "Lui prendre les mains et lui promettre de chercher ses fils",
+     "vers": "c2_024",
+     "condition": {
+      "coeurClair": true
+     },
+     "raison": "Ton cœur est trop assombri",
+     "montrer": {
+      "heros": [
+       "elfe",
+       "nain",
+       "rodeur"
+      ]
+     }
+    },
+    {
      "t": "T'asseoir près d'elle et attendre qu'elle parle",
      "vers": "c2_024",
      "montrer": {

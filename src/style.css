@@ -213,6 +213,9 @@ textarea{width:100%;min-height:90px;background:var(--bg);color:var(--paper);bord
 .aide.on .aide-carte{transform:none}
 .aide-carte h3{font-family:"IM Fell English SC",serif;font-weight:400;font-size:24px;margin:0 0 6px;color:var(--gold)}
 .aide-carte p{margin:0 0 14px}
+.option{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 0 4px;border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.35;cursor:pointer}
+.option input{width:22px;height:22px;margin-top:2px;accent-color:var(--gold);flex-shrink:0}
+.option small{color:var(--paper2);font-size:14px}
 .credits{color:var(--dim);font-size:14px}
 @media (prefers-reduced-motion:reduce){
   .comb .corps{animation:none}

@@ -366,6 +366,21 @@
      }
     },
     {
+     "t": "Baisser ton arme et le regarder dans les yeux, sans rien cacher",
+     "vers": "c6_042",
+     "condition": {
+      "coeurClair": true
+     },
+     "raison": "Ton cœur est trop assombri",
+     "montrer": {
+      "heros": [
+       "nain",
+       "homme",
+       "rodeur"
+      ]
+     }
+    },
+    {
      "t": "Lui montrer la plume de grive de Radagast",
      "vers": "c6_042",
      "condition": {

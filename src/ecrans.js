@@ -273,9 +273,9 @@ function ecranMort(){
   $('v-fin').innerHTML=`<div class="gravure">${fond('lisiere')}</div>
     <div class="entete"><p class="coll fell">${parOmbre?"L'Ombre t'a pris":'Ta Vigueur tombe à zéro'}</p>
     <h2>${parOmbre?'Tu marches vers la forêt, et tu ne reviens pas.':'Ton aventure s\'arrête ici.'}</h2>
-    <p>${parOmbre?"Le chant était trop beau. Il ne reste de toi qu'une paire de sabots près d'une porte ouverte.":'Mais le fil n\'est pas rompu : tu peux reprendre au début du chapitre, avec la feuille d\'aventure de ce moment-là.'}</p></div>
-    <div class="choix"><button class="btn prim" id="rep">Reprendre au début du chapitre</button><button class="btn sec" id="acc">Retour à l'accueil</button></div>`;
-  $('rep').onclick=()=>{ S=JSON.parse(JSON.stringify(S.instantane)); S.instantane=JSON.parse(JSON.stringify(S)); S.mode='lecture'; sauver(); afficher(); };
+    <p>${parOmbre?"Le chant était trop beau. Il ne reste de toi qu'une paire de sabots près d'une porte ouverte.":(S.puriste?'Mode puriste : il faut tout recommencer depuis Haldsted.':'Mais le fil n\'est pas rompu : tu peux reprendre au début du chapitre, avec la feuille d\'aventure de ce moment-là.')}</p></div>
+    <div class="choix"><button class="btn prim" id="rep">${S.puriste?'Recommencer le livre au début':'Reprendre au début du chapitre'}</button><button class="btn sec" id="acc">Retour à l'accueil</button></div>`;
+  $('rep').onclick=()=>{ const source = S.puriste && S.depart ? S.depart : S.instantane; const dep=S.depart; S=JSON.parse(JSON.stringify(source)); S.instantane=JSON.parse(JSON.stringify(S)); S.depart=dep; S.mode='lecture'; sauver(); afficher(); };
   $('acc').onclick=accueil;
 }
 
@@ -307,8 +307,8 @@ function choixHeros(){
     $('heros-fiche').innerHTML=`<div class="fiche"><b class="fell" style="font-size:20px">${esc(h.nom)}</b>, ${esc(h.type)}
       <div class="stats"><span class="jauge vig"><span class="k">Vigueur</span><b>${h.vig}</b></span><span class="jauge"><span class="k">Habileté</span><b>${h.hab}</b></span><span class="jauge esp"><span class="k">Espoir</span><b>${h.esp}</b></span></div>
       <p class="atout">${esc(h.atout)}</p><p>${esc(h.phrase)}</p></div>`;
-    $('heros-go').innerHTML=`<button class="btn prim" id="part">Commencer avec ${esc(h.nom)}</button>`;
-    $('part').onclick=()=>{ nouvellePartie(herosSel); };
+    $('heros-go').innerHTML=`<label class="option"><input type="checkbox" id="puriste"> <span><b>Mode puriste</b><br><small>Une mort te ramène au tout début du livre, comme dans les vrais livres-jeux.</small></span></label><button class="btn prim" id="part">Commencer avec ${esc(h.nom)}</button>`;
+    $('part').onclick=()=>{ const pur=$('puriste').checked; nouvellePartie(herosSel); S.puriste=pur; if(S.instantane) S.instantane.puriste=pur; if(S.depart) S.depart.puriste=pur; sauver(); };
     $('heros-go').scrollIntoView({behavior:reduit.matches?'auto':'smooth',block:'end'});
   });
 }
@@ -356,6 +356,7 @@ function rendreTiroir(){
   if(tiroirOnglet==='carte'){ h=`<h3>Le Rhovanion</h3>${carte()}`; }
   if(tiroirOnglet==='reglages'){
     h=`<h3>Réglages</h3>
+      <label class="option" style="margin:0 0 8px"><input type="checkbox" id="pur2" ${S.puriste?'checked':''}> <span><b>Mode puriste</b><br><small>Une mort ramène au tout début du livre.</small></span></label>
       <div class="reglages"><span>Taille du texte</span><span style="display:flex;gap:8px"><button class="ico" id="tm" aria-label="Plus petit">A−</button><button class="ico" id="tp" aria-label="Plus grand">A+</button></span></div>
       <p style="color:var(--paper2);font-size:15px;margin:10px 0 6px">Sauvegarde de secours : copie ce texte et garde-le quelque part. Pour restaurer, colle-le puis touche Restaurer.</p>
       <textarea id="exp">${esc(coder(S))}</textarea>
@@ -367,6 +368,7 @@ function rendreTiroir(){
   const on=(id,f)=>{ const el=$(id); if(el) el.onclick=f; };
   on('manger',()=>{ if(!S.provisions||S.vig>=S.vigMax) return; S.provisions--; S.vig=Math.min(S.vigMax,S.vig+4); sauver(); rendreTiroir(); majBandeau(); toast('+4 Vigueur'); });
   on('athelas',()=>{ if(S.athelas||S.vig>=S.vigMax) return; S.athelas=true; S.vig=Math.min(S.vigMax,S.vig+6); sauver(); rendreTiroir(); majBandeau(); toast("L'athelas embaume : +6 Vigueur"); });
+  { const c=$('pur2'); if(c) c.onchange=()=>{ S.puriste=c.checked; sauver(); toast(c.checked?'Mode puriste activé':'Mode puriste désactivé'); }; }
   on('tm',()=>taille(-1)); on('tp',()=>taille(1));
   on('copier',()=>{ try{ navigator.clipboard.writeText($('exp').value).then(()=>toast('Sauvegarde copiée'),()=>{ $('exp').select(); toast('Sélectionne et copie le texte'); }); }catch(e){ $('exp').select(); } });
   on('restaurer',()=>{ try{ const v=decoder($('exp').value); if(!v.heros||!v.noeud) throw 0; S=v; sauver(); fermerTiroir(); afficher(); toast('Partie restaurée'); }catch(e){ toast('Ce texte ne ressemble pas à une sauvegarde'); } });

@@ -41,6 +41,7 @@ function verif(c){
   if(c.pasVisite && S.visites.includes(c.pasVisite)) return false;
   if(c.visitesMin && c.visitesMin.liste.filter(v=>S.visites.includes(v)).length < c.visitesMin.n) return false;
   if(c.carac){ for(const [k,v] of Object.entries(c.carac)) if(S[k.slice(0,3)] < v) return false; }
+  if(c.coeurClair && S.ombre >= paliers()[0]) return false;
   if(c.ombreMax!=null && S.ombre > c.ombreMax) return false;
   if(c.ombreMin!=null && S.ombre < c.ombreMin) return false;
   if(c.indicesMin && c.indicesMin.liste.filter(v=>S.indices.includes(v)).length < c.indicesMin.n) return false;
@@ -83,7 +84,7 @@ function entrer(id, effetsChoix, debutChapitre){
   appliquer(n.effets, puces);
   if(!S.visites.includes(id)) S.visites.push(id);
   S.noeud=id; S.texte=texte; S.puces=puces; S.test=null;
-  if(debutChapitre){ S.instantane=null; S.instantane=JSON.parse(JSON.stringify(S)); }
+  if(debutChapitre){ S.instantane=null; S.instantane=JSON.parse(JSON.stringify(S)); if(!S.depart) S.depart=JSON.parse(JSON.stringify(S.instantane)); }
   if(S.ombre>=10){ S.mode='mort'; S.mort='ombre'; }
   else if(S.vig<=0){ S.mode='mort'; S.mort='vigueur'; }
   else S.mode='lecture';

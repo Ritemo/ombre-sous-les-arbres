@@ -117,6 +117,14 @@
    ],
    "choix": [
     {
+     "t": "Approcher sans arme, le cœur tranquille",
+     "vers": "c3_013",
+     "condition": {
+      "coeurClair": true
+     },
+     "raison": "Ton cœur est trop assombri"
+    },
+    {
      "t": "Parler à l'ours, doucement, comme on parle aux bêtes du roi (test d'Espoir)",
      "vers": "c3_011",
      "montrer": {

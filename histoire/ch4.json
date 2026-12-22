@@ -476,6 +476,14 @@
    ],
    "choix": [
     {
+     "t": "T'agenouiller devant le roi, en silence, et attendre",
+     "vers": "c4_030b",
+     "condition": {
+      "coeurClair": true
+     },
+     "raison": "Ton cœur est trop assombri"
+    },
+    {
      "t": "Dire la vérité : les gens du fleuve disparaissent, et seule la corne peut les réveiller",
      "vers": "c4_031"
     },
@@ -995,6 +1003,20 @@
     }
    ],
    "fin": "chapitre"
+  },
+  "c4_030b": {
+   "scene": "crypte",
+   "texte": [
+    "Tu poses un genou à terre devant la dalle du roi, et tu baisses la tête. Tu ne dis rien. Il n'y a rien à dire qu'un mort ne sache déjà.",
+    "Le silence dure longtemps. Puis la forme bleue s'approche, et tu sens son regard d'étoiles posé sur toi, sur ton cœur, comme on soupèse une pièce pour savoir si elle est d'argent.",
+    "« Il y a longtemps que personne n'était venu ici sans rien vouloir prendre d'abord. Relève-toi. Dis-moi ce qui t'amène, et je te croirai. »"
+   ],
+   "choix": [
+    {
+     "t": "Lui dire la vérité",
+     "vers": "c4_040"
+    }
+   ]
   }
  }
 }

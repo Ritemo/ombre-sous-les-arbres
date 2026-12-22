@@ -12,7 +12,7 @@ const noeuds = ch.noeuds;
 const erreurs = [];
 const avert = [];
 
-const COND = ['provisionsMin', 'ombreMin', 'indicesMin', 'tous', 'un', 'heros', 'drapeau', 'pasDrapeau', 'objet', 'pasObjet', 'indice', 'pasIndice', 'visite', 'pasVisite', 'visitesMin', 'carac', 'ombreMax', 'piecesMin'];
+const COND = ['coeurClair', 'provisionsMin', 'ombreMin', 'indicesMin', 'tous', 'un', 'heros', 'drapeau', 'pasDrapeau', 'objet', 'pasObjet', 'indice', 'pasIndice', 'visite', 'pasVisite', 'visitesMin', 'carac', 'ombreMax', 'piecesMin'];
 const EFF = ['toutesPieces', 'si', 'vigueur', 'habilete', 'espoir', 'ombre', 'pieces', 'objet', 'retirerObjet', 'indice', 'drapeau', 'retirerDrapeau', 'provisions', 'carte', 'soinComplet'];
 
 function verifCond(c, ou) {
